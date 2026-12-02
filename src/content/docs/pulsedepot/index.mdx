@@ -7,14 +7,21 @@ sidebar:
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import ReleaseCard from '../../../components/ReleaseCard.astro';
+import PdTour from '../../../components/PdTour.astro';
 
 PulseDepot is the mod manager for the PC (Steam) releases of FINAL FANTASY XIII and XIII-2. It installs mods made with CrystalWorkshop, and older Nova Chrysalia mod packages, without editing your game archives or your save files.
+
+## The screens
+
+<PdTour />
+
+## Download
+
+<ReleaseCard id="pulsedepot" compact />
 
 :::caution[Beta]
 This is the first public build. It is tested in game and passed automated tests on Linux and under Wine, but it has **not** been tested on a real Windows PC. Mods never change your save files. Report problems with the files listed under [Troubleshooting](troubleshooting/).
 :::
-
-![The Mods page with ten XIII mods listed and Loot Your Way selected](../../../assets/shots/pd/mods.webp)
 
 ## How it works
 
@@ -44,10 +51,6 @@ This is the first public build. It is tested in game and passed automated tests 
 - **Linux:** x86_64 with a Vulkan or OpenGL driver. The games run through Steam Play (Proton).
 - **NovaFix is optional.** With NovaFix, Crux runs as its addon. Without it, Crux runs as `version.dll` beside the game executable.
 - **Only for mods that change game scripts:** a 64-bit JDK 17 or newer (`java` and `javac`, not just a Java runtime). No Java is bundled. See [Script mods and Java](order-and-conflicts/#script-mods-and-java).
-
-## Download
-
-<ReleaseCard id="pulsedepot" compact />
 
 ## What is in the package
 
