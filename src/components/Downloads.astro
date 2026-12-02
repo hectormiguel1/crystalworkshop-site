@@ -1,5 +1,6 @@
 ---
 import ReleaseCard from './ReleaseCard.astro';
+import ModLedger from './ModLedger.astro';
 import { releases, placeholderDownloads } from '../lib/data';
 
 interface Props {
@@ -11,5 +12,5 @@ const apps = ['pulsedepot', 'crystalworkshop', 'crux'].filter((id) => releases.p
 
 {section === 'notice' && placeholderDownloads && <p class="downloads-notice not-content">The download buttons go live when the packages are published on the release page.</p>}
 {section === 'apps' && <div class="downloads-grid">{apps.map((id) => <ReleaseCard id={id} />)}</div>}
-{section === 'mods' && <div class="downloads-grid">{releases.mods.map((m) => <ReleaseCard id={m.id} />)}</div>}
+{section === 'mods' && <ModLedger />}
 {section === 'issues' && <ul>{releases.knownIssues.map((k) => <li set:html={k} />)}</ul>}

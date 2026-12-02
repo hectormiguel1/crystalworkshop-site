@@ -1,0 +1,78 @@
+---
+// The mods on the Downloads page: one row per mod, grouped by game, with its
+// version, size, virus scans and a direct download. The SHA-256 and the
+// requirements open below the row; the mod page has the full download card.
+// Versions, sizes, hashes and scan results come from releases.json and scans.json.
+import BrandIcon from './BrandIcon.astro';
+import { releases, href, bytes, stageLabel, downloadUrl, inline, placeholderDownloads } from '../lib/data';
+import { cardBadgesHtml } from '../../scripts/scans/model.mjs';
+import { scans } from '../lib/scans';
+
+const securityHref = href('security/');
+const names: Record<string, string> = { xiii: 'FINAL FANTASY XIII', xiii2: 'FINAL FANTASY XIII-2', lr: 'LIGHTNING RETURNS: FINAL FANTASY XIII' };
+const gameOf = (games: string[]) => (games.includes('lr') ? 'lr' : games.includes('xiii2') ? 'xiii2' : 'xiii');
+const groups = Object.keys(names)
+  .map((g) => ({ id: g, name: names[g], mods: releases.mods.filter((m) => gameOf(m.games) === g) }))
+  .filter((g) => g.mods.length > 0);
+---
+
+<div class="cw-modlist not-content">
+  {
+    groups.map((g) => (
+      <section class="cw-modlist-group" data-game={g.id} aria-labelledby={`dl-${g.id}`}>
+        <h3 id={`dl-${g.id}`}>
+          {g.name} <span class="pill">{g.mods.length}</span>
+        </h3>
+        <ul class="cw-ledger">
+          {g.mods.map((m) => {
+            const p = m.platforms.windows;
+            return (
+              <li class="cw-ledger-row cw-modrow" id={m.id}>
+                <BrandIcon name={m.icon} size={32} />
+                <span class="cw-ledger-name">
+                  <a href={href(`${m.docs}/`)}>{m.title ?? m.name}</a>
+                  <span class="cw-ledger-sub">
+                    <code>{p.file}</code> · {bytes(p.bytes)} · Windows and Linux (Proton)
+                  </span>
+                </span>
+                <span class="cw-ledger-ver">
+                  <span>{m.version}</span>
+                  <span class={`pill stage-${m.stage}`}>{stageLabel(m.stage)}</span>
+                </span>
+                <span
+                  class="scan-badges cw-ledger-scans"
+                  data-scan-badges
+                  data-file={p.file}
+                  data-security={securityHref}
+                  data-generated={scans?.generated ?? ''}
+                  set:html={cardBadgesHtml(scans, p.file, securityHref)}
+                />
+                <a class="cw-button primary" href={downloadUrl(m, 'windows')} data-download-placeholder={placeholderDownloads ? '' : undefined} rel="noopener" aria-label={`Download ${p.file}`}>
+                  Download
+                </a>
+                <details class="cw-modrow-more">
+                  <summary>SHA-256 and requirements</summary>
+                  <p class="cw-modrow-sha">
+                    <code class="sha">{p.sha256}</code>
+                    <button type="button" class="copy-btn" data-copy={p.sha256} aria-label={`Copy the SHA-256 of ${p.file}`}>
+                      Copy
+                    </button>
+                  </p>
+                  <ul class="rc-reqs">
+                    {m.platforms.linux.requirements.map((r) => (
+                      <li set:html={inline(r)} />
+                    ))}
+                  </ul>
+                </details>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))
+  }
+</div>
+
+<script>
+  import '../scripts/scans-client';
+</script>
