@@ -327,7 +327,6 @@
     "name": "LIGHTNING RETURNS — Loot Your Way",
     "kind": "mod",
     "games": [
-      "xiii",
       "lr"
     ],
     "version": "0.2.0",
@@ -434,7 +433,6 @@
     "name": "LIGHTNING RETURNS — Pain Your Way",
     "kind": "mod",
     "games": [
-      "xiii",
       "lr"
     ],
     "version": "0.2.0",

@@ -74,7 +74,9 @@ function stageOf(version) {
 
 function gamesIn(text) {
   const out = [];
-  if (/FINAL FANTASY XIII(?!-2)\b(?!-)/.test(text.replace(/FINAL FANTASY XIII-2/g, ''))) out.push('xiii');
+  // "LIGHTNING RETURNS: FINAL FANTASY XIII" and "FINAL FANTASY XIII-2" both contain "FINAL FANTASY XIII".
+  const rest = text.replace(/LIGHTNING RETURNS: FINAL FANTASY XIII/g, '').replace(/FINAL FANTASY XIII-2/g, '');
+  if (/FINAL FANTASY XIII(?!-2)\b(?!-)/.test(rest)) out.push('xiii');
   if (/XIII-2/.test(text)) out.push('xiii2');
   if (/LIGHTNING RETURNS/.test(text)) out.push('lr');
   return out;
@@ -588,15 +590,17 @@ async function wikiPages() {
     let { title, body } = takeTitle(read(src));
     if (file === 'Home') title = 'CrystalWorkshop';
     const description = firstParagraph(body);
-    const converted = convertWiki(body, slug, imgMap);
+    let converted = convertWiki(body, slug, imgMap);
+    // The overview shows the editor tour (CwTour) instead of the empty Welcome screen.
+    if (file === 'Home') converted = converted.replace(/\n\n!\[[^\]]*\]\([^)]*\/welcome\.webp\)(?=\n)/, '');
     const fm = { title, description };
     if (file === 'Home') {
       fm.sidebar = { label: 'Overview', badge: { text: 'Alpha', variant: 'caution' } };
     }
     const depth = slug.split('/').length;
     const up = '../'.repeat(depth + 1);
-    const header = file === 'Home' ? `import ReleaseCard from '${up}components/ReleaseCard.astro';\nimport LearningPath from '${up}components/LearningPath.astro';\n` : '';
-    const extra = file === 'Home' ? '\n\n<ReleaseCard id="crystalworkshop" compact />\n\n<LearningPath />' : '';
+    const header = file === 'Home' ? `import ReleaseCard from '${up}components/ReleaseCard.astro';\nimport LearningPath from '${up}components/LearningPath.astro';\nimport CwTour from '${up}components/CwTour.astro';\n` : '';
+    const extra = file === 'Home' ? '\n\n<ReleaseCard id="crystalworkshop" compact />\n\n<CwTour />\n\n<LearningPath />' : '';
     write(fileOf(slug), `${frontmatter(fm)}\n${IMPORTS}\n${header}\n${GENERATED}\n${extra}\n\n${converted}\n`);
   }
   log(`wrote ${WIKI.length} CrystalWorkshop pages`);
@@ -682,7 +686,7 @@ const OG = [
   ['crystalworkshop', 'CrystalWorkshop', 'The modding editor: guides with screenshots', 'crystalworkshop'],
   ['pulsedepot', 'PulseDepot', 'The mod manager: install, order and apply mods', 'pulsedepot'],
   ['crux', 'Crux', 'The mod host the game loads', 'crux'],
-  ['mods', 'Mods', 'Hard Mode, Loot Your Way, Paradigm Tuning and more', 'shard'],
+  ['mods', 'Mods', 'Loot Your Way, Pain Your Way, Paradigm Tuning and more', 'shard'],
   ['legal', 'Licences', 'Freeware terms, mod permissions, third-party notices', 'crystalworkshop'],
 ];
 
