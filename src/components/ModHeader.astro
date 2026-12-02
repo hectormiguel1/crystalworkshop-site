@@ -63,10 +63,45 @@ const files = (b: Item) =>
     : [{ os: 'windows' as const, label: '' }];
 // Requirement lines only the Linux (Proton) download has, such as the launch option.
 const linuxOnly = (b: Item) => b.platforms.linux.requirements.filter((r) => !b.platforms.windows.requirements.includes(r));
+// The sidebar lists this mod under each of its games (/mods/x/#game-lr) and Starlight marks
+// the entry without a fragment. Without JavaScript these rules mark the entry of the game
+// shown instead (the checked game, else the game in the address, else the default game),
+// and show the links of that entry's group. With JavaScript the script below does it, so
+// the rules apply only when scripting is off.
+const pageHref = href(`mods/${id}/`);
+const sidebarLink = (i: number) => `a[href="${i === 0 ? pageHref : `${pageHref}#game-${games[i]}`}"]`;
+const shown = (i: number) => [
+  `:root:has(.cw-game-input[value='${games[i]}']:checked)`,
+  `:root:not(:has(.cw-game-input:checked)):has(#game-${games[i]}:target)`,
+  ...(i === 0 ? [':root:not(:has(.cw-game-input:checked)):not(:has(.cw-game-anchor:target))'] : []),
+];
+const rule = (selectors: string[], body: string) => `${selectors.join(',\n')} {\n  ${body}\n}`;
+const others = games.map((_, i) => i).slice(1);
+const sidebarCss = many
+  ? `@media (scripting: none) {\n${[
+      rule(
+        games.flatMap((_, i) => shown(i).map((s) => `${s} .sidebar-content ${sidebarLink(i)}`)),
+        'background-color: var(--sl-color-accent-low); color: var(--cw-text); font-weight: 600; box-shadow: inset 2px 0 0 var(--sl-color-accent);',
+      ),
+      rule(
+        others.flatMap((i) => shown(i).map((s) => `${s} .sidebar-content ${sidebarLink(0)}`)),
+        'background-color: transparent; color: var(--sl-color-gray-2); font-weight: 400; box-shadow: none;',
+      ),
+      rule(
+        others.flatMap((i) => shown(i).map((s) => `${s} .sidebar-content details:has(${sidebarLink(i)}) > summary .caret`)),
+        'transform: rotateZ(90deg);',
+      ),
+      rule(
+        others.flatMap((i) => shown(i).map((s) => `${s} .sidebar-content details:has(${sidebarLink(i)})::details-content`)),
+        'content-visibility: visible;',
+      ),
+    ].join('\n')}\n}`
+  : '';
 ---
 
 <article class="cw-modhead not-content" data-game={games[0]} id="download">
   {many && games.map((g) => <span class="cw-game-anchor" id={`game-${g}`} />)}
+  {many && <Fragment set:html={`<style>${sidebarCss}</style>`} />}
   <header class="cw-modhead-top">
     <BrandIcon name={first.icon} size={48} />
     <div>

@@ -1,5 +1,9 @@
 ---
-import { Tabs, TabItem } from '@astrojs/starlight/components';
+// An app's download card (CrystalWorkshop, PulseDepot, Crux): version, stage,
+// games and stores, then one panel per system with file, size, SHA-256, virus
+// scans, requirements and the download. Windows / Linux are radio tabs, so they
+// switch without JavaScript (src/styles/downloads.css); with JavaScript,
+// choosing a system in one card switches every card on the page.
 import { item, bytes, downloadUrl, href, inline, gameShort, gameName, stageLabel, placeholderDownloads, productName, productNames } from '../lib/data';
 import BrandIcon from './BrandIcon.astro';
 import FeedbackLinks from './FeedbackLinks.astro';
@@ -20,6 +24,8 @@ const kindLabel = { app: 'App', component: 'Mod host', mod: 'Mod' }[i.kind];
 const docsHref = href(`${i.docs}/`);
 const securityHref = href('security/');
 const scanAttrs = (file: string) => ({ 'data-scan-badges': '', 'data-file': file, 'data-security': securityHref, 'data-generated': scans?.generated ?? '' });
+// Radio group name: one per card on a page (a product page shows its card once, compact).
+const osGroup = `os-${i.id}${compact ? '-compact' : ''}`;
 ---
 
 <article class="release-card not-content" id={compact ? undefined : i.id} data-kind={i.kind} data-games={i.games.join(' ')}>
@@ -45,12 +51,24 @@ const scanAttrs = (file: string) => ({ 'data-scan-badges': '', 'data-file': file
       </p>
     )
   }
-  <Tabs syncKey="os">
+  <div class="rc-os">
+    <span class="cw-seg rc-os-pick" role="radiogroup" aria-label={`System for ${i.name}`}>
+      {
+        oses.map((os, n) => (
+          <>
+            <input class="rc-os-input" type="radio" name={osGroup} id={`${osGroup}-${os}`} value={os} checked={n === 0} />
+            <label class="rc-os-label" for={`${osGroup}-${os}`}>
+              {label[os]}
+            </label>
+          </>
+        ))
+      }
+    </span>
     {
       oses.map((os) => {
         const p = i.platforms[os];
         return (
-          <TabItem label={label[os]}>
+          <div class="rc-os-panel" data-os={os}>
             <dl class="rc-facts">
               <div>
                 <dt>File</dt>
@@ -119,11 +137,11 @@ const scanAttrs = (file: string) => ({ 'data-scan-badges': '', 'data-file': file
                 Changelog
               </a>
             </div>
-          </TabItem>
+          </div>
         );
       })
     }
-  </Tabs>
+  </div>
   <div class="rc-fixed" data-status-fixed data-product={i.id} data-version={i.version} data-products={JSON.stringify(productNames())} hidden>
     <p class="rc-sub">Fixed in this release</p>
     <ul class="st-list" data-list></ul>
@@ -134,4 +152,12 @@ const scanAttrs = (file: string) => ({ 'data-scan-badges': '', 'data-file': file
 <script>
   import '../scripts/status-client';
   import '../scripts/scans-client';
+
+  // Each card switches on its own without JavaScript; with it, a system chosen in
+  // one card is chosen in every card on the page.
+  document.addEventListener('change', (e) => {
+    const t = e.target;
+    if (!(t instanceof HTMLInputElement) || !t.classList.contains('rc-os-input')) return;
+    for (const r of document.querySelectorAll<HTMLInputElement>(`.rc-os-input[value="${t.value}"]`)) r.checked = true;
+  });
 </script>
