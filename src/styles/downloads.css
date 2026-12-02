@@ -1,5 +1,6 @@
-/* Downloads page: the mods as compact rows grouped by game (ModLedger.astro).
-   Row: icon | name (two cells) | Download, then version | scans on a second line. */
+/* Downloads page: the mods as compact rows, one per mod (ModLedger.astro).
+   Row: icon | name (two cells) | game picker and Download, then version | scans
+   on a second line. The picker rules are in games.css. */
 .cw-modlist-group {
   margin-top: 1.25rem;
 }
@@ -41,9 +42,16 @@
   grid-row: 2;
   justify-content: flex-start;
 }
-.cw-modlist .cw-ledger-row > .cw-button {
+.cw-modlist .cw-ledger-row > .cw-modrow-get {
   grid-column: 4;
   grid-row: 1 / 3;
+}
+.cw-modrow-get {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
 }
 @media (max-width: 60rem) {
   .cw-modlist .cw-ledger-row {
@@ -53,15 +61,18 @@
   .cw-modlist .cw-ledger-name,
   .cw-modlist .cw-ledger-ver,
   .cw-modlist .cw-ledger-scans,
-  .cw-modlist .cw-ledger-row > .cw-button {
+  .cw-modlist .cw-ledger-row > .cw-modrow-get {
     grid-row: auto;
   }
   .cw-modlist .cw-ledger-name,
   .cw-modlist .cw-ledger-ver,
   .cw-modlist .cw-ledger-scans,
-  .cw-modlist .cw-ledger-row > .cw-button {
+  .cw-modlist .cw-ledger-row > .cw-modrow-get {
     grid-column: 2;
     justify-self: start;
+  }
+  .cw-modrow-get {
+    justify-content: flex-start;
   }
 }
 .cw-modrow {

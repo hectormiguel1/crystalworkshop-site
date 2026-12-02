@@ -1,5 +1,5 @@
 ---
-import { changelog, releases, stageLabel, gameShort, gameName, href, item } from '../lib/data';
+import { changelog, releases, stageLabel, gameShort, gameName, href, item, pageHref } from '../lib/data';
 import BrandIcon from './BrandIcon.astro';
 
 const sorted = [...changelog].sort((a, b) => b.date.localeCompare(a.date) || a.kind.localeCompare(b.kind) || a.name.localeCompare(b.name));
@@ -61,7 +61,7 @@ const games = Object.keys(releases.games);
                     <article>
                       <header>
                         <BrandIcon name={it.icon} size={32} />
-                        <a class="tl-name" href={href(`${it.docs}/`)}>
+                        <a class="tl-name" href={pageHref(it)}>
                           {e.name}
                         </a>
                         <strong class="cl-version">v{e.version}</strong>

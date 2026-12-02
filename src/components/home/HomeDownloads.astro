@@ -1,7 +1,7 @@
 ---
 import BrandIcon from '../BrandIcon.astro';
 import WorkingOn from '../WorkingOn.astro';
-import { releases, item, href, bytes, stageLabel } from '../../lib/data';
+import { releases, item, href, bytes, stageLabel, modPages } from '../../lib/data';
 import { cardBadgesHtml } from '../../../scripts/scans/model.mjs';
 import { scans } from '../../lib/scans';
 
@@ -64,7 +64,7 @@ const intro =
       <BrandIcon name="shard" size={32} />
       <span class="cw-ledger-name">
         <a href={href('mods/')}>Mods</a>
-        <span class="cw-ledger-sub">{`${releases.mods.length} shards (.cws) · one file for Windows and Linux · needs PulseDepot`}</span>
+        <span class="cw-ledger-sub">{`${modPages().length} mods · one .cws shard per game, the same file for Windows and Linux · needs PulseDepot`}</span>
       </span>
       <a class="cw-button primary" href={href('downloads/#mods')}>Download</a>
     </div>

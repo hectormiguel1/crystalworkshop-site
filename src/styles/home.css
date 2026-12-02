@@ -358,10 +358,17 @@ body:has(.cw-home) .site-footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.35rem 0.25rem;
   color: var(--cw-muted);
   font-family: var(--sl-font-mono);
   font-size: 0.75rem;
+}
+/* A mod for all three games keeps its tags, version and stage on one line. */
+.cw-mod-meta .pill {
+  padding-inline: 0.4rem;
+}
+.cw-mod-meta .pill.game {
+  padding-inline-start: 0.55rem;
 }
 
 /* ------------------------------------------------------------ downloads */

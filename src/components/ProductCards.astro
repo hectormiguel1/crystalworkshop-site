@@ -1,7 +1,7 @@
 ---
 import BrandIcon from './BrandIcon.astro';
 import StoreBadges from './StoreBadges.astro';
-import { releases, href, stageLabel } from '../lib/data';
+import { releases, href, stageLabel, modPages, publicName } from '../lib/data';
 
 const blurbs: Record<string, string> = {
   pulsedepot: 'The mod manager for players. Add mods, put them in order, review what changes, apply. It installs Crux for you.',
@@ -29,7 +29,7 @@ const products = order.map((id) => releases.products.find((p) => p.id === id)).f
   <a class="product" href={href('mods/')}>
     <BrandIcon name="shard" size={56} />
     <strong>Mods</strong>
-    <span class="pill kind">{releases.mods.length} mods</span>
-    <p>{releases.mods.map((m) => m.name).join(', ')}. Each one installs with PulseDepot.</p>
+    <span class="pill kind">{modPages().length} mods</span>
+    <p>{modPages().map((p) => publicName(p.builds[0])).join(', ')}. Each one installs with PulseDepot.</p>
   </a>
 </div>

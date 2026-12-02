@@ -1,9 +1,26 @@
 ---
+// The mods list: one card per mod with its games. A mod made for several
+// games has one page with a game picker; when the list is filtered by a game,
+// its card opens the page with that game chosen (#game-xiii2).
 import BrandIcon from './BrandIcon.astro';
 import StoreBadges from './StoreBadges.astro';
-import { releases, href, gameShort, gameName, stageLabel, bytes, item } from '../lib/data';
+import { modPages, buildGame, publicName, href, gameShort, gameName, stageLabel, bytes, item, type Store } from '../lib/data';
 
-const games = [...new Set(releases.mods.flatMap((m) => m.games))];
+const cards = modPages().map(({ docs, builds }) => {
+  const games = [...new Set(builds.flatMap((b) => b.games))];
+  const shot = builds.find((b) => (b.screenshots?.length ?? 0) > 0)?.screenshots?.[0];
+  const stores: Store[] = [];
+  for (const s of builds.flatMap((b) => b.stores ?? [])) if (!stores.some((x) => x.name === s.name && x.status === s.status)) stores.push(s);
+  // One release line when every game has the same version and stage, else one per game.
+  const same = builds.every((b) => b.version === builds[0].version && b.stage === builds[0].stage);
+  const lines = (same ? builds.slice(0, 1) : builds).map((b) => ({
+    stage: b.stage,
+    text: `${same ? '' : `${gameShort(buildGame(b.games))} `}${stageLabel(b.stage)} · v${b.version}`,
+  }));
+  const size = builds.length === 1 ? bytes(builds[0].platforms.windows.bytes) : 'one file per game';
+  return { docs, builds, games, shot, stores, lines, size, many: builds.length > 1 };
+});
+const games = [...new Set(cards.flatMap((c) => c.games))];
 ---
 
 <div class="modgrid not-content" data-modgrid>
@@ -22,30 +39,30 @@ const games = [...new Set(releases.mods.flatMap((m) => m.games))];
   </form>
   <div class="products">
     {
-      releases.mods.map((m) => (
-        <a class="product" href={href(`${m.docs}/`)} data-games={m.games.join(' ')}>
-          {m.screenshots?.[0] && (
+      cards.map((c) => (
+        <a class="product" href={href(`${c.docs}/`)} data-href={href(`${c.docs}/`)} data-games={c.games.join(' ')} data-many={c.many ? '' : undefined}>
+          {c.shot && (
             <>
-              <img class="mod-thumb" src={href(m.screenshots[0].thumb)} alt={m.screenshots[0].alt} width="480" height="263" loading="lazy" decoding="async" />
-              <span class="mod-thumb-cap">{m.screenshots[0].caption}</span>
+              <img class="mod-thumb" src={href(c.shot.thumb)} alt={c.shot.alt} width="480" height="263" loading="lazy" decoding="async" />
+              <span class="mod-thumb-cap">{c.shot.caption}</span>
             </>
           )}
-          <BrandIcon name={m.icon} size={40} />
-          <strong>{m.title ?? m.name}</strong>
+          <BrandIcon name={c.builds[0].icon} size={40} />
+          <strong>{publicName(c.builds[0])}</strong>
           <span>
-            {m.games.map((g) => (
+            {c.games.map((g) => (
               <span class={`pill game game-${g}`} title={gameName(g)}>
                 {gameShort(g)}
               </span>
             ))}{' '}
-            <span class={`pill stage-${m.stage}`}>
-              {stageLabel(m.stage)} · v{m.version}
-            </span>
+            {c.lines.map((l) => (
+              <span class={`pill stage-${l.stage}`}>{l.text}</span>
+            ))}
           </span>
-          <StoreBadges stores={m.stores} />
-          <p>{m.summary}</p>
+          <StoreBadges stores={c.stores} />
+          <p>{c.builds[0].summary}</p>
           <p class="mod-needs-line">
-            Needs {(m.requires ?? []).map((r) => item(r).name).join(', ')} · {bytes(m.platforms.windows.bytes)}
+            Needs {(c.builds[0].requires ?? []).map((r) => item(r).name).join(', ')} · {c.size}
           </p>
         </a>
       ))
@@ -55,10 +72,14 @@ const games = [...new Set(releases.mods.flatMap((m) => m.games))];
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-modgrid]').forEach((root) => {
-    const cards = [...root.querySelectorAll<HTMLElement>('[data-games]')];
+    const cards = [...root.querySelectorAll<HTMLAnchorElement>('a[data-games]')];
     root.addEventListener('change', () => {
       const g = root.querySelector<HTMLInputElement>('input[name="modgame"]:checked')?.value ?? '';
-      for (const c of cards) c.hidden = !!g && !(c.dataset.games ?? '').split(' ').includes(g);
+      for (const c of cards) {
+        const has = (c.dataset.games ?? '').split(' ').includes(g);
+        c.hidden = !!g && !has;
+        if (c.dataset.many !== undefined) c.href = `${c.dataset.href}${g && has ? `#game-${g}` : ''}`;
+      }
     });
   });
 </script>

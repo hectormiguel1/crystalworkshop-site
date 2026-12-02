@@ -1,5 +1,5 @@
 ---
-import { releases, href, gameShort, stageLabel } from '../../lib/data';
+import { releases, modPages, pageHref, publicName, href, gameShort, stageLabel } from '../../lib/data';
 
 // What CrystalWorkshop does per game (the "What works where" table on the overview).
 const lines: Record<string, string> = {
@@ -7,9 +7,15 @@ const lines: Record<string, string> = {
   xiii2: 'Most editors; some exports not yet tested in game.',
   lr: 'Most editors; some exports not yet tested in game.',
 };
+// One mod page per mod; a mod made for several games is listed under each game,
+// and its link opens the page with that game chosen.
+const pages = modPages();
 const games = Object.values(releases.games).map((g) => ({ ...g, mods: releases.mods.filter((m) => m.games.includes(g.id)) }));
-const pictured = releases.mods.filter((m) => (m.screenshots?.length ?? 0) > 0).slice(0, 4);
-const count = releases.mods.length;
+const pictured = pages
+  .map((p) => ({ ...p, shot: p.builds.find((b) => (b.screenshots?.length ?? 0) > 0)?.screenshots?.[0] }))
+  .filter((p) => p.shot)
+  .slice(0, 4);
+const count = pages.length;
 ---
 
 <section class="cw-band" id="mods" data-product="mods" aria-labelledby="cw-mods-title">
@@ -34,7 +40,7 @@ const count = releases.mods.length;
             {g.mods.map((m, i) => (
               <>
                 {i > 0 && ', '}
-                <a href={href(`${m.docs}/`)}>{m.title ?? m.name}</a>
+                <a href={pageHref(m)}>{publicName(m)}</a>
               </>
             ))}
           </p>
@@ -44,21 +50,24 @@ const count = releases.mods.length;
   </div>
   <ul class="cw-mods">
     {
-      pictured.map((m) => {
-        const s = m.screenshots![0];
+      pictured.map((p) => {
+        const s = p.shot!;
+        const first = p.builds[0];
+        const games = [...new Set(p.builds.flatMap((b) => b.games))];
+        const same = p.builds.every((b) => b.version === first.version && b.stage === first.stage);
         return (
           <li>
-            <a class="cw-mod" href={href(`${m.docs}/`)}>
+            <a class="cw-mod" href={href(`${p.docs}/`)}>
               <img class="cw-mod-thumb" src={href(s.thumb)} width="480" height="263" alt={s.alt} loading="lazy" decoding="async" />
               <span class="cw-mod-cap">{s.caption}</span>
               <span class="cw-mod-body">
-                <strong>{m.title ?? m.name}</strong>
+                <strong>{publicName(first)}</strong>
                 <span class="cw-mod-meta">
-                  {m.games.map((g) => (
+                  {games.map((g) => (
                     <span class={`pill game game-${g}`}>{gameShort(g)}</span>
                   ))}
-                  <span>{`v${m.version}`}</span>
-                  <span class={`pill stage-${m.stage}`}>{stageLabel(m.stage)}</span>
+                  {same && <span>{`v${first.version}`}</span>}
+                  {same && <span class={`pill stage-${first.stage}`}>{stageLabel(first.stage)}</span>}
                 </span>
               </span>
             </a>
