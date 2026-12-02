@@ -12,15 +12,23 @@ import { href } from '../../lib/data';
   <p>FINAL FANTASY is a trademark of Square Enix. These are unofficial fan tools, not affiliated with or endorsed by Square Enix.</p>
 </div>
 
-<dialog class="lightbox" aria-label="Screenshot" data-lightbox>
-  <form method="dialog">
-    <button class="lightbox-close" aria-label="Close">×</button>
-  </form>
-  <img alt="" data-lightbox-img />
-  <p class="lightbox-caption" data-lightbox-caption></p>
+<dialog class="cw-lightbox" aria-label="Screenshot" data-lightbox>
+  <div class="cw-lightbox-body" data-lightbox-body>
+    <img alt="" data-lightbox-img />
+  </div>
+  <div class="cw-lightbox-bar">
+    <p class="cw-lightbox-cap" data-lightbox-caption></p>
+    <button type="button" class="cw-button" data-lightbox-mode aria-pressed="false">Actual size</button>
+    <a class="cw-button ghost" data-lightbox-open href="#" target="_blank" rel="noopener">Open image</a>
+    <form method="dialog">
+      <button type="submit" class="cw-button">Close</button>
+    </form>
+  </div>
 </dialog>
 
 <script>
+  import '../../scripts/lightbox';
+
   // Copy buttons (SHA-256 sums and the like).
   document.addEventListener('click', async (ev) => {
     const btn = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-copy]');
@@ -44,33 +52,4 @@ import { href } from '../../lib/data';
       btn.classList.remove('copied');
     }, 1600);
   });
-
-  // Screenshot lightbox: click (or Enter) on a content image opens it full size.
-  const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]');
-  const big = document.querySelector<HTMLImageElement>('[data-lightbox-img]');
-  const caption = document.querySelector<HTMLElement>('[data-lightbox-caption]');
-  if (dialog && big && caption) {
-    const images = document.querySelectorAll<HTMLImageElement>('.sl-markdown-content img:not(.pixel, .brand-icon, .not-content img)');
-    images.forEach((img) => {
-      img.tabIndex = 0;
-      img.setAttribute('role', 'button');
-      img.setAttribute('aria-label', `Enlarge: ${img.alt || 'screenshot'}`);
-      const open = () => {
-        big.src = img.currentSrc || img.src;
-        big.alt = img.alt;
-        caption.textContent = img.alt;
-        dialog.showModal();
-      };
-      img.addEventListener('click', open);
-      img.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          open();
-        }
-      });
-    });
-    dialog.addEventListener('click', (e) => {
-      if (e.target === dialog || e.target === big) dialog.close();
-    });
-  }
 </script>

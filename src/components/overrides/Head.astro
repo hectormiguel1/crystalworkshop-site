@@ -1,5 +1,6 @@
 ---
 import Default from '@astrojs/starlight/components/Head.astro';
+import releases from '../../data/releases.json';
 
 // One Open Graph image per section (public/og/*.png, made by the generator).
 const id = Astro.locals.starlightRoute.id || '';
@@ -7,6 +8,13 @@ const section = id === '' || id === 'index' ? 'home' : id.split('/')[0];
 const known = ['home', 'downloads', 'changelog', 'crystalworkshop', 'pulsedepot', 'crux', 'mods', 'legal'];
 const og = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}og/${known.includes(section) ? section : 'home'}.png`;
 const image = Astro.site ? new URL(og, Astro.site).href : og;
+
+// Accent scope on <html> (src/styles/theme.css): PulseDepot and mod pages use Pulse
+// violet, CrystalWorkshop, Crux and the SDK Crystal cyan. Mod pages also get their game.
+const scopes: Record<string, string> = { pulsedepot: 'pulsedepot', crystalworkshop: 'crystalworkshop', crux: 'crux', sdk: 'crux', mods: 'mods' };
+const product = scopes[section] ?? '';
+const mod = section === 'mods' ? releases.mods.find((m) => `mods/${m.id}` === id) : undefined;
+const game = mod?.games?.[0] ?? '';
 ---
 
 <Default />
@@ -15,3 +23,7 @@ const image = Astro.site ? new URL(og, Astro.site).href : og;
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content={image} />
+<script is:inline define:vars={{ product, game }}>
+  if (product) document.documentElement.dataset.product = product;
+  if (game) document.documentElement.dataset.game = game;
+</script>

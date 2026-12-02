@@ -1,0 +1,10 @@
+---
+// The home page draws its own heading (components/home/HomeHero.astro); the
+// skip link still needs the #_top target there.
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+
+const id = Astro.locals.starlightRoute?.id ?? '';
+const home = id === '' || id === 'index';
+---
+
+{home ? <span id="_top"></span> : <Default {...Astro.props} />}

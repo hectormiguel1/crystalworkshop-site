@@ -53,15 +53,19 @@ function names(root: HTMLElement): Record<string, string> {
   }
 }
 
+/** An issue title as visitors read it: without a leading "[Product]" tag (the product pill shows that). */
+const publicTitle = (title: string) => title.replace(/^\s*\[[^\]]*\]\s*/, '');
+
 function issueItem(i: Issue, products: Record<string, string>, showStatus = true): HTMLLIElement {
   const li = el('li', 'st-issue');
-  const a = el('a', 'st-title', i.title);
+  const a = el('a', 'st-title', publicTitle(i.title));
   a.href = i.url;
   a.rel = 'noopener';
   li.append(a);
   const meta = el('span', 'st-meta');
   if (showStatus) meta.append(el('span', `pill st-${i.status}`, i.status === 'fixed' && i.fixedIn ? `Fixed in ${i.fixedIn}` : STATUS_LABEL[i.status]));
-  if (i.product) meta.append(el('span', 'pill kind', products[i.product] ?? i.product));
+  // Only published product and mod names; an unknown tracker label is left out.
+  if (i.product && products[i.product]) meta.append(el('span', 'pill kind', products[i.product]));
   meta.append(el('span', 'st-num', `#${i.number}`));
   li.append(meta);
   return li;

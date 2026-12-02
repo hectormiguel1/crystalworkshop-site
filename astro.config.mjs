@@ -17,8 +17,22 @@ const group = (label, items, extra = {}) => ({ label, items, ...extra });
 // Redirect targets are written as-is into the meta refresh, so they carry the base.
 const to = (path) => `${base.replace(/\/$/, '')}${path}`;
 
+// A screenshot written as "![alt](image)" alone in its paragraph gets its alt text as a caption bar
+// (the same look as "![alt](image)" + "_caption_"); screenshots that already have a caption are left alone.
+const captionFromAlt = () => (tree) => {
+  const walk = (node) => {
+    for (const child of node.children ?? []) walk(child);
+    if (node.type !== 'element' || node.tagName !== 'p') return;
+    const parts = node.children.filter((c) => c.type !== 'text' || c.value.trim());
+    const alt = parts.length === 1 && parts[0].type === 'element' && parts[0].tagName === 'img' ? parts[0].properties?.alt : '';
+    if (alt) node.children.push({ type: 'element', tagName: 'em', properties: {}, children: [{ type: 'text', value: String(alt) }] });
+  };
+  walk(tree);
+};
+
 export default defineConfig({
   site,
+  markdown: { rehypePlugins: [captionFromAlt] },
   base,
   outDir,
   trailingSlash: 'always',
@@ -45,7 +59,7 @@ export default defineConfig({
       head: [
         { tag: 'link', attrs: { rel: 'icon', type: 'image/png', sizes: '32x32', href: `${base.replace(/\/$/, '')}/favicon-32.png` } },
         { tag: 'link', attrs: { rel: 'apple-touch-icon', href: `${base.replace(/\/$/, '')}/apple-touch-icon.png` } },
-        { tag: 'meta', attrs: { name: 'theme-color', content: '#141731' } },
+        { tag: 'meta', attrs: { name: 'theme-color', content: '#151A25' } },
       ],
       customCss: [
         '@fontsource-variable/inter/index.css',
@@ -53,10 +67,15 @@ export default defineConfig({
         '@fontsource/jetbrains-mono/700.css',
         './src/styles/theme.css',
         './src/styles/components.css',
+        './src/styles/nav.css',
+        './src/styles/media.css',
+        './src/styles/home.css',
       ],
       components: {
         Head: './src/components/overrides/Head.astro',
         Footer: './src/components/overrides/Footer.astro',
+        PageTitle: './src/components/overrides/PageTitle.astro',
+        SocialIcons: './src/components/overrides/SocialIcons.astro',
       },
       lastUpdated: false,
       credits: false,
@@ -144,13 +163,14 @@ export default defineConfig({
           { label: 'API reference', link: '/sdk/reference/' },
           { label: 'Source on GitHub', link: 'https://github.com/hectormiguel1/workshop-extension-sdk', attrs: { target: '_blank', rel: 'noopener' } },
         ], { collapsed: true }),
+        // Mods by game: the group of the current page opens by itself.
         group('Mods', [
           { label: 'All mods', link: '/mods/' },
-          ...releases.mods.map((m) => ({
-            label: m.name,
-            link: `/mods/${m.id}/`,
-            badge: { text: m.games.map((g) => releases.games[g].short).join(' / '), variant: 'note' },
-          })),
+          ...Object.values(releases.games).map((g) => {
+            const mods = releases.mods.filter((m) => m.games.includes(g.id));
+            const name = { xiii: 'FINAL FANTASY XIII', xiii2: 'FINAL FANTASY XIII-2', lr: 'LIGHTNING RETURNS' }[g.id] || g.name;
+            return group(`${name} (${mods.length})`, mods.map((m) => ({ label: m.name, link: `/mods/${m.id}/` })), { collapsed: true });
+          }),
         ], { collapsed: false }),
         group('Legal', [
           { label: 'Licence', link: '/legal/' },

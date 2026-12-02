@@ -1,0 +1,28 @@
+---
+// Header task links. Starlight renders SocialIcons in the header on desktop and
+// in the menu on phones, so the four links are on every page.
+import Default from '@astrojs/starlight/components/SocialIcons.astro';
+import BrandIcon from '../BrandIcon.astro';
+import { href } from '../../lib/data';
+
+const id = Astro.locals.starlightRoute?.id ?? '';
+const links = [
+  { label: 'Install mods', path: 'pulsedepot/', section: 'pulsedepot', icon: 'pulsedepot', product: 'pulsedepot' },
+  { label: 'Make mods', path: 'crystalworkshop/', section: 'crystalworkshop', icon: 'crystalworkshop', product: 'crystalworkshop' },
+  { label: 'Mods', path: 'mods/', section: 'mods', icon: '', product: 'mods' },
+  { label: 'Downloads', path: 'downloads/', section: 'downloads', icon: '', product: '' },
+];
+const current = (section: string) => (id === section ? 'page' : id.startsWith(`${section}/`) ? 'true' : undefined);
+---
+
+<nav class="cw-task-nav" aria-label="Sections">
+  {
+    links.map((l) => (
+      <a href={href(l.path)} aria-current={current(l.section)} data-product={l.product || undefined}>
+        {l.icon && <BrandIcon name={l.icon} size={20} />}
+        {l.label}
+      </a>
+    ))
+  }
+</nav>
+<Default {...Astro.props} />
