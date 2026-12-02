@@ -163,7 +163,9 @@
 .cw-tab-input:nth-of-type(3):checked ~ .cw-tab-panels > .cw-tab-panel:nth-of-type(3),
 .cw-tab-input:nth-of-type(4):checked ~ .cw-tab-panels > .cw-tab-panel:nth-of-type(4),
 .cw-tab-input:nth-of-type(5):checked ~ .cw-tab-panels > .cw-tab-panel:nth-of-type(5),
-.cw-tab-input:nth-of-type(6):checked ~ .cw-tab-panels > .cw-tab-panel:nth-of-type(6) {
+.cw-tab-input:nth-of-type(6):checked ~ .cw-tab-panels > .cw-tab-panel:nth-of-type(6),
+.cw-tab-input:nth-of-type(7):checked ~ .cw-tab-panels > .cw-tab-panel:nth-of-type(7),
+.cw-tab-input:nth-of-type(8):checked ~ .cw-tab-panels > .cw-tab-panel:nth-of-type(8) {
   display: block;
 }
 .cw-tab-input:nth-of-type(1):checked ~ .cw-tab-bar > .cw-tab:nth-of-type(1),
@@ -171,7 +173,9 @@
 .cw-tab-input:nth-of-type(3):checked ~ .cw-tab-bar > .cw-tab:nth-of-type(3),
 .cw-tab-input:nth-of-type(4):checked ~ .cw-tab-bar > .cw-tab:nth-of-type(4),
 .cw-tab-input:nth-of-type(5):checked ~ .cw-tab-bar > .cw-tab:nth-of-type(5),
-.cw-tab-input:nth-of-type(6):checked ~ .cw-tab-bar > .cw-tab:nth-of-type(6) {
+.cw-tab-input:nth-of-type(6):checked ~ .cw-tab-bar > .cw-tab:nth-of-type(6),
+.cw-tab-input:nth-of-type(7):checked ~ .cw-tab-bar > .cw-tab:nth-of-type(7),
+.cw-tab-input:nth-of-type(8):checked ~ .cw-tab-bar > .cw-tab:nth-of-type(8) {
   background: var(--cw-accent-sel);
   color: var(--cw-text);
   font-weight: 600;
@@ -182,7 +186,9 @@
 .cw-tab-input:nth-of-type(3):focus-visible ~ .cw-tab-bar > .cw-tab:nth-of-type(3),
 .cw-tab-input:nth-of-type(4):focus-visible ~ .cw-tab-bar > .cw-tab:nth-of-type(4),
 .cw-tab-input:nth-of-type(5):focus-visible ~ .cw-tab-bar > .cw-tab:nth-of-type(5),
-.cw-tab-input:nth-of-type(6):focus-visible ~ .cw-tab-bar > .cw-tab:nth-of-type(6) {
+.cw-tab-input:nth-of-type(6):focus-visible ~ .cw-tab-bar > .cw-tab:nth-of-type(6),
+.cw-tab-input:nth-of-type(7):focus-visible ~ .cw-tab-bar > .cw-tab:nth-of-type(7),
+.cw-tab-input:nth-of-type(8):focus-visible ~ .cw-tab-bar > .cw-tab:nth-of-type(8) {
   outline: 2px solid var(--cw-accent);
   outline-offset: -2px;
 }

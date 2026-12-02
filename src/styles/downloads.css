@@ -1,0 +1,92 @@
+/* Downloads page: the mods as compact rows grouped by game (ModLedger.astro).
+   Row: icon | name (two cells) | Download, then version | scans on a second line. */
+.cw-modlist-group {
+  margin-top: 1.25rem;
+}
+.cw-modlist-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  color: var(--cw-text);
+  font-size: var(--sl-text-h3);
+}
+.cw-modlist .cw-ledger {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cw-modlist .cw-ledger-row {
+  grid-template-columns: 2rem auto minmax(0, 1fr) auto;
+  margin: 0;
+}
+.cw-modlist .cw-ledger-sub code {
+  font-size: 0.75rem;
+  overflow-wrap: break-word;
+}
+.cw-modlist .cw-ledger-row > img {
+  grid-row: 1 / 3;
+}
+.cw-modlist .cw-ledger-name {
+  grid-column: 2 / 4;
+  grid-row: 1;
+}
+.cw-modlist .cw-ledger-ver {
+  grid-column: 2;
+  grid-row: 2;
+}
+.cw-modlist .cw-ledger-scans {
+  flex-wrap: wrap;
+  grid-column: 3;
+  grid-row: 2;
+  justify-content: flex-start;
+}
+.cw-modlist .cw-ledger-row > .cw-button {
+  grid-column: 4;
+  grid-row: 1 / 3;
+}
+@media (max-width: 60rem) {
+  .cw-modlist .cw-ledger-row {
+    grid-template-columns: 2rem minmax(0, 1fr);
+  }
+  .cw-modlist .cw-ledger-row > img,
+  .cw-modlist .cw-ledger-name,
+  .cw-modlist .cw-ledger-ver,
+  .cw-modlist .cw-ledger-scans,
+  .cw-modlist .cw-ledger-row > .cw-button {
+    grid-row: auto;
+  }
+  .cw-modlist .cw-ledger-name,
+  .cw-modlist .cw-ledger-ver,
+  .cw-modlist .cw-ledger-scans,
+  .cw-modlist .cw-ledger-row > .cw-button {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+.cw-modrow {
+  scroll-margin-top: 5rem;
+}
+.cw-modrow:target {
+  box-shadow: inset 3px 0 0 var(--cw-accent);
+}
+.cw-modrow-more {
+  grid-column: 2 / -1;
+  color: var(--cw-body);
+  font-size: 0.8125rem;
+}
+.cw-modrow-more summary {
+  width: fit-content;
+  color: var(--cw-accent);
+  cursor: pointer;
+}
+.cw-modrow-sha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin: 0.4rem 0;
+}
+.cw-modlist .rc-reqs {
+  margin: 0.25rem 0 0;
+}

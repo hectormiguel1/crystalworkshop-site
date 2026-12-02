@@ -1,0 +1,428 @@
+/* Inner pages: the download card and the screenshot gallery of a mod page
+   (ModHeader.astro, Gallery.astro), Features cards and tables in the docs,
+   the wider column of the two product overviews, and the mod list on the
+   Downloads page (ModLedger.astro). The gallery and the platform switch use
+   radio buttons, so they work without JavaScript. */
+
+/* ------------------------------------------------- mod download card */
+.cw-modhead {
+  margin: 0 0 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--cw-divider);
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--cw-prism-a), var(--cw-prism-b)) top / 100% 2px no-repeat, var(--cw-panel);
+}
+.cw-modhead-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.cw-modhead-top > .brand-icon {
+  flex: none;
+}
+.cw-modhead h1 {
+  margin: 0;
+  color: var(--cw-text);
+  font-size: var(--sl-text-h1);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.cw-modhead .rc-meta {
+  margin-top: 0.4rem;
+}
+.cw-modhead-needs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.5rem;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--cw-divider);
+}
+.cw-modhead-needs > .store-badges {
+  margin-inline-start: auto;
+}
+.cw-modhead-label {
+  margin-inline-end: 0.25rem;
+  color: var(--cw-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cw-need {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2rem;
+  color: var(--cw-text);
+}
+.cw-need > .brand-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Download block: the Windows / Linux switch is two radio buttons. */
+.cw-dl {
+  position: relative;
+  margin-top: 1rem;
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid var(--cw-divider);
+  border-radius: 6px;
+  background: var(--cw-surface);
+}
+.cw-os-input,
+.cw-gal-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.cw-dl-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.cw-seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--cw-divider-strong);
+  border-radius: 6px;
+  background: var(--cw-panel);
+}
+.cw-seg label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0 0.75rem;
+  border-radius: 4px;
+  color: var(--cw-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+.cw-seg label:hover {
+  background: var(--cw-hover);
+  color: var(--cw-text);
+}
+@media (pointer: coarse) {
+  .cw-seg label {
+    min-height: 2.75rem;
+  }
+}
+.cw-os-input[id$='-windows']:checked ~ .cw-dl-top label[for$='-windows'],
+.cw-os-input[id$='-linux']:checked ~ .cw-dl-top label[for$='-linux'] {
+  background: var(--cw-accent-sel);
+  color: var(--cw-text);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--cw-accent);
+}
+.cw-os-input[id$='-windows']:focus-visible ~ .cw-dl-top label[for$='-windows'],
+.cw-os-input[id$='-linux']:focus-visible ~ .cw-dl-top label[for$='-linux'] {
+  outline: 2px solid var(--cw-accent);
+  outline-offset: 1px;
+}
+.cw-dl-os {
+  display: none;
+}
+.cw-os-input[id$='-windows']:checked ~ .cw-dl-os[data-os='windows'],
+.cw-os-input[id$='-linux']:checked ~ .cw-dl-os[data-os='linux'] {
+  display: block;
+}
+.cw-dl-facts {
+  margin: 0.75rem 0;
+  border-top: 1px solid var(--cw-divider);
+}
+.cw-dl-facts > div {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--cw-divider);
+}
+.cw-dl-facts dt {
+  color: var(--cw-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.cw-dl-facts dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  min-width: 0;
+  margin: 0;
+  color: var(--cw-text);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+.cw-dl-facts code {
+  font-size: 0.8125rem;
+}
+.cw-dl-facts .copy-btn {
+  margin-inline-start: 0;
+}
+.cw-sha {
+  min-width: 0;
+}
+.cw-sha summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  list-style: none;
+}
+.cw-sha summary::-webkit-details-marker {
+  display: none;
+}
+.cw-sha summary span {
+  color: var(--cw-accent);
+  font-size: 0.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.cw-sha .sha {
+  display: block;
+  margin-top: 0.3rem;
+}
+.cw-btn-meta {
+  font-family: var(--sl-font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+.cw-modhead .rc-reqs {
+  margin: 0.25rem 0 0;
+}
+@media (max-width: 40rem) {
+  .cw-modhead {
+    padding: 1rem;
+  }
+  .cw-modhead-top > .brand-icon {
+    width: 36px;
+    height: 36px;
+  }
+  .cw-dl-facts > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cw-modhead-needs > .store-badges {
+    margin-inline-start: 0;
+  }
+}
+
+/* ---------------------------------------------- screenshot gallery */
+.cw-gal {
+  position: relative;
+  min-width: 0;
+  margin-block: 1rem 1.5rem;
+}
+.cw-gal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--cw-divider-strong);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  background: var(--cw-panel);
+  font-size: 0.8125rem;
+}
+.cw-gal-path {
+  color: var(--cw-caption);
+  font-family: var(--sl-font-mono);
+  font-size: 0.75rem;
+}
+.cw-gal-head > .pill {
+  margin-inline-start: auto;
+}
+.cw-gal .cw-shot-frame {
+  border-radius: 0;
+}
+.cw-gal-count {
+  color: var(--cw-text);
+  font-family: var(--sl-font-mono);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+.cw-gal-panel {
+  display: none;
+}
+.cw-gal-panels > .cw-gal-panel:only-child,
+.cw-gal-input:nth-of-type(1):checked ~ .cw-gal-panels > .cw-gal-panel:nth-of-type(1),
+.cw-gal-input:nth-of-type(2):checked ~ .cw-gal-panels > .cw-gal-panel:nth-of-type(2),
+.cw-gal-input:nth-of-type(3):checked ~ .cw-gal-panels > .cw-gal-panel:nth-of-type(3),
+.cw-gal-input:nth-of-type(4):checked ~ .cw-gal-panels > .cw-gal-panel:nth-of-type(4),
+.cw-gal-input:nth-of-type(5):checked ~ .cw-gal-panels > .cw-gal-panel:nth-of-type(5),
+.cw-gal-input:nth-of-type(6):checked ~ .cw-gal-panels > .cw-gal-panel:nth-of-type(6),
+.cw-gal-input:nth-of-type(7):checked ~ .cw-gal-panels > .cw-gal-panel:nth-of-type(7),
+.cw-gal-input:nth-of-type(8):checked ~ .cw-gal-panels > .cw-gal-panel:nth-of-type(8),
+.cw-gal-input:nth-of-type(9):checked ~ .cw-gal-panels > .cw-gal-panel:nth-of-type(9),
+.cw-gal-input:nth-of-type(10):checked ~ .cw-gal-panels > .cw-gal-panel:nth-of-type(10),
+.cw-gal-input:nth-of-type(11):checked ~ .cw-gal-panels > .cw-gal-panel:nth-of-type(11),
+.cw-gal-input:nth-of-type(12):checked ~ .cw-gal-panels > .cw-gal-panel:nth-of-type(12) {
+  display: block;
+}
+.cw-gal-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.cw-gal-thumb {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--cw-divider);
+  border-radius: 6px;
+  background: var(--cw-panel);
+  color: var(--cw-caption);
+  cursor: pointer;
+  user-select: none;
+}
+.cw-gal-thumb:hover {
+  border-color: var(--cw-divider-strong);
+  background: var(--cw-hover);
+}
+.cw-gal-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin: 0;
+  border: 0;
+  object-fit: cover;
+  object-position: left top;
+  background: var(--cw-bezel);
+}
+.cw-gal-thumb span {
+  overflow: hidden;
+  padding: 0.3rem 0.5rem;
+  color: inherit;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cw-gal-thumb b {
+  margin-inline-end: 0.25rem;
+  color: var(--cw-text);
+}
+.cw-gal-input:nth-of-type(1):checked ~ .cw-gal-strip > .cw-gal-thumb:nth-of-type(1),
+.cw-gal-input:nth-of-type(2):checked ~ .cw-gal-strip > .cw-gal-thumb:nth-of-type(2),
+.cw-gal-input:nth-of-type(3):checked ~ .cw-gal-strip > .cw-gal-thumb:nth-of-type(3),
+.cw-gal-input:nth-of-type(4):checked ~ .cw-gal-strip > .cw-gal-thumb:nth-of-type(4),
+.cw-gal-input:nth-of-type(5):checked ~ .cw-gal-strip > .cw-gal-thumb:nth-of-type(5),
+.cw-gal-input:nth-of-type(6):checked ~ .cw-gal-strip > .cw-gal-thumb:nth-of-type(6),
+.cw-gal-input:nth-of-type(7):checked ~ .cw-gal-strip > .cw-gal-thumb:nth-of-type(7),
+.cw-gal-input:nth-of-type(8):checked ~ .cw-gal-strip > .cw-gal-thumb:nth-of-type(8),
+.cw-gal-input:nth-of-type(9):checked ~ .cw-gal-strip > .cw-gal-thumb:nth-of-type(9),
+.cw-gal-input:nth-of-type(10):checked ~ .cw-gal-strip > .cw-gal-thumb:nth-of-type(10),
+.cw-gal-input:nth-of-type(11):checked ~ .cw-gal-strip > .cw-gal-thumb:nth-of-type(11),
+.cw-gal-input:nth-of-type(12):checked ~ .cw-gal-strip > .cw-gal-thumb:nth-of-type(12) {
+  border-color: var(--cw-accent);
+  background: var(--cw-accent-sel);
+  color: var(--cw-text);
+  box-shadow: inset 0 -2px 0 var(--cw-accent);
+}
+.cw-gal-input:nth-of-type(1):focus-visible ~ .cw-gal-strip > .cw-gal-thumb:nth-of-type(1),
+.cw-gal-input:nth-of-type(2):focus-visible ~ .cw-gal-strip > .cw-gal-thumb:nth-of-type(2),
+.cw-gal-input:nth-of-type(3):focus-visible ~ .cw-gal-strip > .cw-gal-thumb:nth-of-type(3),
+.cw-gal-input:nth-of-type(4):focus-visible ~ .cw-gal-strip > .cw-gal-thumb:nth-of-type(4),
+.cw-gal-input:nth-of-type(5):focus-visible ~ .cw-gal-strip > .cw-gal-thumb:nth-of-type(5),
+.cw-gal-input:nth-of-type(6):focus-visible ~ .cw-gal-strip > .cw-gal-thumb:nth-of-type(6),
+.cw-gal-input:nth-of-type(7):focus-visible ~ .cw-gal-strip > .cw-gal-thumb:nth-of-type(7),
+.cw-gal-input:nth-of-type(8):focus-visible ~ .cw-gal-strip > .cw-gal-thumb:nth-of-type(8),
+.cw-gal-input:nth-of-type(9):focus-visible ~ .cw-gal-strip > .cw-gal-thumb:nth-of-type(9),
+.cw-gal-input:nth-of-type(10):focus-visible ~ .cw-gal-strip > .cw-gal-thumb:nth-of-type(10),
+.cw-gal-input:nth-of-type(11):focus-visible ~ .cw-gal-strip > .cw-gal-thumb:nth-of-type(11),
+.cw-gal-input:nth-of-type(12):focus-visible ~ .cw-gal-strip > .cw-gal-thumb:nth-of-type(12) {
+  outline: 2px solid var(--cw-accent);
+  outline-offset: 2px;
+}
+@media (max-width: 40rem) {
+  .cw-gal-strip {
+    grid-auto-columns: 7rem;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+    scrollbar-width: thin;
+  }
+}
+
+/* ------------------------------------------------ mod page sections */
+/* Features: cards in two columns ("- **Name.** text" items). */
+.sl-markdown-content:has(.cw-modhead) :is(h2#features, .sl-heading-wrapper:has(> #features)) + ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+.sl-markdown-content:has(.cw-modhead) :is(h2#features, .sl-heading-wrapper:has(> #features)) + ul > li {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--cw-divider);
+  border-inline-start: 3px solid var(--cw-accent);
+  border-radius: 6px;
+  background: var(--cw-panel);
+  color: var(--cw-body);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.sl-markdown-content:has(.cw-modhead) :is(h2#features, .sl-heading-wrapper:has(> #features)) + ul > li > strong:first-child {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--cw-text);
+}
+
+/* ------------------------------------------------------------ tables */
+/* Words never break inside a cell. On narrow screens each cell keeps a
+   minimum width and the table scrolls sideways inside itself (theme.css
+   makes Markdown tables a block with overflow-x). */
+.sl-markdown-content :is(th, td):not(.not-content *) {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.sl-markdown-content thead th:not(.not-content *) {
+  color: var(--cw-caption);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+@media (max-width: 50rem) {
+  .sl-markdown-content :is(th, td):not(.not-content *) {
+    min-width: 7rem;
+  }
+}
+
+/* ------------------------------------------------ product overviews */
+/* The CrystalWorkshop and PulseDepot overviews hold a .cw-doc-tour: on large
+   screens their column is wider, so the app screens show closer to full size. */
+@media (min-width: 72rem) {
+  :root:has(.cw-doc-tour),
+  :root[data-theme]:has(.cw-doc-tour) {
+    --sl-content-width: 56rem;
+  }
+}
+
+/* ------------------------------------------- mod page: empty title panel */
+body:has(.cw-modhead) .content-panel:has(> .sl-container:empty) {
+  display: none;
+}

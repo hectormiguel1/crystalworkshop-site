@@ -70,6 +70,8 @@ export default defineConfig({
         './src/styles/nav.css',
         './src/styles/media.css',
         './src/styles/home.css',
+        './src/styles/pages.css',
+        './src/styles/downloads.css',
       ],
       components: {
         Head: './src/components/overrides/Head.astro',
