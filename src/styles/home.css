@@ -152,6 +152,31 @@ body:has(.cw-home) .site-footer {
   width: 32px;
   height: 32px;
 }
+/* Phones: Starlight shows no menu button on the splash page, so the four header links repeat under the hero. */
+.cw-phone-links {
+  display: none;
+}
+@media (max-width: 49.99rem) {
+  .cw-phone-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0 0 1rem;
+  }
+  .cw-phone-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    border: 1px solid var(--cw-divider);
+    border-radius: 6px;
+    background: var(--cw-panel);
+    color: var(--cw-text);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+}
 
 /* ------------------------------------------------------- editor tiles */
 .cw-tiles {
@@ -221,6 +246,11 @@ body:has(.cw-home) .site-footer {
   margin: 1rem 0 0;
   color: var(--cw-caption);
   font-size: 0.875rem;
+}
+/* The CrystalWorkshop stage is as wide as its pictures (1152 px) and centred, so no dark gap shows beside them. */
+#make > .cw-tour {
+  max-width: calc(1152px + 2px);
+  margin-inline: auto;
 }
 
 /* ------------------------------------------- PulseDepot beside the game */
