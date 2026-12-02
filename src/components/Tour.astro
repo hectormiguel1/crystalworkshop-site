@@ -1,0 +1,50 @@
+---
+// Tabs over screenshots. They switch with radio buttons, so they work without
+// JavaScript; arrow keys move between tabs (a native radio group). Every
+// panel's picture is a link to the full image. The frame keeps the height of
+// the tallest picture, so switching tabs never moves the page.
+import BrandIcon from './BrandIcon.astro';
+import Shot from './Shot.astro';
+import { shot } from '../lib/shots';
+import type { Tour } from '../lib/tours';
+
+interface Props {
+  tour: Tour;
+  variant?: 'wide' | 'pair' | 'doc';
+}
+const { tour, variant = 'wide' } = Astro.props;
+const imgs = tour.tabs.map((t) => shot(t.shot.name));
+const tallest = imgs.reduce((a, b) => (b.height / b.width > a.height / a.width ? b : a));
+const ratio = `${tallest.width} / ${tallest.height}`;
+const maxHeight = Math.max(...imgs.map((i) => i.height));
+---
+
+<div class={`cw-tour cw-tour-${variant} not-content`} role="group" aria-label={tour.label}>
+  {tour.tabs.map((_, i) => <input class="cw-tab-input" type="radio" name={tour.id} id={`${tour.id}-${i + 1}`} checked={i === 0} />)}
+  <div class="cw-tab-bar">
+    {
+      tour.title && (
+        <span class="cw-tab-title" aria-hidden="true">
+          {tour.title.app !== 'game' && <BrandIcon name={tour.title.app} size={16} />}
+          {tour.title.text}
+        </span>
+      )
+    }
+    {
+      tour.tabs.map((t, i) => (
+        <label class="cw-tab" for={`${tour.id}-${i + 1}`}>
+          {t.label}
+        </label>
+      ))
+    }
+  </div>
+  <div class="cw-tab-panels">
+    {
+      tour.tabs.map((t) => (
+        <div class="cw-tab-panel">
+          <Shot {...t.shot} ratio={ratio} maxHeight={maxHeight} />
+        </div>
+      ))
+    }
+  </div>
+</div>

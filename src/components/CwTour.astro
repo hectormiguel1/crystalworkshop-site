@@ -1,0 +1,10 @@
+---
+// The CrystalWorkshop editor tour on the overview page (crystalworkshop.mdx):
+// the same pictures as the home page, inside the docs column.
+import Tour from './Tour.astro';
+import { cwTour } from '../lib/tours';
+---
+
+<div class="cw-doc-tour not-content" data-product="crystalworkshop">
+  <Tour tour={{ ...cwTour, id: 'doc-cw' }} variant="doc" />
+</div>

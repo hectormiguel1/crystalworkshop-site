@@ -1,0 +1,38 @@
+---
+// One screenshot: the picture is a plain link to the full image (it opens
+// without JavaScript; src/scripts/lightbox.ts turns it into a viewer), with a
+// status-bar caption. Never upscaled: the frame caps at the picture's size.
+import BrandIcon from './BrandIcon.astro';
+import { gameShort } from '../lib/data';
+import { shot } from '../lib/shots';
+import type { ShotProps } from '../lib/tours';
+
+interface Props extends ShotProps {
+  /** CSS aspect-ratio of the frame ("W / H"); a tour passes its tallest picture. */
+  ratio?: string;
+  /** Frame height cap in px (a tour passes its tallest picture's height). */
+  maxHeight?: number;
+}
+const { name, full, alt, caption, app, game, eager = false, ratio, maxHeight } = Astro.props;
+const img = shot(name);
+const big = full ? shot(full) : img;
+const appName = { pulsedepot: 'PulseDepot', crystalworkshop: 'CrystalWorkshop', crux: 'Crux', game: 'In game' }[app];
+const product = app === 'game' ? undefined : app;
+const ribbon = app === 'game' ? game : undefined;
+const frameStyle = `--cw-ratio: ${ratio ?? `${img.width} / ${img.height}`}; --cw-max-h: ${maxHeight ?? img.height}px;`;
+---
+
+<figure class="cw-shot not-content" data-product={product} data-game={ribbon}>
+  <a class="cw-shot-frame" href={big.src} data-zoom data-caption={caption} style={frameStyle}>
+    <img src={img.src} width={img.width} height={img.height} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  </a>
+  <figcaption class="cw-shot-bar">
+    <span class="cw-shot-app">
+      {app !== 'game' && <BrandIcon name={app} size={16} />}
+      {appName}
+    </span>
+    <span class="cw-shot-cap">{caption}</span>
+    {game && <span class={`pill game game-${game}`}>{gameShort(game)}</span>}
+    <a class="cw-shot-enlarge" href={big.src} data-zoom data-caption={caption} aria-label={`Enlarge: ${caption}`}>Enlarge</a>
+  </figcaption>
+</figure>
