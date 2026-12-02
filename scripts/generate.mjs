@@ -256,11 +256,6 @@ function modShots(slug, dir) {
   return { screenshots, gallery };
 }
 
-/** MDX-safe text for an image's alt or caption. */
-function plainText(s) {
-  return s.replace(/[{}<>[\]*_`\\]/g, ' ').replace(/\s+/g, ' ').trim();
-}
-
 function modReleases(names, date) {
   const base = path.join(RELEASE, 'mods');
   if (!existsSync(base)) return [];
@@ -577,6 +572,9 @@ function frontmatter(fields) {
 
 const IMPORTS = "import { Tabs, TabItem, Steps, Aside, Badge, LinkCard, CardGrid } from '@astrojs/starlight/components';";
 
+// The CrystalWorkshop overview: the text above the "From an edit to a shard" gallery (CwFlow.astro).
+const CW_FLOW_INTRO = 'Every change waits in your project until you export it. Follow one price change: a query, a dry run, the Changes page, and the shard export.';
+
 async function wikiPages() {
   const dir = path.join(DOCS, 'wiki/crystalworkshop');
   if (!existsSync(dir)) {
@@ -593,14 +591,36 @@ async function wikiPages() {
     let converted = convertWiki(body, slug, imgMap);
     // The overview shows the editor tour (CwTour) instead of the empty Welcome screen.
     if (file === 'Home') converted = converted.replace(/\n\n!\[[^\]]*\]\([^)]*\/welcome\.webp\)(?=\n)/, '');
+    // Overview layout: introduction, editor tour, one change from edit to shard, download, alpha note,
+    // learning path, then the rest. The learning path lists the guides, so the Getting started list is left out.
+    if (file === 'Home') {
+      const parts = converted.match(/^([\s\S]*?)\n\n(:::caution[\s\S]*?\n:::)\n\n([\s\S]*)$/);
+      if (parts) {
+        const rest = parts[3].replace(/^## Getting started\n[\s\S]*?\n(?=## )/m, '');
+        converted = [
+          parts[1],
+          '## The editors',
+          '<CwTour />',
+          '## From an edit to a shard',
+          CW_FLOW_INTRO,
+          '<CwFlow />',
+          '## Download',
+          '<ReleaseCard id="crystalworkshop" compact />',
+          parts[2],
+          '<LearningPath />',
+          rest,
+        ].join('\n\n');
+      }
+    }
     const fm = { title, description };
     if (file === 'Home') {
       fm.sidebar = { label: 'Overview', badge: { text: 'Alpha', variant: 'caution' } };
     }
     const depth = slug.split('/').length;
     const up = '../'.repeat(depth + 1);
-    const header = file === 'Home' ? `import ReleaseCard from '${up}components/ReleaseCard.astro';\nimport LearningPath from '${up}components/LearningPath.astro';\nimport CwTour from '${up}components/CwTour.astro';\n` : '';
-    const extra = file === 'Home' ? '\n\n<ReleaseCard id="crystalworkshop" compact />\n\n<CwTour />\n\n<LearningPath />' : '';
+    const header = file === 'Home' ? `import ReleaseCard from '${up}components/ReleaseCard.astro';\nimport LearningPath from '${up}components/LearningPath.astro';\nimport CwTour from '${up}components/CwTour.astro';\nimport CwFlow from '${up}components/CwFlow.astro';\n` : '';
+    // Only when the overview layout above did not apply (the wiki Home changed shape).
+    const extra = file === 'Home' && !converted.includes('<CwTour />') ? '\n\n<ReleaseCard id="crystalworkshop" compact />\n\n<CwTour />\n\n<LearningPath />' : '';
     write(fileOf(slug), `${frontmatter(fm)}\n${IMPORTS}\n${header}\n${GENERATED}\n${extra}\n\n${converted}\n`);
   }
   log(`wrote ${WIKI.length} CrystalWorkshop pages`);
@@ -642,12 +662,15 @@ function modPages(rel) {
       .join('\n\n');
     body = body.replace(/\n- Includes open-source components; their licences are listed in THIRD-PARTY-NOTICES\.txt\./, `\n- Includes open-source components; see [its third-party notices](${rel_(slug, 'legal/third-party')}).`);
     body = body.replace(/^(FINAL FANTASY XIII(?:-2)? is a trademark[^\n]*)$/m, '');
+    // Notes for players of a mod's earlier name: say plainly that it is the same mod, renamed.
+    const current = m.title.replace(/^.*?—\s*/, '');
+    body = body.replace(/^Upgrading from (.+?) (\d+\.\d+\.\d+): remove (?:it|.+?) in PulseDepot, then add (.+?) and Apply\./gm, (_, old, v, now) => `Previously named ${old} (version ${v}). If that version is installed, remove it in PulseDepot, then add ${now} and Apply.`);
+    body = body.replace(/earlier stand-alone version of (.+?) is installed/g, (s, old) => (old === current || old === 'this mod' ? s : `earlier stand-alone version of this mod (then named ${old}) is installed`));
     let converted = stepLists(escapeMdx(sanitize(asides(`${intro}\n\n${body}`))), /^(Install|Using the mod)$/).trim();
     if (m.gallery?.length) {
-      const shots = m.gallery.map((g) => `![${plainText(g.alt)}](${imageRef(slug, g.file)})\n_${plainText(g.caption)}_`).join('\n\n');
-      // In-game screenshots right after the introduction (before Features).
+      // In-game screenshots right after the introduction (before Features), as one gallery (ModShots.astro).
       const at = converted.search(/^## /m);
-      const block = `## Screenshots\n\n${shots}\n\n`;
+      const block = `## Screenshots\n\n<ModShots id="${m.id}" />\n\n`;
       converted = at < 0 ? `${converted}\n\n${block}` : `${converted.slice(0, at)}${block}${converted.slice(at)}`;
     }
     const fm = {
@@ -655,9 +678,10 @@ function modPages(rel) {
       description: m.summary,
       sidebar: { label: m.name, badge: { text: m.games.map((g) => GAMES[g].short).join(' / '), variant: 'note' } },
     };
+    const shotsImport = m.gallery?.length ? "import ModShots from '../../../components/ModShots.astro';\n" : '';
     write(
       fileOf(slug),
-      `${frontmatter(fm)}\n${IMPORTS}\nimport ModHeader from '../../../components/ModHeader.astro';\nimport ChangelogList from '../../../components/ChangelogList.astro';\n\n${GENERATED}\n\n<ModHeader id="${m.id}" />\n\n${converted}\n\n## Changelog\n\n<ChangelogList product="${m.id}" />\n`,
+      `${frontmatter(fm)}\n${IMPORTS}\nimport ModHeader from '../../../components/ModHeader.astro';\nimport ChangelogList from '../../../components/ChangelogList.astro';\n${shotsImport}\n${GENERATED}\n\n<ModHeader id="${m.id}" />\n\n${converted}\n\n## Changelog\n\n<ChangelogList product="${m.id}" />\n`,
     );
   }
   log(`wrote ${rel.mods.length} mod pages`);
