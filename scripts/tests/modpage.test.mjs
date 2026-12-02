@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { blocks, buildGame, buildPath, buildsOf, mergeBodies, modGroup, modPagesOf, publicName } from '../lib/modpage.mjs';
+import { blocks, buildGame, buildPath, buildsOf, mergeBodies, modGroup, modPagesOf, pageSummary, publicName, shortSummary } from '../lib/modpage.mjs';
 
 const mods = [
   { id: 'pain-your-way', title: 'XIII — Pain Your Way', games: ['xiii'], docs: 'mods/pain-your-way' },
@@ -51,4 +51,19 @@ test('mergeBodies: shared text once, differences in ForGame blocks', () => {
     ].join('\n\n'),
   );
   assert.equal(mergeBodies([{ game: 'xiii', body: '  One game.\n' }]), 'One game.');
+});
+
+test('shortSummary: whole sentences, at most 200 characters, never a closing colon', () => {
+  assert.equal(shortSummary('Choose what FINAL FANTASY XIII (Steam) gives you after battles and from treasure:'), 'Choose what FINAL FANTASY XIII (Steam) gives you after battles and from treasure.');
+  assert.equal(shortSummary('Pain Your Way makes the enemies tougher. When a battle starts, each enemy is made stronger:'), 'Pain Your Way makes the enemies tougher.');
+  assert.equal(shortSummary(`${'A'.repeat(150)}. ${'B'.repeat(60)}.`), `${'A'.repeat(150)}.`);
+  assert.equal(shortSummary('One. Two.'), 'One. Two.');
+});
+
+test('pageSummary: one game keeps its summary; several games get a game-neutral first sentence', () => {
+  assert.equal(pageSummary([{ summary: 'Only XIII. Two.' }]), 'Only XIII. Two.');
+  assert.equal(pageSummary([{ summary: 'Pain Your Way makes the enemies in FINAL FANTASY XIII (Steam) tougher.' }, { summary: 'x' }]), 'Pain Your Way makes the enemies in the game tougher.');
+  assert.equal(pageSummary([{ summary: 'Adds more accessory slots to FINAL FANTASY XIII: up to seven per character.' }, { summary: 'x' }]), 'Adds more accessory slots to the game.');
+  assert.equal(pageSummary([{ summary: 'Shrinks the HUD of FINAL FANTASY XIII, around the centre. Menus stay.' }, { summary: 'x' }]), 'Shrinks the HUD of the game.');
+  assert.equal(pageSummary([{ summary: 'Choose what LIGHTNING RETURNS: FINAL FANTASY XIII gives you.' }, { summary: 'x' }]), 'Choose what the game gives you.');
 });

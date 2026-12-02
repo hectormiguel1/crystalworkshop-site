@@ -36,6 +36,43 @@ export function modPagesOf(mods) {
 /** Public name of a mod: its title without the game prefix ("XIII-2 — Accessorize" -> "Accessorize"). */
 export const publicName = (m) => (m.title ?? m.name).replace(/^.*?—\s*/, '');
 
+// ------------------------------------------------------------ summaries
+
+const SENTENCE = /(?<=[.!?])\s+(?=[A-Z])/;
+
+/**
+ * Summary of a mod release (cards, page description): whole sentences of the
+ * README's first paragraph, at most `max` characters (always the first
+ * sentence). A sentence that ends in a colon introduces a list: it is left
+ * out, or, as the only sentence, ends in a full stop instead.
+ */
+export function shortSummary(text, max = 200) {
+  const out = [];
+  for (const s of text.trim().split(SENTENCE)) {
+    if (s.endsWith(':')) {
+      if (!out.length) out.push(`${s.slice(0, -1)}.`);
+      break;
+    }
+    if (out.length && [...out, s].join(' ').length > max) break;
+    out.push(s);
+  }
+  return out.join(' ');
+}
+
+const GAME_NAME = /(?:LIGHTNING RETURNS: )?FINAL FANTASY XIII(?:-2)?(?: \(Steam\))?/g;
+
+/**
+ * Summary of a mod page (builds in game order): one build keeps its own
+ * summary; a page shared by several games gets the default build's first
+ * sentence up to its first comma or colon, with the game named "the game".
+ */
+export function pageSummary(builds) {
+  const s = builds[0].summary ?? '';
+  if (builds.length < 2) return s;
+  const first = s.split(SENTENCE)[0].replace(GAME_NAME, 'the game').replace(/[,:].*$/, '').replace(/[.!?]$/, '');
+  return `${first}.`;
+}
+
 /** Address of a build's page, with its game preselected unless it is the page's default game. */
 export function buildPath(mods, m) {
   const first = buildsOf(mods, m.docs)[0];

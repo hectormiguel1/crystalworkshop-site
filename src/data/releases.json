@@ -441,7 +441,7 @@
           "name": "Steam"
         }
       ],
-      "summary": "Makes menus, icons and text crisper when FINAL FANTASY XIII runs above 1280x720. The game enlarges its menu art and text at higher resolutions; Crystal Clear keeps them crisp instead of blurry. At 1280x720 nothing changes.",
+      "summary": "Makes menus, icons and text crisper when FINAL FANTASY XIII runs above 1280x720. The game enlarges its menu art and text at higher resolutions; Crystal Clear keeps them crisp instead of blurry.",
       "tag": "crystal-clear-v0.1.0",
       "docs": "mods/crystal-clear",
       "icon": "shard",
@@ -596,7 +596,7 @@
           "name": "Steam"
         }
       ],
-      "summary": "Choose what FINAL FANTASY XIII (Steam) gives you after battles and from treasure:",
+      "summary": "Choose what FINAL FANTASY XIII (Steam) gives you after battles and from treasure.",
       "tag": "loot-your-way-v0.2.0",
       "docs": "mods/loot-your-way",
       "icon": "shard",
@@ -716,7 +716,7 @@
           "name": "Steam"
         }
       ],
-      "summary": "Choose what LIGHTNING RETURNS: FINAL FANTASY XIII gives you after battles and from treasure:",
+      "summary": "Choose what LIGHTNING RETURNS: FINAL FANTASY XIII gives you after battles and from treasure.",
       "tag": "loot-your-way-lr-v0.2.0",
       "docs": "mods/loot-your-way",
       "icon": "shard",
@@ -769,7 +769,7 @@
           "status": "experimental"
         }
       ],
-      "summary": "Choose what FINAL FANTASY XIII-2 gives you after battles and from treasure:",
+      "summary": "Choose what FINAL FANTASY XIII-2 gives you after battles and from treasure.",
       "tag": "loot-your-way-xiii2-v0.2.0",
       "docs": "mods/loot-your-way",
       "icon": "shard",
@@ -820,7 +820,7 @@
           "name": "Steam"
         }
       ],
-      "summary": "No Post-Battle Healing makes the damage your party takes in FINAL FANTASY XIII (Steam) last. After a victory, each party member keeps the HP they had left and starts their next battle with it, instead of being fully healed.",
+      "summary": "No Post-Battle Healing makes the damage your party takes in FINAL FANTASY XIII (Steam) last.",
       "tag": "no-post-battle-heal-v0.2.0",
       "docs": "mods/no-post-battle-heal",
       "icon": "shard",
@@ -877,7 +877,7 @@
           "name": "Steam"
         }
       ],
-      "summary": "Pain Your Way makes the enemies in FINAL FANTASY XIII (Steam) tougher. When a battle starts, each enemy is made stronger:",
+      "summary": "Pain Your Way makes the enemies in FINAL FANTASY XIII (Steam) tougher.",
       "tag": "pain-your-way-v0.2.0",
       "docs": "mods/pain-your-way",
       "icon": "shard",
@@ -955,7 +955,7 @@
           "name": "Steam"
         }
       ],
-      "summary": "Pain Your Way makes the enemies in LIGHTNING RETURNS: FINAL FANTASY XIII tougher. The HP, Strength and Magic multipliers apply on top of the difficulty you picked. When a battle starts, each enemy is made stronger:",
+      "summary": "Pain Your Way makes the enemies in LIGHTNING RETURNS: FINAL FANTASY XIII tougher. The HP, Strength and Magic multipliers apply on top of the difficulty you picked.",
       "tag": "pain-your-way-lr-v0.2.0",
       "docs": "mods/pain-your-way",
       "icon": "shard",
@@ -1008,7 +1008,7 @@
           "status": "experimental"
         }
       ],
-      "summary": "Pain Your Way makes the enemies in FINAL FANTASY XIII-2 tougher. When a battle starts, each enemy is made stronger:",
+      "summary": "Pain Your Way makes the enemies in FINAL FANTASY XIII-2 tougher.",
       "tag": "pain-your-way-xiii2-v0.2.0",
       "docs": "mods/pain-your-way",
       "icon": "shard",
@@ -1059,7 +1059,7 @@
           "name": "Steam"
         }
       ],
-      "summary": "Paradigm Tuning lets you choose how your companions in FINAL FANTASY XIII (Steam) pick their targets in each paradigm. In the Paradigm Deck, every paradigm can be Normal, Cross (-X) or Wide (-W):",
+      "summary": "Paradigm Tuning lets you choose how your companions in FINAL FANTASY XIII (Steam) pick their targets in each paradigm.",
       "tag": "paradigm-tuning-v0.2.0",
       "docs": "mods/paradigm-tuning",
       "icon": "shard",

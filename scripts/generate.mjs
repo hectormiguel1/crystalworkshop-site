@@ -39,7 +39,7 @@ import { sanitize } from './lib/sanitize.mjs';
 import { renderFeedbackFiles } from './lib/feedback-files.mjs';
 import { appStores, modStores } from './lib/stores.mjs';
 import { bbChangelog, bbList } from './lib/bbcode.mjs';
-import { buildGame, mergeBodies, modGroup, modPagesOf, publicName } from './lib/modpage.mjs';
+import { buildGame, mergeBodies, modGroup, modPagesOf, pageSummary, publicName, shortSummary } from './lib/modpage.mjs';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const config = JSON.parse(readFileSync(path.join(SITE, 'site.config.json'), 'utf8'));
@@ -300,7 +300,8 @@ function modReleases(names, date) {
       date,
       games,
       stores,
-      summary: firstParagraph(body),
+      // Whole sentences, never ending on the colon that introduces a list (scripts/lib/modpage.mjs).
+      summary: shortSummary(firstParagraph(body)),
       tag: config.tagPattern.replace('{id}', slug).replace('{version}', version),
       // One page per mod: the releases of a mod for several games share it (scripts/lib/modpage.mjs).
       docs: `mods/${modGroup(slug, games)}`,
@@ -575,7 +576,24 @@ function frontmatter(fields) {
 const IMPORTS = "import { Tabs, TabItem, Steps, Aside, Badge, LinkCard, CardGrid } from '@astrojs/starlight/components';";
 
 // The CrystalWorkshop overview: the text above the "From an edit to a shard" gallery (CwFlow.astro).
-const CW_FLOW_INTRO = 'Every change waits in your project until you export it. Follow one price change: a query, a dry run, the Changes page, and the shard export.';
+const CW_FLOW_INTRO = 'Every change waits in your project until you export it. Follow one price change: a query, the edit applied, the Changes page, and the shard export.';
+
+// Generated text that does not describe the current apps: CrystalWorkshop has no per-file
+// "Unverified" export gate (every pending change exports), and the PulseDepot guide pictures
+// show five XIII mods. Applied to the CrystalWorkshop and PulseDepot guide pages and to the
+// feature table. Once the source docs say the same, these lines find nothing.
+const SITE_TEXT = [
+  ['| Shard export verified in game | yes | unverified routes need consent | unverified routes need consent |', '| Shard export | yes | yes; not yet tested in game | yes; not yet tested in game |'],
+  ['| Export: rows marked **Unverified** | That route is not proven in game. Tick **allow** to include it, at your own risk. |\n', ''],
+  ['Rows marked **Unverified** are routes that are not proven in game (all of\n   XIII-2 and LR). Tick **allow** on each one to include it. **Not exported\n   (N)** lists', '**Not exported (N)** lists'],
+  ['- XIII-2 and LR exports are not verified in game. The export dialog marks\n  them **Unverified**, and you must allow them per file.', '- XIII-2 and LR exports are not tested in game yet.'],
+  ['- Do things the UI refuses. The same guards apply, for example unverified\n  XIII-2/LR export routes need explicit consent (`allow_unverified`).', '- Do things the UI refuses. The same guards apply.'],
+  ['Every export route is unverified in game (consent per file)', 'Every export route is not yet tested in game'],
+  ['![The Mods page with ten XIII shards listed]', '![The Mods page with five XIII shards listed]'],
+  ['![Review changes on ten XIII shards]', '![Review changes on five XIII shards]'],
+  ['![The XIII2 tab with four mods]', '![The XIII2 tab with three mods]'],
+];
+const siteText = (s) => SITE_TEXT.reduce((t, [from, to]) => t.split(from).join(to), s);
 
 async function wikiPages() {
   const dir = path.join(DOCS, 'wiki/crystalworkshop');
@@ -614,6 +632,7 @@ async function wikiPages() {
         ].join('\n\n');
       }
     }
+    converted = siteText(converted);
     const fm = { title, description };
     if (file === 'Home') {
       fm.sidebar = { label: 'Overview', badge: { text: 'Alpha', variant: 'caution' } };
@@ -643,6 +662,7 @@ async function pulsedepotReference() {
   body = body.replace(/\n## Licences\n[\s\S]*$/, '\n');
   let converted = convertWiki(body, slug, imgMap, { dropRelated: false });
   converted = converted.replace(/\(#([\w-]+)\)/g, (m, h) => `(#${h})`);
+  converted = siteText(converted);
   write(
     fileOf(slug),
     `${frontmatter({ title: 'Complete guide', description: `The full PulseDepot ${title.replace(/^PulseDepot\s*/, '')} guide on one page.`, sidebar: { label: 'Complete guide (one page)' } })}\n${IMPORTS}\n\n${GENERATED}\n\n${converted}\n`,
@@ -690,7 +710,8 @@ export function modPageText(builds, bodies) {
   const body = mergeBodies(builds.map((b, i) => ({ game: buildGame(b.games), body: bodies[i] })));
   const fm = {
     title: publicName(first),
-    description: first.summary,
+    // Game-neutral on a page shared by several games (scripts/lib/modpage.mjs pageSummary).
+    description: pageSummary(builds),
     sidebar: { label: publicName(first), badge: { text: builds.flatMap((b) => b.games).map((g) => GAMES[g].short).join(' / '), variant: 'note' } },
   };
   const imports = [
@@ -803,7 +824,7 @@ async function main() {
   const n = notices();
   if (n) json(path.join(DATA, 'notices.json'), n);
   const f = featureMatrix();
-  if (f) json(path.join(DATA, 'features.json'), f);
+  if (f) json(path.join(DATA, 'features.json'), JSON.parse(siteText(JSON.stringify(f))));
   await wikiPages();
   await pulsedepotReference();
   legal();
