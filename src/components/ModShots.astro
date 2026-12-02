@@ -1,0 +1,32 @@
+---
+// A mod page's in-game screenshots as one gallery: the list and the captions
+// come from releases.json ("screenshots"), the pictures from
+// src/assets/generated/mods/<mod>/ and the strip thumbnails from
+// public/shots/mods/<mod>/ (both written by scripts/generate.mjs).
+import Gallery from './Gallery.astro';
+import { item, href } from '../lib/data';
+import { modShot } from '../lib/shots';
+import type { Game } from '../lib/tours';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const m = item(id);
+const name = (m.title ?? m.name).replace(/^.*?—\s*/, '');
+// "Pain Your Way — settings categories" -> "Settings categories"
+const stripLabel = (caption: string) => {
+  const t = caption.replace(/^.*?—\s*/, '').trim();
+  return t.charAt(0).toUpperCase() + t.slice(1);
+};
+const items = (m.screenshots ?? []).map((s) => ({
+  src: modShot(id, s.id),
+  thumb: href(s.thumb),
+  label: stripLabel(s.caption),
+  alt: s.alt,
+  caption: s.caption,
+}));
+const game = (m.games.includes('lr') ? 'lr' : m.games.includes('xiii2') ? 'xiii2' : 'xiii') as Game;
+---
+
+<Gallery id={`shots-${id}`} label={`Screenshots of ${name}`} app="game" game={game} items={items} />

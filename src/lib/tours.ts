@@ -28,7 +28,7 @@ export interface Tour {
   label: string;
   /** Optional app name shown at the start of the tab bar. */
   title?: { text: string; app: App };
-  /** At most 6 tabs (media.css has rules for 6). */
+  /** At most 8 tabs (media.css has rules for 8). */
   tabs: TourTab[];
 }
 

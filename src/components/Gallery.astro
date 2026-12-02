@@ -1,0 +1,75 @@
+---
+// One captioned screenshot stage with a numbered thumbnail strip. The strip
+// labels belong to radio buttons, so the gallery switches without JavaScript;
+// arrow keys move between pictures (a native radio group). Every picture is a
+// plain link to its full image (src/scripts/lightbox.ts turns it into the
+// viewer), with a status-bar caption, a counter and Enlarge. At most 12 pictures.
+import BrandIcon from './BrandIcon.astro';
+import { gameShort } from '../lib/data';
+import type { App, Game } from '../lib/tours';
+import type { GalleryItem } from '../lib/galleries';
+
+interface Props {
+  /** Unique on the page: the radio group name and the input ids. */
+  id: string;
+  /** Accessible name of the gallery. */
+  label: string;
+  app: App;
+  game?: Game;
+  /** Optional text after the app name, e.g. a menu path. */
+  path?: string;
+  items: GalleryItem[];
+}
+const { id, label, app, game, path, items } = Astro.props;
+const list = items.slice(0, 12);
+const n = list.length;
+const tallest = list.reduce((a, b) => (b.src.height / b.src.width > a.src.height / a.src.width ? b : a), list[0]);
+const frameStyle = n ? `--cw-ratio: ${tallest.src.width} / ${tallest.src.height}; --cw-max-h: ${Math.max(...list.map((i) => i.src.height))}px;` : '';
+const appName = { pulsedepot: 'PulseDepot', crystalworkshop: 'CrystalWorkshop', crux: 'Crux', game: 'In game' }[app];
+const product = app === 'game' ? undefined : app;
+---
+
+{
+  n > 0 && (
+    <div class="cw-gal not-content" role="group" aria-label={label} data-product={product} data-game={game}>
+      {n > 1 && list.map((it, i) => <input class="cw-gal-input" type="radio" name={id} id={`${id}-${i + 1}`} checked={i === 0} aria-label={`${i + 1} of ${n}: ${it.label}`} />)}
+      <div class="cw-gal-head">
+        <span class="cw-shot-app">
+          {app !== 'game' && <BrandIcon name={app} size={16} />}
+          {appName}
+        </span>
+        {path && <span class="cw-gal-path">{path}</span>}
+        {game && <span class={`pill game game-${game}`}>{gameShort(game)}</span>}
+      </div>
+      <div class="cw-gal-panels">
+        {list.map((it, i) => (
+          <figure class="cw-shot cw-gal-panel">
+            <a class="cw-shot-frame" href={it.full ?? it.src.src} data-zoom data-caption={it.caption} style={frameStyle}>
+              <img src={it.src.src} width={it.src.width} height={it.src.height} alt={it.alt} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+            </a>
+            <figcaption class="cw-shot-bar">
+              {n > 1 && <span class="cw-gal-count">{`${i + 1} / ${n}`}</span>}
+              <span class="cw-shot-cap">{it.caption}</span>
+              <a class="cw-shot-enlarge" href={it.full ?? it.src.src} data-zoom data-caption={it.caption} aria-label={`Enlarge: ${it.caption}`}>
+                Enlarge
+              </a>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      {n > 1 && (
+        <div class="cw-gal-strip" aria-hidden="true">
+          {list.map((it, i) => (
+            <label class="cw-gal-thumb" for={`${id}-${i + 1}`}>
+              <img src={it.thumb ?? it.src.src} alt="" loading="lazy" decoding="async" />
+              <span>
+                <b>{i + 1}</b>
+                {it.label}
+              </span>
+            </label>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
