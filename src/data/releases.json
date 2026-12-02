@@ -392,7 +392,7 @@
       ],
       "summary": "Gives every character in FINAL FANTASY XIII-2 seven accessory slots instead of four, with an optional accessory capacity bonus.",
       "tag": "accessorize-xiii2-v0.1.0",
-      "docs": "mods/accessorize-xiii2",
+      "docs": "mods/accessorize",
       "icon": "shard",
       "requires": [
         "pulsedepot",
@@ -547,7 +547,7 @@
       ],
       "summary": "Resize the field and battle HUD of FINAL FANTASY XIII-2. You set the size separately for the field and for battle, from 25% to 200%. The default for both is 50%; 100% is the normal size.",
       "tag": "honey-i-shrunk-the-hud-xiii2-v0.2.0",
-      "docs": "mods/honey-i-shrunk-the-hud-xiii2",
+      "docs": "mods/honey-i-shrunk-the-hud",
       "icon": "shard",
       "requires": [
         "pulsedepot",
@@ -718,7 +718,7 @@
       ],
       "summary": "Choose what LIGHTNING RETURNS: FINAL FANTASY XIII gives you after battles and from treasure:",
       "tag": "loot-your-way-lr-v0.2.0",
-      "docs": "mods/loot-your-way-lr",
+      "docs": "mods/loot-your-way",
       "icon": "shard",
       "requires": [
         "pulsedepot",
@@ -771,7 +771,7 @@
       ],
       "summary": "Choose what FINAL FANTASY XIII-2 gives you after battles and from treasure:",
       "tag": "loot-your-way-xiii2-v0.2.0",
-      "docs": "mods/loot-your-way-xiii2",
+      "docs": "mods/loot-your-way",
       "icon": "shard",
       "requires": [
         "pulsedepot",
@@ -957,7 +957,7 @@
       ],
       "summary": "Pain Your Way makes the enemies in LIGHTNING RETURNS: FINAL FANTASY XIII tougher. The HP, Strength and Magic multipliers apply on top of the difficulty you picked. When a battle starts, each enemy is made stronger:",
       "tag": "pain-your-way-lr-v0.2.0",
-      "docs": "mods/pain-your-way-lr",
+      "docs": "mods/pain-your-way",
       "icon": "shard",
       "requires": [
         "pulsedepot",
@@ -1010,7 +1010,7 @@
       ],
       "summary": "Pain Your Way makes the enemies in FINAL FANTASY XIII-2 tougher. When a battle starts, each enemy is made stronger:",
       "tag": "pain-your-way-xiii2-v0.2.0",
-      "docs": "mods/pain-your-way-xiii2",
+      "docs": "mods/pain-your-way",
       "icon": "shard",
       "requires": [
         "pulsedepot",

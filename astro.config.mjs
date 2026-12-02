@@ -2,6 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import { buildPath, publicName } from './scripts/lib/modpage.mjs';
 
 const config = JSON.parse(readFileSync(new URL('./site.config.json', import.meta.url), 'utf8'));
 const releases = JSON.parse(readFileSync(new URL('./src/data/releases.json', import.meta.url), 'utf8'));
@@ -16,6 +17,22 @@ const outDir = process.env.SITE_OUT_DIR || (existsSync(new URL('../xtask', impor
 const group = (label, items, extra = {}) => ({ label, items, ...extra });
 // Redirect targets are written as-is into the meta refresh, so they carry the base.
 const to = (path) => `${base.replace(/\/$/, '')}${path}`;
+
+// Earlier mod addresses and the release each one is now.
+const RENAMED = {
+  'drop-changes': 'loot-your-way',
+  'drop-changes-xiii2': 'loot-your-way-xiii2',
+  'drop-changes-lr': 'loot-your-way-lr',
+  'hard-mode': 'pain-your-way',
+  'hard-mode-xiii2': 'pain-your-way-xiii2',
+  'hard-mode-lr': 'pain-your-way-lr',
+  'xiii2-ui-scale': 'honey-i-shrunk-the-hud-xiii2',
+  'xiii-ui-scale': 'honey-i-shrunk-the-hud',
+  'ui-sharp': 'crystal-clear',
+  'photo-mode': 'strike-a-pose',
+  'accessory-expansion-xiii2': 'accessorize-xiii2',
+};
+const release = (id) => releases.mods.find((m) => m.id === id) ?? { id, docs: `mods/${id}`, games: [] };
 
 // A screenshot written as "![alt](image)" alone in its paragraph gets its alt text as a caption bar
 // (the same look as "![alt](image)" + "_caption_"); screenshots that already have a caption are left alone.
@@ -37,18 +54,11 @@ export default defineConfig({
   outDir,
   trailingSlash: 'always',
   telemetry: false,
+  // Old addresses: the earlier mod names, and the per-game pages of a mod, which now share one
+  // page per mod with the game preselected (#game-lr). Targets come from releases.json.
   redirects: {
-    '/mods/drop-changes/': to('/mods/loot-your-way/'),
-    '/mods/drop-changes-xiii2/': to('/mods/loot-your-way-xiii2/'),
-    '/mods/drop-changes-lr/': to('/mods/loot-your-way-lr/'),
-    '/mods/hard-mode/': to('/mods/pain-your-way/'),
-    '/mods/hard-mode-xiii2/': to('/mods/pain-your-way-xiii2/'),
-    '/mods/hard-mode-lr/': to('/mods/pain-your-way-lr/'),
-    '/mods/xiii2-ui-scale/': to('/mods/honey-i-shrunk-the-hud-xiii2/'),
-    '/mods/xiii-ui-scale/': to('/mods/honey-i-shrunk-the-hud/'),
-    '/mods/ui-sharp/': to('/mods/crystal-clear/'),
-    '/mods/photo-mode/': to('/mods/strike-a-pose/'),
-    '/mods/accessory-expansion-xiii2/': to('/mods/accessorize-xiii2/'),
+    ...Object.fromEntries(Object.entries(RENAMED).map(([old, id]) => [`/mods/${old}/`, to(buildPath(releases.mods, release(id)))])),
+    ...Object.fromEntries(releases.mods.filter((m) => m.docs !== `mods/${m.id}`).map((m) => [`/mods/${m.id}/`, to(buildPath(releases.mods, m))])),
   },
   integrations: [
     starlight({
@@ -72,6 +82,7 @@ export default defineConfig({
         './src/styles/home.css',
         './src/styles/pages.css',
         './src/styles/downloads.css',
+        './src/styles/games.css',
       ],
       components: {
         Head: './src/components/overrides/Head.astro',
@@ -82,6 +93,8 @@ export default defineConfig({
       lastUpdated: false,
       credits: false,
       pagination: true,
+      // Sidebar links with a #game fragment (src/routeData.ts).
+      routeMiddleware: './src/routeData.ts',
       tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
       sidebar: [
         group('Start here', [
@@ -165,13 +178,14 @@ export default defineConfig({
           { label: 'API reference', link: '/sdk/reference/' },
           { label: 'Source on GitHub', link: 'https://github.com/hectormiguel1/workshop-extension-sdk', attrs: { target: '_blank', rel: 'noopener' } },
         ], { collapsed: true }),
-        // Mods by game: the group of the current page opens by itself.
+        // Mods by game: the group of the current page opens by itself. A mod made for several
+        // games has one page; its entry under each game opens that page with the game chosen.
         group('Mods', [
           { label: 'All mods', link: '/mods/' },
           ...Object.values(releases.games).map((g) => {
             const mods = releases.mods.filter((m) => m.games.includes(g.id));
             const name = { xiii: 'FINAL FANTASY XIII', xiii2: 'FINAL FANTASY XIII-2', lr: 'LIGHTNING RETURNS' }[g.id] || g.name;
-            return group(`${name} (${mods.length})`, mods.map((m) => ({ label: m.name, link: `/mods/${m.id}/` })), { collapsed: true });
+            return group(`${name} (${mods.length})`, mods.map((m) => ({ label: publicName(m), link: buildPath(releases.mods, m) })), { collapsed: true });
           }),
         ], { collapsed: false }),
         group('Legal', [

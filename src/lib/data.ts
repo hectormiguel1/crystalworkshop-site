@@ -3,6 +3,8 @@ import changelogJson from '../data/changelog.json';
 import siteConfig from '../../site.config.json';
 // Plain ES module shared with scripts/generate.mjs, so links and form options agree.
 import { feedbackLinks, isPlaceholder } from '../../scripts/lib/feedback.mjs';
+// One page per mod: grouping shared with scripts/generate.mjs and astro.config.mjs.
+import { buildGame, buildPath, buildsOf, modPagesOf, publicName } from '../../scripts/lib/modpage.mjs';
 
 export type Platform = { file: string; bytes: number; sha256: string; requirements: string[]; label: string };
 export type Store = { name: string; status?: 'experimental'; note?: string };
@@ -65,6 +67,22 @@ export function href(path: string): string {
   const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   return base + path.replace(/^\//, '');
 }
+
+export { buildGame, publicName };
+
+/** The releases on the mod page `key` ("pain-your-way"): one per game, in game order. */
+export const modBuilds = (key: string): Item[] => buildsOf(releases.mods, `mods/${key}`) as Item[];
+
+/** Every mod page with its releases, in release order: { key, docs, builds }. */
+export const modPages = (): { key: string; docs: string; builds: Item[] }[] =>
+  (modPagesOf(releases.mods) as { docs: string; builds: Item[] }[]).map((p) => ({ key: p.docs.replace(/^mods\//, ''), docs: p.docs, builds: p.builds }));
+
+/** Link to an item's page; a mod release opens its mod page with its game chosen. */
+export const pageHref = (i: Item): string => (i.kind === 'mod' ? href(buildPath(releases.mods, i)) : href(`${i.docs}/`));
+
+/** True when the Windows and Linux downloads are different files (the apps); a mod's .cws is one file for both. */
+export const platformsDiffer = (i: Item): boolean =>
+  i.platforms.windows.file !== i.platforms.linux.file || i.platforms.windows.sha256 !== i.platforms.linux.sha256;
 
 export const placeholderDownloads = /^\{\{.*\}\}$/.test(releases.downloadBase);
 

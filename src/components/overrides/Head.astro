@@ -13,7 +13,8 @@ const image = Astro.site ? new URL(og, Astro.site).href : og;
 // violet, CrystalWorkshop, Crux and the SDK Crystal cyan. Mod pages also get their game.
 const scopes: Record<string, string> = { pulsedepot: 'pulsedepot', crystalworkshop: 'crystalworkshop', crux: 'crux', sdk: 'crux', mods: 'mods' };
 const product = scopes[section] ?? '';
-const mod = section === 'mods' ? releases.mods.find((m) => `mods/${m.id}` === id) : undefined;
+// A mod page belongs to the releases whose docs is the page; the first is its default game.
+const mod = section === 'mods' ? releases.mods.find((m) => m.docs === id) : undefined;
 const game = mod?.games?.[0] ?? '';
 ---
 
