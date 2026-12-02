@@ -25,7 +25,10 @@ const games = [...new Set(releases.mods.flatMap((m) => m.games))];
       releases.mods.map((m) => (
         <a class="product" href={href(`${m.docs}/`)} data-games={m.games.join(' ')}>
           {m.screenshots?.[0] && (
-            <img class="mod-thumb" src={href(m.screenshots[0].thumb)} alt={m.screenshots[0].alt} title={m.screenshots[0].caption} width="480" height="263" loading="lazy" decoding="async" />
+            <>
+              <img class="mod-thumb" src={href(m.screenshots[0].thumb)} alt={m.screenshots[0].alt} width="480" height="263" loading="lazy" decoding="async" />
+              <span class="mod-thumb-cap">{m.screenshots[0].caption}</span>
+            </>
           )}
           <BrandIcon name={m.icon} size={40} />
           <strong>{m.title ?? m.name}</strong>
@@ -69,6 +72,11 @@ const games = [...new Set(releases.mods.flatMap((m) => m.games))];
     object-fit: cover;
     border-radius: 0.4rem;
     margin-bottom: 0.5rem;
+  }
+  .mod-thumb-cap {
+    margin-top: -0.25rem;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-xs);
   }
   .mod-needs-line {
     color: var(--sl-color-gray-3);
