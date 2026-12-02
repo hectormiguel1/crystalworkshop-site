@@ -1,25 +1,37 @@
 ---
 // The mods list: one card per mod with its games. A mod made for several
 // games has one page with a game picker; when the list is filtered by a game,
-// its card opens the page with that game chosen (#game-xiii2).
+// its card opens the page with that game chosen (#game-xiii2). Cards with an
+// in-game picture come first, so each row of the grid holds cards of one kind.
+// The picture is the mod's first screenshot, made at 480 and 960 pixels wide
+// from its full-size file (srcset), so it stays sharp on high-density screens.
+import { getImage } from 'astro:assets';
 import BrandIcon from './BrandIcon.astro';
 import StoreBadges from './StoreBadges.astro';
 import { modPages, buildGame, publicName, href, gameShort, gameName, stageLabel, bytes, item, type Store } from '../lib/data';
+import { modShot } from '../lib/shots';
+import { pageSummary } from '../../scripts/lib/modpage.mjs';
 
-const cards = modPages().map(({ docs, builds }) => {
-  const games = [...new Set(builds.flatMap((b) => b.games))];
-  const shot = builds.find((b) => (b.screenshots?.length ?? 0) > 0)?.screenshots?.[0];
-  const stores: Store[] = [];
-  for (const s of builds.flatMap((b) => b.stores ?? [])) if (!stores.some((x) => x.name === s.name && x.status === s.status)) stores.push(s);
-  // One release line when every game has the same version and stage, else one per game.
-  const same = builds.every((b) => b.version === builds[0].version && b.stage === builds[0].stage);
-  const lines = (same ? builds.slice(0, 1) : builds).map((b) => ({
-    stage: b.stage,
-    text: `${same ? '' : `${gameShort(buildGame(b.games))} `}${stageLabel(b.stage)} · v${b.version}`,
-  }));
-  const size = builds.length === 1 ? bytes(builds[0].platforms.windows.bytes) : 'one file per game';
-  return { docs, builds, games, shot, stores, lines, size, many: builds.length > 1 };
-});
+const all = await Promise.all(
+  modPages().map(async ({ docs, builds }) => {
+    const games = [...new Set(builds.flatMap((b) => b.games))];
+    const pictured = builds.find((b) => (b.screenshots?.length ?? 0) > 0);
+    const shot = pictured?.screenshots?.[0];
+    const pic = pictured && shot ? await getImage({ src: modShot(pictured.id, shot.id), width: 480, widths: [480, 960], format: 'webp' }) : undefined;
+    // Only the stores every game build has; each game's own stores are on the mod page
+    // (the Microsoft Store build exists for XIII-2 only).
+    const stores: Store[] = (builds[0].stores ?? []).filter((s) => builds.every((b) => (b.stores ?? []).some((x) => x.name === s.name && x.status === s.status)));
+    // One release line when every game has the same version and stage, else one per game.
+    const same = builds.every((b) => b.version === builds[0].version && b.stage === builds[0].stage);
+    const lines = (same ? builds.slice(0, 1) : builds).map((b) => ({
+      stage: b.stage,
+      text: `${same ? '' : `${gameShort(buildGame(b.games))} `}${stageLabel(b.stage)} · v${b.version}`,
+    }));
+    const size = builds.length === 1 ? bytes(builds[0].platforms.windows.bytes) : 'one file per game';
+    return { docs, builds, games, shot, pic, stores, lines, size, summary: pageSummary(builds) as string, many: builds.length > 1 };
+  }),
+);
+const cards = [...all.filter((c) => c.pic), ...all.filter((c) => !c.pic)];
 const games = [...new Set(cards.flatMap((c) => c.games))];
 ---
 
@@ -41,9 +53,19 @@ const games = [...new Set(cards.flatMap((c) => c.games))];
     {
       cards.map((c) => (
         <a class="product" href={href(`${c.docs}/`)} data-href={href(`${c.docs}/`)} data-games={c.games.join(' ')} data-many={c.many ? '' : undefined}>
-          {c.shot && (
+          {c.pic && c.shot && (
             <>
-              <img class="mod-thumb" src={href(c.shot.thumb)} alt={c.shot.alt} width="480" height="263" loading="lazy" decoding="async" />
+              <img
+                class="mod-thumb"
+                src={c.pic.src}
+                srcset={c.pic.srcSet.attribute}
+                sizes="(min-width: 50rem) 22rem, 100vw"
+                alt={c.shot.alt}
+                width="480"
+                height="263"
+                loading="lazy"
+                decoding="async"
+              />
               <span class="mod-thumb-cap">{c.shot.caption}</span>
             </>
           )}
@@ -60,7 +82,7 @@ const games = [...new Set(cards.flatMap((c) => c.games))];
             ))}
           </span>
           <StoreBadges stores={c.stores} />
-          <p>{c.builds[0].summary}</p>
+          <p>{c.summary}</p>
           <p class="mod-needs-line">
             Needs {(c.builds[0].requires ?? []).map((r) => item(r).name).join(', ')} · {c.size}
           </p>

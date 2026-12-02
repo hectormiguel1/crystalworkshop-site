@@ -80,9 +80,9 @@ const pages = modPages();
                   href={downloadUrl(b, 'windows')}
                   data-download-placeholder={placeholderDownloads ? '' : undefined}
                   rel="noopener"
-                  aria-label={`Download ${b.platforms.windows.file}`}
+                  aria-label={`Download for ${gameShort(buildGame(b.games))}: ${b.platforms.windows.file}`}
                 >
-                  Download
+                  {`Download for ${gameShort(buildGame(b.games))}`}
                 </a>
               ))}
             </span>

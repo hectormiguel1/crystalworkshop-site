@@ -1,5 +1,7 @@
 ---
+import { getImage } from 'astro:assets';
 import { releases, modPages, pageHref, publicName, href, gameShort, stageLabel } from '../../lib/data';
+import { modShot } from '../../lib/shots';
 
 // What CrystalWorkshop does per game (the "What works where" table on the overview).
 const lines: Record<string, string> = {
@@ -11,10 +13,18 @@ const lines: Record<string, string> = {
 // and its link opens the page with that game chosen.
 const pages = modPages();
 const games = Object.values(releases.games).map((g) => ({ ...g, mods: releases.mods.filter((m) => m.games.includes(g.id)) }));
-const pictured = pages
-  .map((p) => ({ ...p, shot: p.builds.find((b) => (b.screenshots?.length ?? 0) > 0)?.screenshots?.[0] }))
-  .filter((p) => p.shot)
-  .slice(0, 4);
+// Pictured cards: the mod's first screenshot, made at 480 and 960 pixels wide from its
+// full-size file (srcset), so it stays sharp on high-density screens.
+const pictured = await Promise.all(
+  pages
+    .map((p) => ({ ...p, from: p.builds.find((b) => (b.screenshots?.length ?? 0) > 0) }))
+    .filter((p) => p.from)
+    .slice(0, 4)
+    .map(async (p) => {
+      const shot = p.from!.screenshots![0];
+      return { ...p, shot, pic: await getImage({ src: modShot(p.from!.id, shot.id), width: 480, widths: [480, 960], format: 'webp' }) };
+    }),
+);
 const count = pages.length;
 ---
 
@@ -58,7 +68,17 @@ const count = pages.length;
         return (
           <li>
             <a class="cw-mod" href={href(`${p.docs}/`)}>
-              <img class="cw-mod-thumb" src={href(s.thumb)} width="480" height="263" alt={s.alt} loading="lazy" decoding="async" />
+              <img
+                class="cw-mod-thumb"
+                src={p.pic.src}
+                srcset={p.pic.srcSet.attribute}
+                sizes="(min-width: 72rem) 19rem, (min-width: 40rem) 46vw, 100vw"
+                width="480"
+                height="263"
+                alt={s.alt}
+                loading="lazy"
+                decoding="async"
+              />
               <span class="cw-mod-cap">{s.caption}</span>
               <span class="cw-mod-body">
                 <strong>{publicName(first)}</strong>
