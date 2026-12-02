@@ -1,0 +1,87 @@
+---
+import BrandIcon from '../BrandIcon.astro';
+import WorkingOn from '../WorkingOn.astro';
+import { releases, item, href, bytes, stageLabel } from '../../lib/data';
+import { cardBadgesHtml } from '../../../scripts/scans/model.mjs';
+import { scans } from '../../lib/scans';
+
+// Versions, sizes and scan results come from src/data/releases.json and public/api/scans.json.
+const securityHref = href('security/');
+const sub: Record<string, string> = {
+  pulsedepot: 'Mod manager; Crux ships inside',
+  crystalworkshop: 'Editor, crystalw and PulseDepot',
+};
+const apps = ['pulsedepot', 'crystalworkshop'].filter((id) => releases.products.some((p) => p.id === id)).map((id) => item(id));
+const pd = apps.find((a) => a.id === 'pulsedepot');
+const cw = apps.find((a) => a.id === 'crystalworkshop');
+const stageWord = (s: string) => stageLabel(s).toLowerCase();
+const intro =
+  pd && cw
+    ? `Every file lists its size, SHA-256 and virus scans. ${pd.name} is in ${stageWord(pd.stage)} and ${cw.name} in ${stageWord(cw.stage)}: both are tested in game, but expect rough edges.`
+    : 'Every file lists its size, SHA-256 and virus scans.';
+---
+
+<section class="cw-band" id="releases" aria-labelledby="cw-dl-title">
+  <div class="cw-band-head">
+    <div>
+      <span class="cw-overline">Latest releases</span>
+      <h2 id="cw-dl-title">Downloads</h2>
+      <p>{intro}</p>
+    </div>
+    <div class="cw-actions">
+      <a class="cw-button" href={href('downloads/')}>All downloads</a>
+      <a class="cw-button ghost" href={securityHref}>Security and virus scans</a>
+    </div>
+  </div>
+  <div class="cw-ledger">
+    {
+      apps.map((p) => (
+        <div class="cw-ledger-row" data-product={p.id}>
+          <BrandIcon name={p.icon} size={32} />
+          <span class="cw-ledger-name">
+            <a href={href(`${p.docs}/`)}>{p.name}</a>
+            <span class="cw-ledger-sub">{`${sub[p.id]} · Windows ${bytes(p.platforms.windows.bytes)} · Linux ${bytes(p.platforms.linux.bytes)}`}</span>
+          </span>
+          <span class="cw-ledger-ver">
+            <span>{p.version}</span>
+            <span class={`pill stage-${p.stage}`}>{stageLabel(p.stage)}</span>
+          </span>
+          <span
+            class="scan-badges cw-ledger-scans"
+            data-scan-badges
+            data-file={p.platforms.windows.file}
+            data-security={securityHref}
+            data-generated={scans?.generated ?? ''}
+            set:html={cardBadgesHtml(scans, p.platforms.windows.file, securityHref)}
+          />
+          <a class="cw-button primary" href={href(`downloads/#${p.id}`)}>
+            Download
+          </a>
+        </div>
+      ))
+    }
+    <div class="cw-ledger-row" data-product="mods">
+      <BrandIcon name="shard" size={32} />
+      <span class="cw-ledger-name">
+        <a href={href('mods/')}>Mods</a>
+        <span class="cw-ledger-sub">{`${releases.mods.length} shards (.cws) · one file for Windows and Linux · needs PulseDepot`}</span>
+      </span>
+      <a class="cw-button primary" href={href('downloads/#mods')}>Download</a>
+    </div>
+  </div>
+  <ul class="cw-notes">
+    <li>
+      <span class="pill">Being worked on</span>
+      <WorkingOn heading={false} limit={3} />
+      <a href={href('roadmap/')}>Roadmap</a>
+    </li>
+    <li>
+      <span class="pill">For developers</span>
+      <span>Mods can ship native extensions that Crux loads into the game, written in Rust with the open-source <a href={href('sdk/')}>Extension SDK</a> (MIT or Apache-2.0).</span>
+    </li>
+  </ul>
+</section>
+
+<script>
+  import '../../scripts/scans-client';
+</script>

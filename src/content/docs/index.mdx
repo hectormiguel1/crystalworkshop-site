@@ -1,58 +1,22 @@
 ---
 title: CrystalWorkshop
 description: Free modding tools for the PC releases of FINAL FANTASY XIII, XIII-2 and LIGHTNING RETURNS. Make mods with CrystalWorkshop, install them with PulseDepot.
-template: doc
+template: splash
 tableOfContents: false
-hero:
-  tagline: Free modding tools for the PC (Steam) releases of FINAL FANTASY XIII, XIII-2 and LIGHTNING RETURNS. Make mods with CrystalWorkshop, play them with PulseDepot. Your game archives and your saves are never touched.
-  image:
-    file: ../../assets/brand/crystalworkshop.png
-    alt: CrystalWorkshop crystal and wrench
-  actions:
-    - text: Downloads
-      link: downloads/
-      icon: download
-      variant: primary
-    - text: Install mods with PulseDepot
-      link: pulsedepot/
-      variant: secondary
-    - text: Make mods with CrystalWorkshop
-      link: crystalworkshop/
-      variant: minimal
-    - text: Write native extensions (SDK)
-      link: sdk/
-      variant: minimal
+prev: false
+next: false
 ---
 
-import FlowDiagram from '../../components/FlowDiagram.astro';
-import ProductCards from '../../components/ProductCards.astro';
-import LatestReleases from '../../components/LatestReleases.astro';
-import WorkingOn from '../../components/WorkingOn.astro';
+import HomeHero from '../../components/home/HomeHero.astro';
+import HomeEditors from '../../components/home/HomeEditors.astro';
+import HomePlay from '../../components/home/HomePlay.astro';
+import HomeMods from '../../components/home/HomeMods.astro';
+import HomeDownloads from '../../components/home/HomeDownloads.astro';
 
-<ProductCards />
-
-## How it fits together
-
-<FlowDiagram />
-
-## Latest releases
-
-<LatestReleases />
-
-## Being worked on
-
-<WorkingOn heading={false} />
-
-Plans and recent fixes are on the [roadmap](roadmap/).
-
-## For developers
-
-Mods can ship native extensions that Crux loads into the game: hooks,
-in-game settings pages and state that follows your save slot. The
-[Extension SDK](sdk/) guide shows how to write one in Rust with the
-open-source [workshop-ext-sdk](https://github.com/hectormiguel1/workshop-extension-sdk)
-(MIT or Apache-2.0) and package it with CrystalWorkshop.
-
-:::caution[First public releases]
-PulseDepot is in **beta** and CrystalWorkshop in **alpha**: both are tested in game, but expect rough edges. Mods never change your save files, and uninstalling them leaves your saves untouched. If something goes wrong, attach the Crux log when you report a problem.
-:::
+<div class="cw-home not-content">
+<HomeHero />
+<HomeEditors />
+<HomePlay />
+<HomeMods />
+<HomeDownloads />
+</div>

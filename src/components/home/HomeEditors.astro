@@ -1,0 +1,51 @@
+---
+import Tour from '../Tour.astro';
+import { href, gameShort, gameName } from '../../lib/data';
+import { shot } from '../../lib/shots';
+import { cwTour, editorTiles } from '../../lib/tours';
+
+const tiles = editorTiles.map((t) => ({ ...t, thumb: shot(t.name), big: shot(t.full) }));
+---
+
+<section class="cw-band" id="make" data-product="crystalworkshop" aria-labelledby="cw-make-title">
+  <div class="cw-band-head">
+    <div>
+      <span class="cw-overline">CrystalWorkshop · Make mods</span>
+      <h2 id="cw-make-title">Every part of the game, in one editor</h2>
+      <p>
+        Change data, text, models, effects, scenes and scripts, then export one shard (.cws). Also: <a href={href('crystalworkshop/scene-edit/')}>Scenes (LYB)</a> · <a href={href('crystalworkshop/scripts-actions-and-sound/')}>Scripts, actions and sound</a> · <a href={href('crystalworkshop/mcp/')}>AI clients (MCP)</a> · <a href={href('sdk/')}>Extension SDK</a>. Dashed game tags are partial; the <a href={href('crystalworkshop/feature-status/')}>feature status</a> lists each feature.
+      </p>
+    </div>
+    <div class="cw-actions">
+      <a class="cw-button" href={href('crystalworkshop/')}>CrystalWorkshop overview</a>
+      <a class="cw-button ghost" href={href('crystalworkshop/first-mod/')}>Build your first mod</a>
+    </div>
+  </div>
+  <Tour tour={cwTour} variant="wide" />
+  <ul class="cw-tiles">
+    {
+      tiles.map((t) => (
+        <li>
+          <figure class="cw-tile">
+            <a class="cw-tile-thumb" href={t.big.src} data-zoom data-caption={`${t.title}: ${t.caption}`}>
+              <img src={t.thumb.src} width={t.thumb.width} height={t.thumb.height} alt={t.alt} loading="lazy" decoding="async" />
+            </a>
+            <figcaption class="cw-tile-body">
+              <a class="cw-tile-name" href={href(t.href)}>
+                {t.title}
+              </a>
+              <span class="cw-tile-games">
+                {t.games.map((g) => (
+                  <span class={`pill game game-${g.id}${g.part ? ' part' : ''}`} title={g.part ? `${gameName(g.id)}: ${g.part}` : gameName(g.id)}>
+                    {gameShort(g.id)}
+                  </span>
+                ))}
+              </span>
+              <p>{t.caption}</p>
+            </figcaption>
+          </figure>
+        </li>
+      ))
+    }
+  </ul>
+</section>

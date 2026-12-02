@@ -1,0 +1,27 @@
+---
+import BrandIcon from '../BrandIcon.astro';
+import Tour from '../Tour.astro';
+import { href } from '../../lib/data';
+import { heroTour } from '../../lib/tours';
+---
+
+<section class="cw-band cw-hero" aria-labelledby="cw-home-title">
+  <span class="cw-overline">Free modding tools · PC (Steam) · Windows and Linux</span>
+  <h1 id="cw-home-title">Make mods with <span class="cw-a-cw">CrystalWorkshop</span>. Play them with <span class="cw-a-pd">PulseDepot</span>.</h1>
+  <div class="cw-hero-row">
+    <p class="cw-lead">For FINAL FANTASY XIII, XIII-2 and LIGHTNING RETURNS. Your game archives and your saves are never touched.</p>
+    <div class="cw-routes">
+      <a class="cw-route" data-product="pulsedepot" href={href('pulsedepot/')}>
+        <BrandIcon name="pulsedepot" size={32} />
+        <span><strong>Install mods</strong><span class="cw-route-sub">with PulseDepot and Crux</span></span>
+      </a>
+      <a class="cw-route" data-product="crystalworkshop" href={href('crystalworkshop/')}>
+        <BrandIcon name="crystalworkshop" size={32} />
+        <span><strong>Make mods</strong><span class="cw-route-sub">with CrystalWorkshop</span></span>
+      </a>
+    </div>
+  </div>
+  <div data-product="pulsedepot">
+    <Tour tour={heroTour} variant="wide" />
+  </div>
+</section>

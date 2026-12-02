@@ -1,0 +1,23 @@
+---
+import Tour from '../Tour.astro';
+import { href } from '../../lib/data';
+import { reviewTour, ingameTour } from '../../lib/tours';
+---
+
+<section class="cw-band" id="play" data-product="pulsedepot" aria-labelledby="cw-play-title">
+  <div class="cw-band-head">
+    <div>
+      <span class="cw-overline">PulseDepot · Crux · In game</span>
+      <h2 id="cw-play-title">Review every change, then play with your mods</h2>
+      <p>Every change is shown before Apply. Crux adds the Mod Settings menu in game.</p>
+    </div>
+    <div class="cw-actions">
+      <a class="cw-button primary" href={href('downloads/#pulsedepot')}>Download PulseDepot</a>
+      <a class="cw-button" href={href('pulsedepot/install/')}>Install guide</a>
+    </div>
+  </div>
+  <div class="cw-pair">
+    <Tour tour={reviewTour} variant="pair" />
+    <Tour tour={ingameTour} variant="pair" />
+  </div>
+</section>

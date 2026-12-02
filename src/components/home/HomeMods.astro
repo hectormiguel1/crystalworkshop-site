@@ -1,0 +1,70 @@
+---
+import { releases, href, gameShort, stageLabel } from '../../lib/data';
+
+// What CrystalWorkshop does per game (the "What works where" table on the overview).
+const lines: Record<string, string> = {
+  xiii: 'Every editor; exports tested in game.',
+  xiii2: 'Most editors; some exports not yet tested in game.',
+  lr: 'Most editors; some exports not yet tested in game.',
+};
+const games = Object.values(releases.games).map((g) => ({ ...g, mods: releases.mods.filter((m) => m.games.includes(g.id)) }));
+const pictured = releases.mods.filter((m) => (m.screenshots?.length ?? 0) > 0).slice(0, 4);
+const count = releases.mods.length;
+---
+
+<section class="cw-band" id="mods" data-product="mods" aria-labelledby="cw-mods-title">
+  <div class="cw-band-head">
+    <div>
+      <span class="cw-overline">The trilogy · {count} mods</span>
+      <h2 id="cw-mods-title">Mods for all three games</h2>
+      <p>Steam on Windows, or on Linux with Proton. XIII-2 from the Microsoft Store is experimental.</p>
+    </div>
+    <div class="cw-actions">
+      <a class="cw-button" href={href('mods/')}>{`All ${count} mods`}</a>
+    </div>
+  </div>
+  <div class="cw-games">
+    {
+      games.map((g) => (
+        <div class="cw-game" data-game={g.id}>
+          <h3>{g.name}</h3>
+          <p class="cw-game-line">{lines[g.id]}</p>
+          <p class="cw-game-mods">
+            <strong>{`${g.mods.length} ${g.mods.length === 1 ? 'mod' : 'mods'}:`}</strong>{' '}
+            {g.mods.map((m, i) => (
+              <>
+                {i > 0 && ', '}
+                <a href={href(`${m.docs}/`)}>{m.title ?? m.name}</a>
+              </>
+            ))}
+          </p>
+        </div>
+      ))
+    }
+  </div>
+  <ul class="cw-mods">
+    {
+      pictured.map((m) => {
+        const s = m.screenshots![0];
+        return (
+          <li>
+            <a class="cw-mod" href={href(`${m.docs}/`)}>
+              <img class="cw-mod-thumb" src={href(s.thumb)} width="480" height="263" alt={s.alt} loading="lazy" decoding="async" />
+              <span class="cw-mod-cap">{s.caption}</span>
+              <span class="cw-mod-body">
+                <strong>{m.title ?? m.name}</strong>
+                <span class="cw-mod-meta">
+                  {m.games.map((g) => (
+                    <span class={`pill game game-${g}`}>{gameShort(g)}</span>
+                  ))}
+                  <span>{`v${m.version}`}</span>
+                  <span class={`pill stage-${m.stage}`}>{stageLabel(m.stage)}</span>
+                </span>
+              </span>
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>
