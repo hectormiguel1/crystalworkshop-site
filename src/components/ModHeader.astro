@@ -1,28 +1,145 @@
 ---
-import ReleaseCard from './ReleaseCard.astro';
-import { item, href } from '../lib/data';
+// The card at the top of a mod page: its name, version, stage and game tags,
+// what it needs, and the download for Windows or Linux (Proton) with file,
+// size, SHA-256 and virus scans. The platform switch is two radio buttons, so
+// it works without JavaScript. The page heading (h1) is drawn here; the
+// PageTitle override leaves Starlight's heading out on mod pages.
+import BrandIcon from './BrandIcon.astro';
+import FeedbackLinks from './FeedbackLinks.astro';
+import StoreBadges from './StoreBadges.astro';
+import { item, bytes, downloadUrl, href, inline, gameShort, gameName, stageLabel, placeholderDownloads, productNames } from '../lib/data';
+import { cardBadgesHtml } from '../../scripts/scans/model.mjs';
+import { scans } from '../lib/scans';
 
 interface Props {
   id: string;
 }
 const { id } = Astro.props;
 const m = item(id);
+const securityHref = href('security/');
+const scanAttrs = (file: string) => ({ 'data-scan-badges': '', 'data-file': file, 'data-security': securityHref, 'data-generated': scans?.generated ?? '' });
 const needs = (m.requires ?? []).map((r) => {
   const it = item(r);
-  return { id: r, name: it.kind === 'mod' && it.title ? it.title : it.name, link: href(`${it.docs}/`), stage: it.stage };
+  return { id: r, name: it.name, icon: it.icon, stage: it.stage, link: href(`${it.docs}/`) };
 });
+const oses = [
+  { os: 'windows', label: 'Windows' },
+  { os: 'linux', label: 'Linux (Proton)' },
+] as const;
+const game = m.games.includes('lr') ? 'lr' : m.games.includes('xiii2') ? 'xiii2' : 'xiii';
+const short = (sha: string) => `${sha.slice(0, 12)}…${sha.slice(-8)}`;
+const radio = (os: string) => `os-${m.id}-${os}`;
 ---
 
-<div class="mod-header not-content">
-  <p class="mod-needs">
-    <span class="mod-needs-label">Needs</span>
+<article class="cw-modhead not-content" data-game={game} id="download">
+  <header class="cw-modhead-top">
+    <BrandIcon name={m.icon} size={48} />
+    <div>
+      <h1 id="_top">{m.title ?? m.name}</h1>
+      <p class="rc-meta">
+        <span class="rc-version">v{m.version}</span>
+        <span class={`pill stage-${m.stage}`}>{stageLabel(m.stage)}</span>
+        <span class="pill kind">Mod</span>
+        {
+          m.games.map((g) => (
+            <span class={`pill game game-${g}`} title={gameName(g)}>
+              {gameShort(g)}
+            </span>
+          ))
+        }
+        <time datetime={m.date}>{m.date}</time>
+      </p>
+    </div>
+  </header>
+  <div class="cw-modhead-needs">
+    <span class="cw-modhead-label">Needs</span>
     {
       needs.map((n) => (
-        <a class="chip" href={n.link}>
+        <a class="chip cw-need" href={n.link} data-product={n.id}>
+          <BrandIcon name={n.icon} size={16} />
           {n.name}
+          <span class={`pill stage-${n.stage}`}>{stageLabel(n.stage)}</span>
         </a>
       ))
     }
-  </p>
-  <ReleaseCard id={id} compact />
-</div>
+    <StoreBadges stores={m.stores} />
+  </div>
+  <div class="cw-dl">
+    {oses.map((o, i) => <input class="cw-os-input" type="radio" name={`os-${m.id}`} id={radio(o.os)} checked={i === 0} />)}
+    <div class="cw-dl-top">
+      <span class="cw-modhead-label">Download</span>
+      <span class="cw-seg">{oses.map((o) => <label for={radio(o.os)}>{o.label}</label>)}</span>
+    </div>
+    {
+      oses.map(({ os }) => {
+        const p = m.platforms[os];
+        return (
+          <div class="cw-dl-os" data-os={os}>
+            <dl class="cw-dl-facts">
+              <div>
+                <dt>File</dt>
+                <dd>
+                  <code>{p.file}</code>
+                </dd>
+              </div>
+              <div>
+                <dt>Size</dt>
+                <dd>{bytes(p.bytes)}</dd>
+              </div>
+              <div>
+                <dt>SHA-256</dt>
+                <dd>
+                  <details class="cw-sha">
+                    <summary>
+                      <code>{short(p.sha256)}</code>
+                      <span>Show all</span>
+                    </summary>
+                    <code class="sha">{p.sha256}</code>
+                  </details>
+                  <button type="button" class="copy-btn" data-copy={p.sha256} aria-label={`Copy the SHA-256 of ${p.file}`}>
+                    Copy
+                  </button>
+                </dd>
+              </div>
+              <div>
+                <dt>Virus scans</dt>
+                <dd>
+                  <span class="scan-badges" {...scanAttrs(p.file)} set:html={cardBadgesHtml(scans, p.file, securityHref)} />
+                  <a class="rc-scans-link" href={securityHref}>
+                    Security and scans
+                  </a>
+                </dd>
+              </div>
+            </dl>
+            <ul class="rc-reqs">
+              {p.requirements.map((r) => (
+                <li set:html={inline(r)} />
+              ))}
+            </ul>
+            <div class="rc-actions">
+              <a class="cw-button primary" href={downloadUrl(m, os)} data-download-placeholder={placeholderDownloads ? '' : undefined} rel="noopener">
+                Download .cws <span class="cw-btn-meta">{bytes(p.bytes)}</span>
+              </a>
+              <a class="cw-button" href="#install">
+                How to install
+              </a>
+              <a class="cw-button ghost" href="#changelog">
+                Changelog
+              </a>
+            </div>
+          </div>
+        );
+      })
+    }
+  </div>
+  <div class="rc-fixed" data-status-fixed data-product={m.id} data-version={m.version} data-products={JSON.stringify(productNames())} hidden>
+    <p class="rc-sub">Fixed in this release</p>
+    <ul class="st-list" data-list></ul>
+  </div>
+  <FeedbackLinks item={m} />
+</article>
+
+<script>
+  import '../scripts/status-client';
+  import '../scripts/scans-client';
+</script>

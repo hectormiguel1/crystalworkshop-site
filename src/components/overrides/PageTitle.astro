@@ -1,10 +1,13 @@
 ---
-// The home page draws its own heading (components/home/HomeHero.astro); the
-// skip link still needs the #_top target there.
+// The home page draws its own heading (components/home/HomeHero.astro), and a
+// mod page draws its heading in its download card (components/ModHeader.astro).
+// Both still need the #_top target, which they provide themselves.
 import Default from '@astrojs/starlight/components/PageTitle.astro';
+import { releases } from '../../lib/data';
 
 const id = Astro.locals.starlightRoute?.id ?? '';
 const home = id === '' || id === 'index';
+const modPage = releases.mods.some((m) => m.docs === id);
 ---
 
-{home ? <span id="_top"></span> : <Default {...Astro.props} />}
+{home ? <span id="_top"></span> : modPage ? null : <Default {...Astro.props} />}
