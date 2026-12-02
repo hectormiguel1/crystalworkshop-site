@@ -39,6 +39,7 @@ import { sanitize } from './lib/sanitize.mjs';
 import { renderFeedbackFiles } from './lib/feedback-files.mjs';
 import { appStores, modStores } from './lib/stores.mjs';
 import { bbChangelog, bbList } from './lib/bbcode.mjs';
+import { buildGame, mergeBodies, modGroup, modPagesOf, publicName } from './lib/modpage.mjs';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const config = JSON.parse(readFileSync(path.join(SITE, 'site.config.json'), 'utf8'));
@@ -301,7 +302,8 @@ function modReleases(names, date) {
       stores,
       summary: firstParagraph(body),
       tag: config.tagPattern.replace('{id}', slug).replace('{version}', version),
-      docs: `mods/${slug}`,
+      // One page per mod: the releases of a mod for several games share it (scripts/lib/modpage.mjs).
+      docs: `mods/${modGroup(slug, games)}`,
       icon: 'shard',
       requires,
       platforms: {
@@ -650,41 +652,63 @@ async function pulsedepotReference() {
 
 // -------------------------------------------------------------- mod pages
 
-function modPages(rel) {
-  for (const m of rel.mods) {
-    const slug = `mods/${m.id}`;
-    // The README's Screenshots section (relative paths) becomes the site gallery.
-    const sections = h2Sections(m.readme).filter((s) => s.title !== 'Changelog' && s.title !== 'Screenshots');
-    const intro = sections[0].body;
-    let body = sections
-      .slice(1)
-      .map((s) => `## ${s.title}\n\n${s.body}`)
-      .join('\n\n');
-    body = body.replace(/\n- Includes open-source components; their licences are listed in THIRD-PARTY-NOTICES\.txt\./, `\n- Includes open-source components; see [its third-party notices](${rel_(slug, 'legal/third-party')}).`);
-    body = body.replace(/^(FINAL FANTASY XIII(?:-2)? is a trademark[^\n]*)$/m, '');
-    // Notes for players of a mod's earlier name: say plainly that it is the same mod, renamed.
-    const current = m.title.replace(/^.*?—\s*/, '');
-    body = body.replace(/^Upgrading from (.+?) (\d+\.\d+\.\d+): remove (?:it|.+?) in PulseDepot, then add (.+?) and Apply\./gm, (_, old, v, now) => `Previously named ${old} (version ${v}). If that version is installed, remove it in PulseDepot, then add ${now} and Apply.`);
-    body = body.replace(/earlier stand-alone version of (.+?) is installed/g, (s, old) => (old === current || old === 'this mod' ? s : `earlier stand-alone version of this mod (then named ${old}) is installed`));
-    let converted = stepLists(escapeMdx(sanitize(asides(`${intro}\n\n${body}`))), /^(Install|Using the mod)$/).trim();
-    if (m.gallery?.length) {
-      // In-game screenshots right after the introduction (before Features), as one gallery (ModShots.astro).
-      const at = converted.search(/^## /m);
-      const block = `## Screenshots\n\n<ModShots id="${m.id}" />\n\n`;
-      converted = at < 0 ? `${converted}\n\n${block}` : `${converted.slice(0, at)}${block}${converted.slice(at)}`;
-    }
-    const fm = {
-      title: m.title,
-      description: m.summary,
-      sidebar: { label: m.name, badge: { text: m.games.map((g) => GAMES[g].short).join(' / '), variant: 'note' } },
-    };
-    const shotsImport = m.gallery?.length ? "import ModShots from '../../../components/ModShots.astro';\n" : '';
-    write(
-      fileOf(slug),
-      `${frontmatter(fm)}\n${IMPORTS}\nimport ModHeader from '../../../components/ModHeader.astro';\nimport ChangelogList from '../../../components/ChangelogList.astro';\n${shotsImport}\n${GENERATED}\n\n<ModHeader id="${m.id}" />\n\n${converted}\n\n## Changelog\n\n<ChangelogList product="${m.id}" />\n`,
-    );
+/** One release's page body: its README sections, gallery and changelog (what a one-game page shows under its card). */
+function modBody(m) {
+  const slug = m.docs;
+  // The README's Screenshots section (relative paths) becomes the site gallery.
+  const sections = h2Sections(m.readme).filter((s) => s.title !== 'Changelog' && s.title !== 'Screenshots');
+  const intro = sections[0].body;
+  let body = sections
+    .slice(1)
+    .map((s) => `## ${s.title}\n\n${s.body}`)
+    .join('\n\n');
+  body = body.replace(/\n- Includes open-source components; their licences are listed in THIRD-PARTY-NOTICES\.txt\./, `\n- Includes open-source components; see [its third-party notices](${rel_(slug, 'legal/third-party')}).`);
+  body = body.replace(/^(FINAL FANTASY XIII(?:-2)? is a trademark[^\n]*)$/m, '');
+  // Notes for players of a mod's earlier name: say plainly that it is the same mod, renamed.
+  const current = m.title.replace(/^.*?—\s*/, '');
+  body = body.replace(/^Upgrading from (.+?) (\d+\.\d+\.\d+): remove (?:it|.+?) in PulseDepot, then add (.+?) and Apply\./gm, (_, old, v, now) => `Previously named ${old} (version ${v}). If that version is installed, remove it in PulseDepot, then add ${now} and Apply.`);
+  body = body.replace(/earlier stand-alone version of (.+?) is installed/g, (s, old) => (old === current || old === 'this mod' ? s : `earlier stand-alone version of this mod (then named ${old}) is installed`));
+  let converted = stepLists(escapeMdx(sanitize(asides(`${intro}\n\n${body}`))), /^(Install|Using the mod)$/).trim();
+  if (m.gallery?.length) {
+    // In-game screenshots right after the introduction (before Features), as one gallery (ModShots.astro).
+    const at = converted.search(/^## /m);
+    const block = `## Screenshots\n\n<ModShots id="${m.id}" />\n\n`;
+    converted = at < 0 ? `${converted}\n\n${block}` : `${converted.slice(0, at)}${block}${converted.slice(at)}`;
   }
-  log(`wrote ${rel.mods.length} mod pages`);
+  return `${converted}\n\n## Changelog\n\n<ChangelogList product="${m.id}" />`;
+}
+
+/**
+ * The text of one mod page. `builds`: its releases in game order (one per game,
+ * scripts/lib/modpage.mjs buildsOf); `bodies`: their page bodies (modBody). Text
+ * all releases share is written once, the rest in <ForGame> blocks that the game
+ * picker of the card (ModHeader.astro) shows or hides. Exported so a checkout
+ * without the release folder can rebuild the pages from committed per-game text.
+ */
+export function modPageText(builds, bodies) {
+  const first = builds[0];
+  const body = mergeBodies(builds.map((b, i) => ({ game: buildGame(b.games), body: bodies[i] })));
+  const fm = {
+    title: publicName(first),
+    description: first.summary,
+    sidebar: { label: publicName(first), badge: { text: builds.flatMap((b) => b.games).map((g) => GAMES[g].short).join(' / '), variant: 'note' } },
+  };
+  const imports = [
+    IMPORTS,
+    "import ModHeader from '../../../components/ModHeader.astro';",
+    "import ChangelogList from '../../../components/ChangelogList.astro';",
+    ...(builds.length > 1 ? ["import ForGame from '../../../components/ForGame.astro';"] : []),
+    ...(body.includes('<ModShots ') ? ["import ModShots from '../../../components/ModShots.astro';"] : []),
+  ].join('\n');
+  return `${frontmatter(fm)}\n${imports}\n\n${GENERATED}\n\n<ModHeader id="${first.docs.replace(/^mods\//, '')}" />\n\n${body}\n`;
+}
+
+function modPages(rel) {
+  const pages = modPagesOf(rel.mods);
+  for (const { docs, builds } of pages) write(fileOf(docs), modPageText(builds, builds.map(modBody)));
+  // A release that shares its mod's page has no page of its own any more (astro.config.mjs redirects its address).
+  for (const m of rel.mods) if (m.docs !== `mods/${m.id}`) rmSync(fileOf(`mods/${m.id}`), { force: true });
+  log(`wrote ${pages.length} mod pages for ${rel.mods.length} mod releases`);
 }
 
 function rel_(from, to) {
@@ -788,7 +812,10 @@ async function main() {
   await ogImages(r || current);
 }
 
-main().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+// Runs when started as a script (npm run generate); imported, the file only provides modPageText.
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
+}
