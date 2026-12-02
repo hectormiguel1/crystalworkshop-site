@@ -96,7 +96,7 @@
       "game": "xiii2",
       "area": "Sheets / SQL",
       "completed": "Record packs (<code>wdbpack.bin</code>) as sheets, <code>item</code> alias, SQL",
-      "experimental": "Every export route is unverified in game (consent per file)",
+      "experimental": "Every export route is not yet tested in game",
       "gaps": "No Crystarium tables"
     },
     {

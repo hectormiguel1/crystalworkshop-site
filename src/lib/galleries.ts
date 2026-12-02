@@ -50,10 +50,10 @@ export const cwFlow: Flow = {
       caption: 'Open the data you want to change: a typed sheet, or a SQL query over the tables of the game.',
     },
     {
-      label: 'Dry run',
+      label: 'Apply the edit',
       name: 'crystalworkshop/flow-apply',
       alt: "Query drawer after update item set buy_price = 600 where id = 'acc_000_000': applied to 1 row, buy_price 500 to 600.",
-      caption: 'Run the change as a dry run first, then apply it. The result lists the record, the field and the value before and after.',
+      caption: 'Apply the change. The result lists the record, the field and the value before and after.',
     },
     {
       label: 'Review changes',
@@ -64,8 +64,8 @@ export const cwFlow: Flow = {
     {
       label: 'Export a shard',
       name: 'crystalworkshop/flow-export',
-      alt: 'Build shard dialog at Package details: the steps Changes, Package details and Review and export, with the mod name, description, version, author, game and output file.',
-      caption: 'Name, describe and version the mod, then export one .cws shard that players add in PulseDepot.',
+      alt: 'Build shard dialog at Package details: the changelog entry of this version, version 1.0.0, author CrystalWorkshop, game FINAL FANTASY XIII, an optional image and the output file.',
+      caption: 'Describe the change, set the version, author and game, then export one .cws shard that players add in PulseDepot.',
     },
   ],
 };

@@ -238,7 +238,7 @@ export const editorTiles: Tile[] = [
     href: 'crystalworkshop/mod-export/',
     name: 'crystalworkshop/tile-export',
     full: 'crystalworkshop/export-full',
-    alt: 'Build shard dialog: the steps Changes, Package details and Review and export, and the mod name and description fields.',
+    alt: 'Build shard dialog at Package details: the version, author and game of the mod, an optional image and the output file.',
     caption: 'One portable .cws file with its details and changelog.',
     games: [{ id: 'xiii' }, { id: 'xiii2', part: 'export asks first' }, { id: 'lr', part: 'export asks first' }],
   },

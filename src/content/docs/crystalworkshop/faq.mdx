@@ -121,7 +121,6 @@ with later versions.
 | "JDK tool javac not found on JAVA_HOME or PATH…" | Install a JDK 17 or newer (Windows: the Eclipse Temurin JDK MSI with **Set JAVA_HOME variable** on; Linux: your distribution's OpenJDK 17+ package; see [Installing](../installing/)), or set the `java` and `javac` paths under **Settings › Scripts toolchain**. Then choose **Detect toolchain**. |
 | Scripts: "Decompile failed" | Check that a JDK 17+ is found (row above) and that **Settings › Scripts toolchain** shows the Vineflower jar. If the jar is missing, extract the package again, or download it there. "unknown script … SELECT id FROM scripts first" means the script list was still loading. Open **Open Scripts** once and try again. |
 | SQL: `no column "x"` | The message suggests close names (for example `buy_price`, `sell_price`). The **SOURCES** list shows every table's columns. |
-| Export: rows marked **Unverified** | That route is not proven in game. Tick **allow** to include it, at your own risk. |
 | Export blocked (Crystarium) | Fix the Crystarium validation errors first. |
 | The mod has no effect in game | That is a PulseDepot/Crux question. Check the `Crux.jsonl` log beside the game executable (`addons`). See PulseDepot's guide. |
 | Settings › Workspace reads **Unavailable** | The reason is shown next to it. Choose a full path you can write to that is not a whole drive, your home folder itself or inside a game install, or choose **Reset to default**. |
