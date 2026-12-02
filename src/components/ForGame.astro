@@ -1,0 +1,12 @@
+---
+// A part of a mod page that belongs to some of its games: `game` lists them
+// ("xiii", "xiii2 lr"). The game picker of the page (ModHeader.astro) shows
+// or hides it (src/styles/games.css). scripts/generate.mjs writes these
+// blocks around the text that differs between a mod's game releases.
+interface Props {
+  game: string;
+}
+const { game } = Astro.props;
+---
+
+<div class="cw-game-block" data-game={game}><slot /></div>

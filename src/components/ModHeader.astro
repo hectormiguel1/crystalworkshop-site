@@ -1,54 +1,91 @@
 ---
-// The card at the top of a mod page: its name, version, stage and game tags,
-// what it needs, and the download for Windows or Linux (Proton) with file,
-// size, SHA-256 and virus scans. The platform switch is two radio buttons, so
-// it works without JavaScript. The page heading (h1) is drawn here; the
+// The card at the top of a mod page: the mod's name, what it needs, and its
+// download with file, SHA-256 and virus scans. A mod made for several games
+// has one release per game (one entry each in releases.json) and one page:
+// the game picker beside the download button switches the download, its
+// details and every per-game part of the page (ForGame.astro). The picker is
+// a radio group, so it works without JavaScript (src/styles/games.css); an
+// address such as #game-xiii2 preselects a game. A Windows / Linux choice
+// appears only when a release has different files for the two systems; a
+// mod's .cws is one file for both. The page heading (h1) is drawn here; the
 // PageTitle override leaves Starlight's heading out on mod pages.
 import BrandIcon from './BrandIcon.astro';
 import FeedbackLinks from './FeedbackLinks.astro';
 import StoreBadges from './StoreBadges.astro';
-import { item, bytes, downloadUrl, href, inline, gameShort, gameName, stageLabel, placeholderDownloads, productNames } from '../lib/data';
+import {
+  item,
+  modBuilds,
+  buildGame,
+  publicName,
+  platformsDiffer,
+  bytes,
+  downloadUrl,
+  href,
+  inline,
+  gameShort,
+  gameName,
+  stageLabel,
+  placeholderDownloads,
+  productNames,
+  type Item,
+} from '../lib/data';
 import { cardBadgesHtml } from '../../scripts/scans/model.mjs';
 import { scans } from '../lib/scans';
 
 interface Props {
+  /** The mod page: "pain-your-way" for src/content/docs/mods/pain-your-way.mdx. */
   id: string;
 }
 const { id } = Astro.props;
-const m = item(id);
+const builds = modBuilds(id);
+if (builds.length === 0) throw new Error(`no mod release has the page mods/${id}`);
+const first = builds[0];
+const many = builds.length > 1;
+const games = builds.map((b) => buildGame(b.games));
+// Per-game parts: class cw-game-block and data-game; on a one-game page they are plain.
+const blockClass = (cls: string) => [cls, many && 'cw-game-block'];
+const gameAttr = (i: number) => (many ? games[i] : undefined);
 const securityHref = href('security/');
 const scanAttrs = (file: string) => ({ 'data-scan-badges': '', 'data-file': file, 'data-security': securityHref, 'data-generated': scans?.generated ?? '' });
-const needs = (m.requires ?? []).map((r) => {
+const needs = (first.requires ?? []).map((r) => {
   const it = item(r);
   return { id: r, name: it.name, icon: it.icon, stage: it.stage, link: href(`${it.docs}/`) };
 });
-const oses = [
-  { os: 'windows', label: 'Windows' },
-  { os: 'linux', label: 'Linux (Proton)' },
-] as const;
-const game = m.games.includes('lr') ? 'lr' : m.games.includes('xiii2') ? 'xiii2' : 'xiii';
 const short = (sha: string) => `${sha.slice(0, 12)}…${sha.slice(-8)}`;
-const radio = (os: string) => `os-${m.id}-${os}`;
+const ext = (file: string) => `.${file.split('.').pop()}`;
+// The downloads of one release: one file for both systems, or one per system.
+const files = (b: Item) =>
+  platformsDiffer(b)
+    ? [
+        { os: 'windows' as const, label: 'Windows' },
+        { os: 'linux' as const, label: 'Linux (Proton)' },
+      ]
+    : [{ os: 'windows' as const, label: '' }];
+// Requirement lines only the Linux (Proton) download has, such as the launch option.
+const linuxOnly = (b: Item) => b.platforms.linux.requirements.filter((r) => !b.platforms.windows.requirements.includes(r));
 ---
 
-<article class="cw-modhead not-content" data-game={game} id="download">
+<article class="cw-modhead not-content" data-game={games[0]} id="download">
+  {many && games.map((g) => <span class="cw-game-anchor" id={`game-${g}`} />)}
   <header class="cw-modhead-top">
-    <BrandIcon name={m.icon} size={48} />
+    <BrandIcon name={first.icon} size={48} />
     <div>
-      <h1 id="_top">{m.title ?? m.name}</h1>
-      <p class="rc-meta">
-        <span class="rc-version">v{m.version}</span>
-        <span class={`pill stage-${m.stage}`}>{stageLabel(m.stage)}</span>
-        <span class="pill kind">Mod</span>
-        {
-          m.games.map((g) => (
-            <span class={`pill game game-${g}`} title={gameName(g)}>
-              {gameShort(g)}
-            </span>
-          ))
-        }
-        <time datetime={m.date}>{m.date}</time>
-      </p>
+      <h1 id="_top">{publicName(first)}</h1>
+      {
+        builds.map((b, i) => (
+          <p class:list={blockClass('rc-meta')} data-game={gameAttr(i)}>
+            <span class="rc-version">v{b.version}</span>
+            <span class={`pill stage-${b.stage}`}>{stageLabel(b.stage)}</span>
+            <span class="pill kind">Mod</span>
+            {b.games.map((g) => (
+              <span class={`pill game game-${g}`} title={gameName(g)}>
+                {gameShort(g)}
+              </span>
+            ))}
+            <time datetime={b.date}>{b.date}</time>
+          </p>
+        ))
+      }
     </div>
   </header>
   <div class="cw-modhead-needs">
@@ -62,84 +99,184 @@ const radio = (os: string) => `os-${m.id}-${os}`;
         </a>
       ))
     }
-    <StoreBadges stores={m.stores} />
+    {
+      builds.map((b, i) => (
+        <span class:list={blockClass('cw-modhead-stores')} data-game={gameAttr(i)}>
+          <StoreBadges stores={b.stores} />
+        </span>
+      ))
+    }
   </div>
   <div class="cw-dl">
-    {oses.map((o, i) => <input class="cw-os-input" type="radio" name={`os-${m.id}`} id={radio(o.os)} checked={i === 0} />)}
-    <div class="cw-dl-top">
-      <span class="cw-modhead-label">Download</span>
-      <span class="cw-seg">{oses.map((o) => <label for={radio(o.os)}>{o.label}</label>)}</span>
+    <div class="cw-dl-row">
+      {
+        many && (
+          <span class="cw-dl-pick">
+            <span class="cw-modhead-label" id={`pick-${id}-label`}>
+              Game
+            </span>
+            <span class="cw-seg cw-gp" role="radiogroup" aria-labelledby={`pick-${id}-label`} data-default={games[0]}>
+              {games.map((g) => (
+                <>
+                  <input class="cw-game-input" type="radio" name={`pick-${id}`} id={`pick-${g}`} value={g} />
+                  <label class="cw-game-label" for={`pick-${g}`} data-game={g} title={gameName(g)}>
+                    {gameShort(g)}
+                  </label>
+                </>
+              ))}
+            </span>
+          </span>
+        )
+      }
+      {
+        builds.map((b, i) =>
+          files(b).map((f) => (
+            <a class:list={blockClass('cw-button primary')} data-game={gameAttr(i)} href={downloadUrl(b, f.os)} data-download-placeholder={placeholderDownloads ? '' : undefined} rel="noopener">
+              {many ? `Download for ${gameShort(games[i])}` : 'Download'}
+              {f.label ? ` · ${f.label}` : ''} <span class="cw-btn-meta">{`${ext(b.platforms[f.os].file)} ${bytes(b.platforms[f.os].bytes)}`}</span>
+            </a>
+          )),
+        )
+      }
+      <a class="cw-button" href="#install">
+        How to install
+      </a>
     </div>
     {
-      oses.map(({ os }) => {
-        const p = m.platforms[os];
-        return (
-          <div class="cw-dl-os" data-os={os}>
-            <dl class="cw-dl-facts">
-              <div>
-                <dt>File</dt>
-                <dd>
-                  <code>{p.file}</code>
-                </dd>
-              </div>
-              <div>
-                <dt>Size</dt>
-                <dd>{bytes(p.bytes)}</dd>
-              </div>
-              <div>
-                <dt>SHA-256</dt>
-                <dd>
-                  <details class="cw-sha">
-                    <summary>
-                      <code>{short(p.sha256)}</code>
-                      <span>Show all</span>
-                    </summary>
-                    <code class="sha">{p.sha256}</code>
-                  </details>
-                  <button type="button" class="copy-btn" data-copy={p.sha256} aria-label={`Copy the SHA-256 of ${p.file}`}>
-                    Copy
-                  </button>
-                </dd>
-              </div>
-              <div>
-                <dt>Virus scans</dt>
-                <dd>
-                  <span class="scan-badges" {...scanAttrs(p.file)} set:html={cardBadgesHtml(scans, p.file, securityHref)} />
-                  <a class="rc-scans-link" href={securityHref}>
-                    Security and scans
-                  </a>
-                </dd>
-              </div>
-            </dl>
+      builds.map((b, i) => (
+        <div class:list={blockClass('cw-dl-build')} data-game={gameAttr(i)}>
+          {files(b).map((f) => {
+            const p = b.platforms[f.os];
+            return (
+              <>
+                <dl class="cw-dl-facts">
+                  {f.label && (
+                    <div>
+                      <dt>System</dt>
+                      <dd>{f.label}</dd>
+                    </div>
+                  )}
+                  <div>
+                    <dt>File</dt>
+                    <dd>
+                      <code>{p.file}</code>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>SHA-256</dt>
+                    <dd>
+                      <details class="cw-sha">
+                        <summary>
+                          <code>{short(p.sha256)}</code>
+                          <span>Show all</span>
+                        </summary>
+                        <code class="sha">{p.sha256}</code>
+                      </details>
+                      <button type="button" class="copy-btn" data-copy={p.sha256} aria-label={`Copy the SHA-256 of ${p.file}`}>
+                        Copy
+                      </button>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Virus scans</dt>
+                    <dd>
+                      <span class="scan-badges" {...scanAttrs(p.file)} set:html={cardBadgesHtml(scans, p.file, securityHref)} />
+                      <a class="rc-scans-link" href={securityHref}>
+                        Security and scans
+                      </a>
+                    </dd>
+                  </div>
+                </dl>
+                {f.label && (
+                  <ul class="rc-reqs">
+                    {p.requirements.map((r) => (
+                      <li set:html={inline(r)} />
+                    ))}
+                  </ul>
+                )}
+              </>
+            );
+          })}
+          {!platformsDiffer(b) && <p class="cw-dl-same">Works on Windows and Linux (Proton): same file</p>}
+          {!platformsDiffer(b) && linuxOnly(b).length > 0 && (
             <ul class="rc-reqs">
-              {p.requirements.map((r) => (
+              {linuxOnly(b).map((r) => (
                 <li set:html={inline(r)} />
               ))}
             </ul>
-            <div class="rc-actions">
-              <a class="cw-button primary" href={downloadUrl(m, os)} data-download-placeholder={placeholderDownloads ? '' : undefined} rel="noopener">
-                Download .cws <span class="cw-btn-meta">{bytes(p.bytes)}</span>
-              </a>
-              <a class="cw-button" href="#install">
-                How to install
-              </a>
-              <a class="cw-button ghost" href="#changelog">
-                Changelog
-              </a>
-            </div>
-          </div>
-        );
-      })
+          )}
+        </div>
+      ))
     }
   </div>
-  <div class="rc-fixed" data-status-fixed data-product={m.id} data-version={m.version} data-products={JSON.stringify(productNames())} hidden>
-    <p class="rc-sub">Fixed in this release</p>
-    <ul class="st-list" data-list></ul>
-  </div>
-  <FeedbackLinks item={m} />
+  {
+    builds.map((b, i) => (
+      <div class:list={blockClass('cw-modhead-more')} data-game={gameAttr(i)}>
+        <div class="rc-fixed" data-status-fixed data-product={b.id} data-version={b.version} data-products={JSON.stringify(productNames())} hidden>
+          <p class="rc-sub">Fixed in this release</p>
+          <ul class="st-list" data-list />
+        </div>
+        <FeedbackLinks item={b} />
+      </div>
+    ))
+  }
 </article>
 
 <script>
   import '../scripts/status-client';
   import '../scripts/scans-client';
+
+  // The game picker works without JavaScript (src/styles/games.css). With it, the
+  // game in the address (#game-xiii2) or the default game is also checked, so
+  // screen readers announce the game shown, and "On this page" lists only the
+  // sections of that game.
+  const group = document.querySelector<HTMLElement>('.cw-gp');
+
+  function toc() {
+    requestAnimationFrame(() => {
+      for (const a of document.querySelectorAll<HTMLAnchorElement>('starlight-toc a[href^="#"], mobile-starlight-toc a[href^="#"]')) {
+        const target = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+        const li = a.closest('li');
+        if (li && target) li.hidden = target.getClientRects().length === 0;
+      }
+    });
+  }
+
+  // The sidebar lists the mod under each of its games (/mods/x/#game-lr). Starlight marks the
+  // entry without a fragment as the current page; with JavaScript the entry of the game shown
+  // is marked instead and its group opens.
+  function sidebar() {
+    if (!group) return;
+    const shown = group.querySelector<HTMLInputElement>('input:checked')?.value ?? group.dataset.default;
+    for (const a of document.querySelectorAll<HTMLAnchorElement>('.sidebar-content a[href*="/mods/"]')) {
+      if (a.pathname !== location.pathname) continue;
+      const game = /^#game-([\w-]+)$/.exec(a.hash)?.[1] ?? group.dataset.default;
+      if (game !== shown) {
+        a.removeAttribute('aria-current');
+        continue;
+      }
+      a.setAttribute('aria-current', 'page');
+      for (let d = a.closest('details'); d; d = d.parentElement?.closest('details') ?? null) d.open = true;
+    }
+  }
+
+  function pick(onLoad: boolean) {
+    if (!group) return;
+    const fromAddress = /^#game-([\w-]+)$/.exec(location.hash)?.[1];
+    if (!fromAddress && !onLoad) return;
+    const want = fromAddress ?? group.dataset.default ?? '';
+    const input = group.querySelector<HTMLInputElement>(`input[value="${want}"]`) ?? group.querySelector<HTMLInputElement>('input');
+    if (input) input.checked = true;
+    toc();
+    sidebar();
+  }
+
+  if (group) {
+    pick(true);
+    window.addEventListener('hashchange', () => pick(false));
+    group.addEventListener('change', () => {
+      toc();
+      sidebar();
+    });
+  }
 </script>

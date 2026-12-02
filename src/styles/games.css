@@ -1,0 +1,144 @@
+/* One page per mod. A mod made for several games has a game picker beside its
+   download button (ModHeader.astro). Every per-game part of the page has the
+   class cw-game-block and data-game with its games ("xiii", "xiii2 lr"): the
+   card's own parts and the ForGame.astro blocks of the page text. Without
+   JavaScript the page shows the checked game; when none is checked, the game
+   in the address (#game-lr); otherwise the default game (data-default on the
+   picker). The rules below only hide, so each part keeps its own display.
+   The Downloads page rows have their own picker (cw-row-*, ModLedger.astro). */
+
+/* ------------------------------------------------------------ visibility */
+:root:has(.cw-game-input[value='xiii']:checked) .cw-game-block:not([data-game~='xiii']),
+:root:has(.cw-game-input[value='xiii2']:checked) .cw-game-block:not([data-game~='xiii2']),
+:root:has(.cw-game-input[value='lr']:checked) .cw-game-block:not([data-game~='lr']),
+:root:not(:has(.cw-game-input:checked)):has(#game-xiii:target) .cw-game-block:not([data-game~='xiii']),
+:root:not(:has(.cw-game-input:checked)):has(#game-xiii2:target) .cw-game-block:not([data-game~='xiii2']),
+:root:not(:has(.cw-game-input:checked)):has(#game-lr:target) .cw-game-block:not([data-game~='lr']),
+:root:not(:has(.cw-game-input:checked)):not(:has(.cw-game-anchor:target)):has(.cw-gp[data-default='xiii']) .cw-game-block:not([data-game~='xiii']),
+:root:not(:has(.cw-game-input:checked)):not(:has(.cw-game-anchor:target)):has(.cw-gp[data-default='xiii2']) .cw-game-block:not([data-game~='xiii2']),
+:root:not(:has(.cw-game-input:checked)):not(:has(.cw-game-anchor:target)):has(.cw-gp[data-default='lr']) .cw-game-block:not([data-game~='lr']) {
+  display: none;
+}
+.cw-modrow:has(.cw-row-input[value='xiii']:checked) .cw-row-block:not([data-game~='xiii']),
+.cw-modrow:has(.cw-row-input[value='xiii2']:checked) .cw-row-block:not([data-game~='xiii2']),
+.cw-modrow:has(.cw-row-input[value='lr']:checked) .cw-row-block:not([data-game~='lr']) {
+  display: none;
+}
+/* "On this page" entries of sections the chosen game does not have (ModHeader.astro script). */
+:is(starlight-toc, mobile-starlight-toc) li[hidden] {
+  display: none;
+}
+
+/* ---------------------------------------------------------- the picker */
+.cw-game-anchor {
+  display: block;
+  height: 0;
+  scroll-margin-top: calc(var(--sl-nav-height) + 1rem);
+}
+.cw-dl-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.75rem;
+}
+.cw-dl-pick {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+}
+.cw-gp,
+.cw-rowpick {
+  position: relative;
+}
+.cw-game-input,
+.cw-row-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.cw-rowpick label {
+  min-height: 2rem;
+}
+/* The game shown: the checked one, else the one in the address, else the default. */
+:root:has(.cw-game-input[value='xiii']:checked) .cw-game-label[data-game='xiii'],
+:root:has(.cw-game-input[value='xiii2']:checked) .cw-game-label[data-game='xiii2'],
+:root:has(.cw-game-input[value='lr']:checked) .cw-game-label[data-game='lr'],
+:root:not(:has(.cw-game-input:checked)):has(#game-xiii:target) .cw-game-label[data-game='xiii'],
+:root:not(:has(.cw-game-input:checked)):has(#game-xiii2:target) .cw-game-label[data-game='xiii2'],
+:root:not(:has(.cw-game-input:checked)):has(#game-lr:target) .cw-game-label[data-game='lr'],
+:root:not(:has(.cw-game-input:checked)):not(:has(.cw-game-anchor:target)) .cw-gp[data-default='xiii'] .cw-game-label[data-game='xiii'],
+:root:not(:has(.cw-game-input:checked)):not(:has(.cw-game-anchor:target)) .cw-gp[data-default='xiii2'] .cw-game-label[data-game='xiii2'],
+:root:not(:has(.cw-game-input:checked)):not(:has(.cw-game-anchor:target)) .cw-gp[data-default='lr'] .cw-game-label[data-game='lr'],
+.cw-row-input:checked + .cw-row-label {
+  background: var(--cw-accent-sel);
+  color: var(--cw-text);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--cw-accent);
+}
+.cw-game-input:focus-visible + .cw-game-label,
+.cw-row-input:focus-visible + .cw-row-label {
+  outline: 2px solid var(--cw-accent);
+  outline-offset: 1px;
+}
+
+/* ------------------------------------------------------- the mod card */
+.cw-modhead-needs > .cw-modhead-stores {
+  margin-inline-start: auto;
+}
+.cw-dl-build > .cw-dl-facts:first-child {
+  margin-top: 0.9rem;
+}
+.cw-dl-same {
+  margin: 0.5rem 0 0;
+  color: var(--cw-body);
+  font-size: 0.875rem;
+}
+.cw-modhead-more > .feedback-links {
+  margin-top: 1rem;
+}
+/* Phone: the picker on one line, the download button full width under it. */
+@media (max-width: 40rem) {
+  .cw-dl-row > .cw-button.primary {
+    flex: 1 0 100%;
+  }
+  .cw-modhead-needs > .cw-modhead-stores {
+    margin-inline-start: 0;
+  }
+}
+
+/* --------------------------------------- Features cards in a game block */
+.sl-markdown-content:has(.cw-modhead) :is(h2#features, .sl-heading-wrapper:has(> #features)) + .cw-game-block > ul,
+.sl-markdown-content:has(.cw-modhead) :is(h2#features, .sl-heading-wrapper:has(> #features)) + .cw-game-block + .cw-game-block > ul,
+.sl-markdown-content:has(.cw-modhead) :is(h2#features, .sl-heading-wrapper:has(> #features)) + .cw-game-block + .cw-game-block + .cw-game-block > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+.sl-markdown-content:has(.cw-modhead) :is(h2#features, .sl-heading-wrapper:has(> #features)) + .cw-game-block > ul > li,
+.sl-markdown-content:has(.cw-modhead) :is(h2#features, .sl-heading-wrapper:has(> #features)) + .cw-game-block + .cw-game-block > ul > li,
+.sl-markdown-content:has(.cw-modhead) :is(h2#features, .sl-heading-wrapper:has(> #features)) + .cw-game-block + .cw-game-block + .cw-game-block > ul > li {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--cw-divider);
+  border-inline-start: 3px solid var(--cw-accent);
+  border-radius: 6px;
+  background: var(--cw-panel);
+  color: var(--cw-body);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.sl-markdown-content:has(.cw-modhead) :is(h2#features, .sl-heading-wrapper:has(> #features)) + .cw-game-block > ul > li > strong:first-child,
+.sl-markdown-content:has(.cw-modhead) :is(h2#features, .sl-heading-wrapper:has(> #features)) + .cw-game-block + .cw-game-block > ul > li > strong:first-child,
+.sl-markdown-content:has(.cw-modhead) :is(h2#features, .sl-heading-wrapper:has(> #features)) + .cw-game-block + .cw-game-block + .cw-game-block > ul > li > strong:first-child {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--cw-text);
+}
