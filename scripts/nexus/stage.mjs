@@ -9,7 +9,7 @@ import { nexusModFileIds, nexusVersions, outputLine } from './io.mjs';
 import { makeZip } from './zipwrite.mjs';
 
 export const DEFAULT_REQUIRES = 'PulseDepot 0.2.0-beta or newer';
-export const SITE_URL = 'https://hectormiguel1.github.io/crystalworkshop-site';
+export const SITE_URL = 'https://crystalworkshop.dev';
 
 /** Terms that must not reach a Nexus page (the site's list, plus internal product names). */
 export const TERMS = [

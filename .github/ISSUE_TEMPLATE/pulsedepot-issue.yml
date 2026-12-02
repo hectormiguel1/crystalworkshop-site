@@ -8,7 +8,7 @@ labels:
 body:
   - type: markdown
     attributes:
-      value: Thanks for the report. Please check [the PulseDepot FAQ](https://hectormiguel1.github.io/crystalworkshop-site/pulsedepot/faq/) first. One problem per report, please.
+      value: Thanks for the report. Please check [the PulseDepot FAQ](https://crystalworkshop.dev/pulsedepot/faq/) first. One problem per report, please.
   - type: dropdown
     id: area
     attributes:

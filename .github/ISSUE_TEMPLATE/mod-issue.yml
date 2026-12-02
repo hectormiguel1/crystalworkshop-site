@@ -8,7 +8,7 @@ labels:
 body:
   - type: markdown
     attributes:
-      value: Thanks for the report. Please check the mod's page and [Troubleshooting](https://hectormiguel1.github.io/crystalworkshop-site/pulsedepot/troubleshooting/) first. One problem per report, please. Mods by other authors are reported to their authors.
+      value: Thanks for the report. Please check the mod's page and [Troubleshooting](https://crystalworkshop.dev/pulsedepot/troubleshooting/) first. One problem per report, please. Mods by other authors are reported to their authors.
   - type: dropdown
     id: mod
     attributes:

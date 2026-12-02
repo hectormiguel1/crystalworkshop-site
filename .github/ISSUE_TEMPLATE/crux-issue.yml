@@ -8,7 +8,7 @@ labels:
 body:
   - type: markdown
     attributes:
-      value: Thanks for the report. Please check [the Crux FAQ](https://hectormiguel1.github.io/crystalworkshop-site/crux/faq/) first. One problem per report, please.
+      value: Thanks for the report. Please check [the Crux FAQ](https://crystalworkshop.dev/crux/faq/) first. One problem per report, please.
   - type: dropdown
     id: area
     attributes:
