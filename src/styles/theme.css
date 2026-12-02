@@ -1,63 +1,177 @@
-/* CrystalWorkshop palette: violet crystal, cyan accents, ink background,
-   one amber accent (the brand marks' "pulse"). */
+/* CrystalWorkshop site theme: the Crystal suite colours (the tokens of the
+   CrystalWorkshop and PulseDepot apps) mapped onto Starlight's variables.
+   Dark is the default; [data-theme='light'] swaps every token. The accent
+   follows the product: Crystal cyan for CrystalWorkshop, Pulse violet for
+   PulseDepot and the mods (overrides/Head.astro sets data-product on <html>). */
+
 :root {
-  --cw-frost: #c9f6ff;
-  --cw-ice: #8ee8f5;
-  --cw-cyan: #38d3e8;
-  --cw-deep-cyan: #1e8fb8;
-  --cw-violet: #7a5cf5;
-  --cw-dusk: #4e36c2;
-  --cw-ink: #141731;
-  --cw-ink-2: #2a2f5e;
-  --cw-rim: #5a63b0;
-  --cw-amber: #ff9b3d;
-
-  --sl-font: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --sl-font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-
-  /* Dark (default) */
-  --sl-color-accent-low: #241a5c;
-  --sl-color-accent: #8f75ff;
-  --sl-color-accent-high: #d8ceff;
-  --sl-color-white: #ffffff;
-  --sl-color-gray-1: #eceefb;
-  --sl-color-gray-2: #c6cae8;
-  --sl-color-gray-3: #9399c9;
-  --sl-color-gray-4: #5d6399;
-  --sl-color-gray-5: #353b6e;
-  --sl-color-gray-6: #1c2045;
-  --sl-color-black: #10132b;
-
-  --cw-link: #7fe3f2;
-  --cw-surface: #181c3d;
-  --cw-surface-2: #20255033;
-  --cw-border: #343a72;
-  --cw-glow: 0 0 0 1px #5a63b066, 0 12px 40px -18px #7a5cf599;
+  color-scheme: dark;
+  /* surfaces */
+  --cw-canvas: #0e1119;
+  --cw-panel: #151a25;
+  --cw-surface: #1c2331;
+  --cw-hover: #252f40;
+  --cw-active: #2e3a50;
+  --cw-bezel: #0a0d14;
+  --cw-divider: #303c50;
+  --cw-divider-strong: #42506a;
+  --cw-control: #718198;
+  /* text */
+  --cw-text: #edf1f7;
+  --cw-body: #d5dce8;
+  --cw-caption: #b9c4d4;
+  --cw-muted: #a2afc2;
+  /* roles */
+  --cw-crystal: #8de5ee;
+  --cw-pulse: #b7a4ff;
+  --cw-ember: #ffb65c;
+  --cw-success: #91d6ae;
+  --cw-error: #ff949b;
+  --cw-on-accent: #101722;
+  --cw-sel-ws: #1b3540;
+  --cw-sel-pd: #2a263f;
+  --cw-ember-fill: #2e241c;
+  --cw-ember-line: #6f5132;
+  --cw-success-fill: #182b26;
+  --cw-success-line: #365247;
+  --cw-error-fill: #34232c;
+  --cw-error-line: #714555;
+  --cw-info-fill: #142a33;
+  --cw-info-line: #2e5a66;
+  --cw-pulse-fill: #221f36;
+  --cw-pulse-line: #4b4380;
+  /* game ribbons */
+  --cw-gold: #f2cf7e;
+  --cw-aqua: #71e5d9;
+  --cw-violet: #ada0ff;
+  --cw-crimson: #e0505c;
+  --cw-crimson-text: #ff8a94;
 }
 
 :root[data-theme='light'] {
-  --sl-color-accent-low: #e7e1ff;
-  --sl-color-accent: #4e36c2;
-  --sl-color-accent-high: #2b1a85;
-  --sl-color-white: #10132b;
-  --sl-color-gray-1: #1c2045;
-  --sl-color-gray-2: #2f3566;
-  --sl-color-gray-3: #4f5588;
-  --sl-color-gray-4: #7f85b3;
-  --sl-color-gray-5: #c3c7e4;
-  --sl-color-gray-6: #eceefa;
-  --sl-color-gray-7: #f6f7fd;
-  --sl-color-black: #ffffff;
+  color-scheme: light;
+  --cw-canvas: #f5f7fa;
+  --cw-panel: #ffffff;
+  --cw-surface: #edf1f6;
+  --cw-hover: #e3e9f1;
+  --cw-active: #d6dfea;
+  --cw-bezel: #0e1119;
+  --cw-divider: #d3dae4;
+  --cw-divider-strong: #b7c2d1;
+  --cw-control: #6e7b8f;
+  --cw-text: #10151f;
+  --cw-body: #262e3b;
+  --cw-caption: #3a4555;
+  --cw-muted: #4e5a6d;
+  --cw-crystal: #086672;
+  --cw-pulse: #5a40d0;
+  --cw-ember: #8a4b00;
+  --cw-success: #17693f;
+  --cw-error: #b0262f;
+  --cw-on-accent: #ffffff;
+  --cw-sel-ws: #ddf3f6;
+  --cw-sel-pd: #ece8ff;
+  --cw-ember-fill: #fff1de;
+  --cw-ember-line: #e3b47a;
+  --cw-success-fill: #e3f4ea;
+  --cw-success-line: #93cbaa;
+  --cw-error-fill: #fce8ea;
+  --cw-error-line: #e3a1a7;
+  --cw-info-fill: #e2f4f6;
+  --cw-info-line: #8ccad2;
+  --cw-pulse-fill: #efebff;
+  --cw-pulse-line: #b9acf0;
+  --cw-gold: #7a5600;
+  --cw-aqua: #006b70;
+  --cw-violet: #5a40d0;
+  --cw-crimson: #c23246;
+  --cw-crimson-text: #b0263a;
+}
 
-  --cw-link: #12698a;
-  --cw-surface: #f7f6ff;
-  --cw-surface-2: #eef0fb;
-  --cw-border: #d4d6ee;
-  --cw-glow: 0 0 0 1px #c3c7e4, 0 10px 30px -18px #4e36c255;
+/* Accent and prism line: the suite by default, then per product or game. */
+:root {
+  --cw-accent: var(--cw-crystal);
+  --cw-accent-sel: var(--cw-sel-ws);
+  --cw-prism-a: var(--cw-crystal);
+  --cw-prism-b: var(--cw-pulse);
+}
+[data-product='crystalworkshop'] { --cw-accent: var(--cw-crystal); --cw-accent-sel: var(--cw-sel-ws); --cw-prism-a: var(--cw-crystal); --cw-prism-b: var(--cw-crystal); }
+[data-product='pulsedepot'] { --cw-accent: var(--cw-pulse); --cw-accent-sel: var(--cw-sel-pd); --cw-prism-a: var(--cw-pulse); --cw-prism-b: var(--cw-pulse); }
+[data-product='crux'] { --cw-accent: var(--cw-crystal); --cw-accent-sel: var(--cw-sel-ws); --cw-prism-a: var(--cw-crystal); --cw-prism-b: var(--cw-pulse); }
+[data-product='mods'] { --cw-accent: var(--cw-pulse); --cw-accent-sel: var(--cw-sel-pd); --cw-prism-a: var(--cw-pulse); --cw-prism-b: var(--cw-ember); }
+[data-game='xiii'] { --cw-prism-a: var(--cw-crystal); --cw-prism-b: var(--cw-gold); }
+[data-game='xiii2'] { --cw-prism-a: var(--cw-aqua); --cw-prism-b: var(--cw-violet); }
+[data-game='lr'] { --cw-prism-a: var(--cw-crimson); --cw-prism-b: var(--cw-gold); }
+
+/* Starlight reads only these variables; both themes use the same roles. */
+:root,
+:root[data-theme='light'] {
+  --sl-font: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sl-font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --sl-color-white: var(--cw-text);
+  --sl-color-gray-1: var(--cw-text);
+  --sl-color-gray-2: var(--cw-body);
+  --sl-color-gray-3: var(--cw-caption);
+  --sl-color-gray-4: var(--cw-muted);
+  --sl-color-gray-5: var(--cw-divider-strong);
+  --sl-color-gray-6: var(--cw-surface);
+  --sl-color-gray-7: var(--cw-panel);
+  --sl-color-black: var(--cw-canvas);
+
+  --sl-color-bg-nav: var(--cw-panel);
+  --sl-color-bg-sidebar: var(--cw-panel);
+  --sl-color-hairline: var(--cw-divider);
+  --sl-color-hairline-light: var(--cw-divider-strong);
+  --sl-color-hairline-shade: var(--cw-canvas);
+  --sl-color-bg-inline-code: var(--cw-surface);
+
+  --sl-color-accent-low: var(--cw-accent-sel);
+  --sl-color-accent: var(--cw-accent);
+  --sl-color-accent-high: var(--cw-text);
+  --sl-color-text-accent: var(--cw-accent);
+  --sl-color-text-invert: var(--cw-on-accent);
+
+  /* asides and badges: note = info, tip = success, caution = ember, danger = error */
+  --sl-color-blue-low: var(--cw-info-fill);
+  --sl-color-blue: var(--cw-crystal);
+  --sl-color-blue-high: var(--cw-crystal);
+  --sl-color-purple-low: var(--cw-success-fill);
+  --sl-color-purple: var(--cw-success);
+  --sl-color-purple-high: var(--cw-success);
+  --sl-color-orange-low: var(--cw-ember-fill);
+  --sl-color-orange: var(--cw-ember);
+  --sl-color-orange-high: var(--cw-ember);
+  --sl-color-red-low: var(--cw-error-fill);
+  --sl-color-red: var(--cw-error);
+  --sl-color-red-high: var(--cw-error);
+  --sl-color-green-low: var(--cw-success-fill);
+  --sl-color-green: var(--cw-success);
+  --sl-color-green-high: var(--cw-success);
+
+  --sl-nav-height: 3.5rem;
+  --sl-sidebar-width: 16.5rem;
+  --sl-content-width: 47.5rem;
+  --sl-text-h1: 2rem;
+  --sl-text-h2: 1.5rem;
+  --sl-text-h3: 1.125rem;
+  --sl-text-h4: 0.9375rem;
+
+  /* older names still used by components.css and LicenseText.astro */
+  --cw-border: var(--cw-divider);
+  --cw-link: var(--cw-accent);
+  --cw-cyan: var(--cw-accent);
+  --cw-amber: var(--cw-ember);
+  --cw-glow: none;
+  --cw-surface-2: var(--cw-hover);
+}
+
+body {
+  background-color: var(--cw-canvas);
 }
 
 .sl-markdown-content a:not(.sl-link-button, .card-link, .not-content a) {
-  color: var(--cw-link);
+  color: var(--sl-color-text-accent);
   text-underline-offset: 0.18em;
 }
 
@@ -72,39 +186,13 @@ img.pixel,
   width: auto;
 }
 
-/* Header gets a faint crystal gradient line. */
-header.header {
-  border-bottom: 1px solid transparent;
-  border-image: linear-gradient(90deg, var(--cw-violet), var(--cw-cyan) 60%, transparent) 1;
+/* One visible focus ring on every interactive element, in the product accent. */
+:where(a, button, input, select, textarea, summary, label, [tabindex]):focus-visible {
+  outline: 2px solid var(--cw-accent);
+  outline-offset: 2px;
 }
 
-/* Screenshots: framed, zoomable. */
-.sl-markdown-content img:not(.pixel, .brand-icon, .not-content img) {
-  border-radius: 0.6rem;
-  border: 1px solid var(--cw-border);
-  box-shadow: var(--cw-glow);
-  cursor: zoom-in;
-  height: auto;
-}
-
-/* Hero on the splash page. */
-.hero h1 {
-  background: linear-gradient(100deg, var(--sl-color-white) 30%, var(--cw-cyan));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-:root[data-theme='light'] .hero h1 {
-  background: linear-gradient(100deg, var(--cw-dusk) 30%, var(--cw-deep-cyan));
-  -webkit-background-clip: text;
-  background-clip: text;
-}
-.hero img {
-  image-rendering: pixelated;
-  filter: drop-shadow(0 18px 40px #7a5cf566);
-}
-
-/* Tables scroll on narrow screens instead of the page. */
+/* Tables scroll inside themselves on narrow screens instead of the page. */
 .sl-markdown-content table {
   display: block;
   overflow-x: auto;
@@ -115,5 +203,23 @@ header.header {
   * {
     transition: none !important;
     animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Windows High Contrast: fills and prism lines drop out, so edges become plain borders. */
+@media (forced-colors: active) {
+  .cw-shot-frame,
+  .cw-shot-bar,
+  .cw-tile,
+  .cw-route,
+  .cw-game,
+  .cw-mod,
+  .cw-ledger,
+  .release-card {
+    border: 1px solid CanvasText;
+  }
+  .cw-task-nav a[aria-current] {
+    outline: 1px solid Highlight;
   }
 }

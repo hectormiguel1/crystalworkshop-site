@@ -1,0 +1,299 @@
+/* Screenshots: Shot.astro and Tour.astro (app windows in a dark bezel with a
+   status-bar caption, tabs that switch with radio buttons and no JavaScript),
+   Markdown screenshots in the guides, and the screenshot viewer
+   (src/scripts/lightbox.ts). The bezel stays dark in the light theme too. */
+
+/* ------------------------------------------------------------- figure */
+.cw-shot {
+  margin: 0;
+  min-width: 0;
+}
+.cw-shot-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: var(--cw-ratio, auto);
+  max-height: calc(var(--cw-max-h, 100vh) + 3px);
+  padding-top: 2px;
+  overflow: hidden;
+  border: 1px solid var(--cw-divider-strong);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(90deg, var(--cw-prism-a), var(--cw-prism-b)) top / 100% 2px no-repeat, var(--cw-bezel);
+  cursor: zoom-in;
+}
+.cw-shot-frame img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+.cw-shot-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--cw-divider-strong);
+  border-top-color: var(--cw-divider);
+  border-radius: 0 0 8px 8px;
+  background: var(--cw-panel);
+  color: var(--cw-caption);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+.cw-shot-app {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--cw-text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cw-shot-app img {
+  width: 16px;
+  height: 16px;
+}
+.cw-shot-cap {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+.cw-shot-enlarge {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: auto;
+  min-height: 1.75rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--cw-control);
+  border-radius: 4px;
+  color: var(--cw-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.cw-shot-enlarge::before {
+  content: '⤢';
+  margin-inline-end: 0.35rem;
+}
+.cw-shot-enlarge:hover {
+  background: var(--cw-hover);
+}
+@media (pointer: coarse) {
+  .cw-shot-enlarge {
+    min-height: 2.75rem;
+  }
+}
+
+/* --------------------------------------------- tabs (radio, no script) */
+.cw-tour {
+  position: relative;
+  min-width: 0;
+}
+.cw-tab-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.cw-tab-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 0.25rem;
+  margin-bottom: 0.5rem;
+  padding: 0.25rem;
+  overflow-x: auto;
+  border: 1px solid var(--cw-divider);
+  border-radius: 6px;
+  background: var(--cw-surface);
+  scrollbar-width: thin;
+}
+.cw-tab-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 0.6rem 0 0.35rem;
+  color: var(--cw-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.cw-tab-title img {
+  width: 16px;
+  height: 16px;
+}
+.cw-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0 0.85rem;
+  border-radius: 4px;
+  color: var(--cw-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+.cw-tab:hover {
+  background: var(--cw-hover);
+  color: var(--cw-text);
+}
+@media (pointer: coarse) {
+  .cw-tab {
+    min-height: 2.75rem;
+  }
+}
+.cw-tab-panel {
+  display: none;
+}
+.cw-tab-input:nth-of-type(1):checked ~ .cw-tab-panels > .cw-tab-panel:nth-of-type(1),
+.cw-tab-input:nth-of-type(2):checked ~ .cw-tab-panels > .cw-tab-panel:nth-of-type(2),
+.cw-tab-input:nth-of-type(3):checked ~ .cw-tab-panels > .cw-tab-panel:nth-of-type(3),
+.cw-tab-input:nth-of-type(4):checked ~ .cw-tab-panels > .cw-tab-panel:nth-of-type(4),
+.cw-tab-input:nth-of-type(5):checked ~ .cw-tab-panels > .cw-tab-panel:nth-of-type(5),
+.cw-tab-input:nth-of-type(6):checked ~ .cw-tab-panels > .cw-tab-panel:nth-of-type(6) {
+  display: block;
+}
+.cw-tab-input:nth-of-type(1):checked ~ .cw-tab-bar > .cw-tab:nth-of-type(1),
+.cw-tab-input:nth-of-type(2):checked ~ .cw-tab-bar > .cw-tab:nth-of-type(2),
+.cw-tab-input:nth-of-type(3):checked ~ .cw-tab-bar > .cw-tab:nth-of-type(3),
+.cw-tab-input:nth-of-type(4):checked ~ .cw-tab-bar > .cw-tab:nth-of-type(4),
+.cw-tab-input:nth-of-type(5):checked ~ .cw-tab-bar > .cw-tab:nth-of-type(5),
+.cw-tab-input:nth-of-type(6):checked ~ .cw-tab-bar > .cw-tab:nth-of-type(6) {
+  background: var(--cw-accent-sel);
+  color: var(--cw-text);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--cw-accent);
+}
+.cw-tab-input:nth-of-type(1):focus-visible ~ .cw-tab-bar > .cw-tab:nth-of-type(1),
+.cw-tab-input:nth-of-type(2):focus-visible ~ .cw-tab-bar > .cw-tab:nth-of-type(2),
+.cw-tab-input:nth-of-type(3):focus-visible ~ .cw-tab-bar > .cw-tab:nth-of-type(3),
+.cw-tab-input:nth-of-type(4):focus-visible ~ .cw-tab-bar > .cw-tab:nth-of-type(4),
+.cw-tab-input:nth-of-type(5):focus-visible ~ .cw-tab-bar > .cw-tab:nth-of-type(5),
+.cw-tab-input:nth-of-type(6):focus-visible ~ .cw-tab-bar > .cw-tab:nth-of-type(6) {
+  outline: 2px solid var(--cw-accent);
+  outline-offset: -2px;
+}
+
+/* The CrystalWorkshop tour inside a docs page. */
+.cw-doc-tour {
+  margin-block: 1.5rem;
+}
+
+/* --------------------------------------------- Markdown screenshots */
+.sl-markdown-content img:not(.pixel, .brand-icon, .not-content img) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--cw-divider-strong);
+  border-radius: 8px;
+  background: var(--cw-bezel);
+  cursor: zoom-in;
+}
+/* "![alt](image)" + "_caption_" in one paragraph: image and a status-bar caption. */
+.sl-markdown-content p:has(> img + em) {
+  width: fit-content;
+  max-width: 100%;
+}
+.sl-markdown-content p:has(> img + em) > img {
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+}
+.sl-markdown-content p:has(> img + em) > em {
+  display: block;
+  box-sizing: border-box;
+  width: 0;
+  min-width: 100%;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--cw-divider-strong);
+  border-top-color: var(--cw-divider);
+  border-radius: 0 0 8px 8px;
+  background: var(--cw-panel);
+  color: var(--cw-caption);
+  font-size: 0.8125rem;
+  font-style: normal;
+  line-height: 1.4;
+}
+/* Mod pages: in-game shots at their captured size (480 px wide), not stretched. */
+:root[data-product='mods'] .sl-markdown-content p:has(> img + em) {
+  max-width: min(100%, 30rem);
+}
+.shot-steps figcaption,
+.sl-markdown-content figure figcaption {
+  color: var(--cw-caption);
+}
+
+/* ---------------------------------------------------- screenshot viewer */
+.cw-lightbox {
+  width: min(96vw, 1800px);
+  max-width: none;
+  max-height: 94vh;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--cw-divider-strong);
+  border-radius: 8px;
+  background: var(--cw-bezel);
+  color: var(--cw-text);
+}
+.cw-lightbox[open] {
+  display: flex;
+  flex-direction: column;
+}
+.cw-lightbox::backdrop {
+  background: rgb(5 7 12 / 0.86);
+}
+.cw-lightbox-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  place-items: center;
+}
+.cw-lightbox-body img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(94vh - 3.5rem);
+}
+.cw-lightbox.is-actual .cw-lightbox-body {
+  place-items: start;
+}
+.cw-lightbox.is-actual .cw-lightbox-body img {
+  max-width: none;
+  max-height: none;
+}
+.cw-lightbox-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-top: 1px solid var(--cw-divider);
+  background: var(--cw-panel);
+}
+.cw-lightbox-cap {
+  flex: 1 1 14rem;
+  margin: 0;
+  color: var(--cw-caption);
+  font-size: 0.8125rem;
+}
+.cw-lightbox-bar form {
+  margin: 0;
+}
+.cw-lightbox-bar .cw-button {
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+}
