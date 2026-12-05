@@ -4,13 +4,17 @@
 // until their results are in or the time budget runs out. Files with the
 // same SHA-256 are scanned once. Nothing here throws: a failing service or
 // file is recorded as "error", a missing API key as "not configured".
-import { SCHEMA } from './model.mjs';
+import { SCANNER_NAMES, SCANNERS, SCHEMA, isHeuristic, verdict } from './model.mjs';
 import { realSleep } from './http.mjs';
 
 const msg = (e) => String(e?.message || e).slice(0, 200);
 
 /** Results of one scanner: Map sha256 -> scan record. */
-export async function scanAll(scanner, targets, { sleep = realSleep, clock = () => Date.now(), pollIntervalMs = 60000, budgetMs = 90 * 60000, enrichBudgetMs = 20 * 60000, log = () => {} } = {}) {
+export async function scanAll(
+  scanner,
+  targets,
+  { sleep = realSleep, clock = () => Date.now(), pollIntervalMs = 60000, budgetMs = 90 * 60000, enrichBudgetMs = 20 * 60000, previous = null, incremental = false, log = () => {} } = {},
+) {
   const out = new Map();
   if (!scanner.configured) {
     for (const t of targets) out.set(t.sha256, { status: 'not configured' });
@@ -18,11 +22,21 @@ export async function scanAll(scanner, targets, { sleep = realSleep, clock = () 
   }
   const started = clock();
   const pending = [];
+  const reused = new Set();
   const settle = (t, r) => {
     if (r.state === 'ok') out.set(t.sha256, r.result);
     else pending.push({ t, handle: r.handle });
   };
   for (const t of targets) {
+    if (incremental) {
+      const prev = previous?.files?.find((f) => f.sha256 === t.sha256)?.scans?.[scanner.name];
+      if (prev?.status === 'ok' && !prev.stale) {
+        out.set(t.sha256, prev);
+        reused.add(t.sha256);
+        log(`${scanner.name}: ${t.name} cached (incremental)`);
+        continue;
+      }
+    }
     try {
       const found = await scanner.lookup(t);
       if (found.state !== 'unknown') {
@@ -59,6 +73,7 @@ export async function scanAll(scanner, targets, { sleep = realSleep, clock = () 
   // behaviour, MITRE ATT&CK), within its own time budget. A failure keeps the result.
   if (scanner.enrich) {
     for (const t of targets) {
+      if (reused.has(t.sha256)) continue;
       const r = out.get(t.sha256);
       if (r?.status !== 'ok') continue;
       if (clock() - started >= budgetMs + enrichBudgetMs) {
@@ -83,9 +98,9 @@ export function keepPrevious(scanner, sha256, record, previous) {
 }
 
 /** The scans document for `targets` (see model.mjs for the schema). */
-export async function runScans({ targets, scanners, previous = null, now = () => new Date(), ...opts }) {
+export async function runScans({ targets, scanners, previous = null, incremental = false, now = () => new Date(), ...opts }) {
   const unique = [...new Map(targets.map((t) => [t.sha256, t])).values()];
-  const results = await Promise.all(scanners.map((s) => scanAll(s, unique, opts)));
+  const results = await Promise.all(scanners.map((s) => scanAll(s, unique, { ...opts, previous, incremental })));
   const stamp = now().toISOString();
   return {
     schema: SCHEMA,
@@ -104,4 +119,58 @@ export async function runScans({ targets, scanners, previous = null, now = () =>
       scans: Object.fromEntries(scanners.map((s, i) => [s.name, keepPrevious(s.name, t.sha256, results[i].get(t.sha256), previous)])),
     })),
   };
+}
+
+/** Every flagged scanner entry in `doc`, distinguishing heuristic-only verdicts. */
+export function flaggedEntries(doc) {
+  const out = [];
+  for (const f of doc?.files || []) {
+    for (const scanner of SCANNERS) {
+      const scan = f.scans?.[scanner];
+      const v = verdict(scanner, scan);
+      if (!v || v.state !== 'flagged') continue;
+      const flagged = Array.isArray(scan.flagged) ? scan.flagged : [];
+      const heuristicOnly = flagged.length > 0 && flagged.every((x) => x.heuristic || isHeuristic(x.result));
+      out.push({
+        file: f.name,
+        container: f.container,
+        product: f.product,
+        version: f.version,
+        scanner,
+        scannerName: SCANNER_NAMES[scanner],
+        verdict: v.text,
+        heuristicOnly,
+        url: scan.url || null,
+      });
+    }
+  }
+  return out;
+}
+
+/** Markdown step summary for a completed scan document. */
+export function scanSummary(doc, { mode = 'full' } = {}) {
+  const files = doc?.files || [];
+  const count = (st) => files.reduce((n, f) => n + Object.values(f.scans || {}).filter((s) => s?.status === st).length, 0);
+  const flagged = flaggedEntries(doc);
+  const nonHeuristic = flagged.filter((x) => !x.heuristicOnly);
+  const heuristic = flagged.filter((x) => x.heuristicOnly);
+  const fmt = (x) =>
+    `- \`${x.file}\`${x.container ? ` (inside \`${x.container}\`)` : ''} — ${x.product} ${x.version}: ${x.scannerName} ${x.verdict}${x.url ? ` ([report](${x.url}))` : ''}`;
+  const lines = [
+    `## Virus scans (${mode})`,
+    '',
+    `- Files: **${files.length}**`,
+    `- Results: **${count('ok')}** ok, **${count('pending')}** pending, **${count('error')}** errors`,
+    '',
+  ];
+  if (nonHeuristic.length) {
+    lines.push('### Flagged (non-heuristic)', '', ...nonHeuristic.map(fmt), '');
+  }
+  if (heuristic.length) {
+    lines.push('### Flagged (heuristic only)', '', ...heuristic.map(fmt), '');
+  }
+  if (!flagged.length) {
+    lines.push('No detections reported.', '');
+  }
+  return lines.join('\n');
 }

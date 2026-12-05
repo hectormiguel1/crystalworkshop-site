@@ -3,12 +3,13 @@
 // A mod is a candidate when the mapping (nexus/products.json) knows its slug,
 // its newest release is final (not a draft, a prerelease or a test build) and
 // carries a .cws. It is ready when the virus scans of that exact file (the
-// SHA-256 GitHub reports for the asset) are clean on VirusTotal, MetaDefender
+// SHA-256 published for the asset) are clean on VirusTotal, MetaDefender
 // and Kaspersky; pending or missing results mean "try again later", a flagged
 // result blocks it. Versions listed in the ledger (nexus/published.json) are
 // already on Nexus. The plan uses no Nexus credential.
 import { listReleases, parseTag } from '../scans/collect.mjs';
 import { SCANNER_NAMES, ratio, usableScans, validateScans, verdict } from '../scans/model.mjs';
+import { DEFAULT_R2_BASE, fetchR2Releases, mergeReleases, normalizeBaseUrl } from '../scans/r2.mjs';
 import { outputLine } from './io.mjs';
 
 /** Scanners every file must be clean on before it is published. */
@@ -54,6 +55,21 @@ export function candidates(releases, mapping) {
   const out = new Map();
   const sorted = [...releases].sort((a, b) => (b.published_at || '').localeCompare(a.published_at || ''));
   for (const rel of sorted) {
+    if (rel.source === 'r2') {
+      if (rel.channel !== 'stable' || /-test/i.test(rel.tag)) continue;
+      const suffix = `-${rel.version}.cws`;
+      for (const asset of rel.assets) {
+        if (!asset.name.endsWith(suffix)) continue;
+        const stem = asset.name.slice(0, -suffix.length);
+        const game = /^(xiii|xiii2|lr)-(.+)$/.exec(stem);
+        const slug = !game ? stem : game[1] === 'xiii' ? game[2] : `${game[2]}-${game[1]}`;
+        if (!Object.hasOwn(mapping, slug)) continue;
+        const previous = out.get(slug);
+        if (previous && rel.version.localeCompare(previous.version, 'en', { numeric: true }) <= 0) continue;
+        out.set(slug, { slug, version: rel.version, tag: rel.tag, rel, asset });
+      }
+      continue;
+    }
     if (rel.draft || rel.prerelease || /-test/i.test(rel.tag_name || '')) continue;
     const t = parseTag(rel.tag_name);
     if (!t || !Object.hasOwn(mapping, t.id) || out.has(t.id)) continue;
@@ -96,7 +112,7 @@ export function buildPlan({ mapping, releases, scans, ledger = {}, only = 'all' 
       note(plan.skipped, 'apps are not published by this workflow');
       continue;
     }
-    const asset = (c.rel.assets || []).find((a) => CWS.test(a.name) && (a.state ?? 'uploaded') === 'uploaded');
+    const asset = c.asset ?? (c.rel.assets || []).find((a) => CWS.test(a.name) && (a.state ?? 'uploaded') === 'uploaded');
     if (!asset) {
       note(plan.skipped, 'the release has no .cws file');
       continue;
@@ -112,6 +128,10 @@ export function buildPlan({ mapping, releases, scans, ledger = {}, only = 'all' 
       continue;
     }
     const digest = /^sha256:([0-9a-f]{64})$/.exec(asset.digest || '')?.[1] ?? null;
+    if (c.rel.source === 'r2' && !digest) {
+      note(plan.waiting, 'missing manifest SHA-256');
+      continue;
+    }
     const entry = scans?.files?.find((f) => f.release === c.tag && f.name === asset.name && !f.container && SHA.test(f.sha256 || ''));
     if (entry && digest && entry.sha256 !== digest) {
       note(plan.waiting, 'the scan is of an older file: waiting for a new scan');
@@ -128,6 +148,7 @@ export function buildPlan({ mapping, releases, scans, ledger = {}, only = 'all' 
       tag: c.tag,
       asset: asset.name,
       asset_url: asset.url,
+      source: c.rel.source ?? 'github',
       sha256: entry.sha256,
       mod_id: modId,
       file_id: fileId,
@@ -160,7 +181,7 @@ export function summaryMarkdown(plan, { dryRun }) {
 
 /**
  * Runs the plan for the workflow. `env`: GITHUB_REPOSITORY, GITHUB_TOKEN,
- * PRODUCT, INPUT_DRY_RUN ('true'/'false' from a manual run, else ''),
+ * R2_BASE_URL, PRODUCT, INPUT_DRY_RUN ('true'/'false' from a manual run, else ''),
  * VAR_DRY_RUN (the NEXUS_DRY_RUN variable), GITHUB_OUTPUT, GITHUB_STEP_SUMMARY.
  * `deps`: { fs: { readFileSync, appendFileSync }, fetchImpl, log }.
  * Returns the exit code.
@@ -174,7 +195,12 @@ export async function runPlan(env, { fs, fetchImpl, log }) {
     const raw = readJson('public/api/scans.json');
     const scans = usableScans(raw);
     if (!scans) log(`::warning::public/api/scans.json is empty or invalid (${validateScans(raw).slice(0, 3).join('; ') || 'no scan data yet'}): nothing is ready`);
-    const releases = await listReleases(fetchImpl, { repo: env.GITHUB_REPOSITORY, token: env.GITHUB_TOKEN, api: (env.GITHUB_API_URL || 'https://api.github.com').replace(/\/$/, '') });
+    const baseUrl = normalizeBaseUrl(env.R2_BASE_URL || DEFAULT_R2_BASE);
+    const [r2, github] = await Promise.all([
+      fetchR2Releases(fetchImpl, { baseUrl, extraManifests: env.R2_MANIFESTS, warn: (m) => log(`::warning::${m}`) }),
+      listReleases(fetchImpl, { repo: env.GITHUB_REPOSITORY, token: env.GITHUB_TOKEN, api: (env.GITHUB_API_URL || 'https://api.github.com').replace(/\/$/, '') }),
+    ]);
+    const releases = mergeReleases(r2, github);
     const plan = buildPlan({ mapping, releases, scans, ledger: readJson('nexus/published.json'), only: env.PRODUCT || 'all' });
     const dryRun = env.INPUT_DRY_RUN ? env.INPUT_DRY_RUN !== 'false' : env.VAR_DRY_RUN !== 'false';
     for (const s of plan.skipped) log(`::notice::${s.slug} ${s.version}: ${s.reason}`);
