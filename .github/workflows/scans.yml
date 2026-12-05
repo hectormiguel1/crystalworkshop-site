@@ -1,27 +1,38 @@
-# Virus scans for the PUBLIC site repository (not active in the private
-# repository: it lives under site/deploy-template/). Copy it to
-# .github/workflows/scans.yml at the root of the public repository.
+# Virus scans for the PUBLIC site repository.
 #
-# When a release is published, once a week and on demand, it downloads the
-# assets of the latest CrystalWorkshop, PulseDepot and Crux releases and every
-# mod's .cws (plus the programs and DLLs inside the app packages), looks each
-# file up by SHA-256 on VirusTotal, MetaDefender, Kaspersky OpenTIP, Hybrid
-# Analysis and Triage, uploads only the files a service does not know, and
-# writes public/api/scans.json for the Security page. It commits that file and
-# starts the Pages deploy.
+# Runs automatically when an R2 release dispatches `r2-release` (incremental:
+# scans new, pending, or previously errored files and carries forward cached
+# results), when a GitHub release is published, once a week on Monday (full
+# re-scan), and on demand. Downloads the published R2 channel packages and
+# shards (via channels/index.json) plus any GitHub-only releases, unpacks the
+# executables and DLLs inside app zips, checks each SHA-256 on VirusTotal,
+# MetaDefender, Kaspersky OpenTIP, Hybrid Analysis and Triage (uploading only
+# unknown files), writes public/api/scans.json, commits it, and triggers Pages.
 #
 # API keys: repository secrets VT_API_KEY, METADEFENDER_API_KEY,
 # KASPERSKY_OPENTIP_KEY, HYBRID_ANALYSIS_KEY and TRIAGE_API_KEY. Without one,
 # that service is skipped and recorded as "not configured"; the run still
-# succeeds.
+# succeeds. Repository variable R2_PUBLIC_URL overrides the default R2 origin.
 name: Virus scans
 
 on:
   release:
     types: [published]
+  repository_dispatch:
+    types: [r2-release]
   schedule:
     - cron: '41 4 * * 1'
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Scan mode (full refreshes all files; incremental scans only new/pending/errored files)'
+        type: choice
+        options: [full, incremental]
+        default: full
+      manifests:
+        description: 'Optional extra R2 channel manifest paths (comma-separated, e.g. channels/beta/pulsedepot.json)'
+        type: string
+        default: ''
 
 permissions:
   contents: write
@@ -51,6 +62,9 @@ jobs:
         run: node scripts/scans/main.mjs public/api/scans.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          R2_BASE_URL: ${{ vars.R2_PUBLIC_URL || 'https://releases.crystalworkshop.dev' }}
+          R2_MANIFESTS: ${{ github.event_name == 'repository_dispatch' && toJSON(github.event.client_payload.manifests) || inputs.manifests || '' }}
+          SCAN_MODE: ${{ github.event_name == 'repository_dispatch' && 'incremental' || inputs.mode || 'full' }}
           VT_API_KEY: ${{ secrets.VT_API_KEY }}
           METADEFENDER_API_KEY: ${{ secrets.METADEFENDER_API_KEY }}
           KASPERSKY_OPENTIP_KEY: ${{ secrets.KASPERSKY_OPENTIP_KEY }}

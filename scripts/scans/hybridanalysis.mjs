@@ -17,8 +17,8 @@ const isoOf = (v) => (v && !Number.isNaN(Date.parse(v)) ? new Date(v).toISOStrin
 const int = (v, max) => (Number.isInteger(v) && v >= 0 && v <= max ? v : null);
 const jobOf = (r) => r?.job_id || r?.id || null;
 
-/** Environment for a file: Linux programs have no extension. */
-export const haEnvironment = (name) => (/\.[a-z0-9]+$/i.test(name) ? HA_WINDOWS : HA_LINUX);
+/** Environment for a file: Linux programs have no extension or end in .AppImage. */
+export const haEnvironment = (name) => (/\.appimage$/i.test(name) || !/\.[a-z0-9]+$/i.test(name) ? HA_LINUX : HA_WINDOWS);
 
 /** The scan record of a report summary. */
 export function haRecord(sha256, s = {}) {

@@ -1,13 +1,13 @@
 // Which files get scanned: the assets of the latest CrystalWorkshop,
-// PulseDepot and Crux releases, every mod's .cws, and the programs and DLLs
-// inside the app packages, read from the repository's GitHub releases.
+// PulseDepot and Crux releases (from R2 manifests and GitHub releases), every
+// mod's .cws, and the programs and DLLs inside the app packages.
 import { createHash } from 'node:crypto';
 import { zipEntries } from '../lib/zip.mjs';
 import { fileId } from './model.mjs';
 
 export const APPS = ['crystalworkshop', 'pulsedepot', 'crux'];
 // Release assets worth scanning; checksum lists and manifests are text.
-const APP_ASSET = /\.(zip|exe|dll|cws)$/i;
+const APP_ASSET = /\.(zip|appimage|exe|dll|cws)$/i;
 const MOD_ASSET = /\.cws$/i;
 // Programs and DLLs scanned on their own inside a package (Windows and Linux
 // builds), including the DXVK d3d9.dll that ships with CrystalWorkshop.

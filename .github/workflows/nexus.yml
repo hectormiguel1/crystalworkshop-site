@@ -1,19 +1,18 @@
 # Publishes mod releases to Nexus Mods after their virus scans are clean, for
-# the PUBLIC site repository (not active in the private repository: it lives
-# under site/deploy-template/). Copy it to .github/workflows/nexus.yml at the
-# root of the public repository. Setup: see "Publishing to Nexus Mods" in the
-# README (environment `nexus`, secret NEXUS_API_KEY, nexus/products.json IDs,
-# variable NEXUS_DRY_RUN).
+# the public site repository. Setup is documented in the README under
+# "Publishing to Nexus Mods".
 #
-# It runs after the "Virus scans" workflow and on demand. The plan job reads
-# public/api/scans.json, nexus/products.json and nexus/published.json (no Nexus
-# credential) and lists every mapped mod whose newest release is clean on
-# VirusTotal, MetaDefender and Kaspersky and is not recorded as published.
-# Nothing is uploaded while NEXUS_DRY_RUN is not "false" (the plan goes to the
-# step summary). The publish job runs in the protected `nexus` environment: a
-# required reviewer approves, then each mod's .cws, README and notices are
-# zipped and added as a new version of its existing Nexus file, and the version
-# is recorded in nexus/published.json on main.
+# The plan runs after "Virus scans" and on demand. It reads stable R2 channel
+# releases and final GitHub releases, checks their exact files against
+# public/api/scans.json, and uses nexus/products.json and nexus/published.json
+# to find unpublished versions. VirusTotal, MetaDefender and Kaspersky must
+# all report clean results. With NEXUS_DRY_RUN enabled, the plan is summarized
+# without uploading files.
+#
+# After approval in the protected nexus environment, each upload is a zip
+# containing only the .cws. Staging verifies its SHA-256 and rejects internal
+# terms in the filename and Nexus metadata. Published versions are recorded in
+# nexus/published.json on main.
 name: Publish to Nexus Mods
 
 on:
@@ -61,6 +60,7 @@ jobs:
         run: node scripts/nexus/plan-main.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          R2_BASE_URL: ${{ vars.R2_PUBLIC_URL || 'https://releases.crystalworkshop.dev' }}
           PRODUCT: ${{ inputs.product || 'all' }}
           INPUT_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && format('{0}', inputs.dry_run) || '' }}
           VAR_DRY_RUN: ${{ vars.NEXUS_DRY_RUN }}
@@ -86,7 +86,7 @@ jobs:
         with:
           node-version: 24
       # Checks the mod and file IDs and that Nexus does not have the version,
-      # downloads the .cws, verifies its SHA-256, builds the zip, changelog and
+      # downloads the .cws from R2 or GitHub, verifies its SHA-256, builds the zip, changelog and
       # description, and refuses internal terms. Fails before any upload.
       - name: Stage
         id: stage
@@ -96,6 +96,7 @@ jobs:
           # Read-only token (workflow default): authenticated release reads
           # avoid the anonymous API rate limit.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          R2_BASE_URL: ${{ vars.R2_PUBLIC_URL || 'https://releases.crystalworkshop.dev' }}
           NEXUS_API_KEY: ${{ secrets.NEXUS_API_KEY }}
           STAGE_DIR: ${{ runner.temp }}/nexus-stage
       - name: Upload to Nexus Mods

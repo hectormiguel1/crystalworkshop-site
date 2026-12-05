@@ -7,7 +7,8 @@ import { canonical } from '../lib/terms.mjs';
 import { nexusModFileIds, nexusVersions, outputLine } from '../nexus/io.mjs';
 import { withVersion, runLedger } from '../nexus/ledger.mjs';
 import { GATE, buildPlan, candidates, gate, idOf, runPlan, summaryMarkdown, validateLedger, validateMapping } from '../nexus/plan.mjs';
-import { changelogOf, descriptionOf, readmeOf, runStage, stageItem, termHits } from '../nexus/stage.mjs';
+import { changelogOf, descriptionOf, runStage, stageItem, termHits } from '../nexus/stage.mjs';
+import { DEFAULT_R2_BASE } from '../scans/r2.mjs';
 import { makeZip } from '../nexus/zipwrite.mjs';
 
 const sha = (b) => createHash('sha256').update(b).digest('hex');
@@ -151,7 +152,7 @@ test('buildPlan sorts candidates into items, waiting, blocked, skipped and done'
   const plan = buildPlan({ mapping: m, releases, scans, ledger });
   assert.deepEqual(plan.items.map((i) => i.slug).sort(), ['loot-your-way', 'paradigm-tuning']);
   const li = plan.items.find((i) => i.slug === 'loot-your-way');
-  assert.deepEqual({ ...li }, { slug: 'loot-your-way', version: '0.2.0', tag: 'loot-your-way-v0.2.0', asset: 'a.cws', asset_url: 'https://api.github.com/assets/1', sha256: SHA, mod_id: '5', file_id: '9', display_name: 'XIII — Loot Your Way', category: 'main', archive_old: false, game: 'FINAL FANTASY XIII (Steam)', requires: '' });
+  assert.deepEqual({ ...li }, { slug: 'loot-your-way', version: '0.2.0', tag: 'loot-your-way-v0.2.0', asset: 'a.cws', asset_url: 'https://api.github.com/assets/1', source: 'github', sha256: SHA, mod_id: '5', file_id: '9', display_name: 'XIII — Loot Your Way', category: 'main', archive_old: false, game: 'FINAL FANTASY XIII (Steam)', requires: '' });
   assert.deepEqual(plan.waiting.map((w) => w.slug).sort(), ['accessorize', 'pain-your-way-lr', 'seventh-ark']);
   assert.match(plan.waiting.find((w) => w.slug === 'accessorize').reason, /older file/);
   assert.deepEqual(plan.blocked.map((w) => w.slug), ['crystal-clear']);
@@ -219,7 +220,6 @@ function fakeFs(files = {}) {
     appendFileSync: (p, d) => (fs.appended[p] = (fs.appended[p] || '') + d),
     writeFileSync: (p, d) => (files[p] = d),
     mkdirSync: (d) => fs.dirs.push(d),
-    existsSync: (p) => p in files,
   };
   return fs;
 }
@@ -233,7 +233,7 @@ test('runPlan: dry run, live run, ledger, empty scans, bad inputs', async () => 
     'nexus/published.json': { done: ['1.0.0'] },
     'public/api/scans.json': doc(entry({}, 'loot-your-way-v0.2.0'), entry({ kaspersky: { status: 'ok', url: URL_OK, zone: 'Red' } }, 'blocked-v1.0.0')),
   });
-  const f = async () => json(releases);
+  const f = async (url) => url.startsWith(DEFAULT_R2_BASE) ? json({}, 404) : json(releases);
   const run = async (env, fl = files()) => {
     const fs = fakeFs(fl);
     const logs = [];
@@ -287,17 +287,12 @@ test('runPlan: dry run, live run, ledger, empty scans, bad inputs', async () => 
 
 const BODY = `Choose what you get.\n\nRequires PulseDepot.\n\n### 0.2.0 – more games\n\n- Renamed.\n- Works on XIII-2.\n\n### 0.1.0 – first release\n\n- First.\n\nSHA-256 \`a.cws\`: \`${SHA}\`\n`;
 
-test('changelogOf, readmeOf, descriptionOf', () => {
+test('changelogOf, descriptionOf', () => {
   assert.equal(changelogOf(BODY, '0.2.0'), '- Renamed.\n- Works on XIII-2.');
   assert.equal(changelogOf(BODY, '0.1.0'), '- First.');
   assert.equal(changelogOf('### v1.0.0\r\n- a\r\nSHA-256 x\r\n', '1.0.0'), '- a');
   assert.equal(changelogOf(BODY, '9.9.9'), '');
   assert.equal(changelogOf(null, '1'), '');
-  const readme = readmeOf(BODY, { display_name: 'XIII — Loot Your Way', version: '0.2.0', slug: 'loot-your-way' });
-  assert.match(readme, /^XIII — Loot Your Way 0\.2\.0\n\nChoose what you get\.\n\nRequires PulseDepot\.\n\nMod page: https:\/\/.*\/mods\/loot-your-way\/\n$/);
-  assert.ok(!readme.includes('SHA-256') && !readme.includes('Renamed'));
-  assert.match(readmeOf('only intro', { display_name: 'A', version: '1', slug: 's' }), /^A 1\n\nonly intro\n\nMod page/);
-  assert.match(readmeOf('', { display_name: 'A', version: '1', slug: 's' }), /^A 1\n\nMod page/);
   assert.equal(descriptionOf({ display_name: 'A', version: '1', game: 'G', requires: 'PulseDepot 9', sha256: SHA }), `A 1 for G. Needs PulseDepot 9. SHA-256: ${SHA}`);
   assert.equal(descriptionOf({ display_name: 'A', version: '1', sha256: SHA }), `A 1. Needs PulseDepot 0.2.0-beta or newer. SHA-256: ${SHA}`);
 });
@@ -332,7 +327,7 @@ function nexusFetch({ have = ['0.1.0'], body = BODY, bytes = CWS, releaseStatus 
 const item = { slug: 'loot-your-way', version: '0.2.0', tag: 'loot-your-way-v0.2.0', asset: 'a.cws', asset_url: 'https://api.github.com/assets/1', sha256: SHA, mod_id: '5', file_id: '9', display_name: 'XIII — Loot Your Way', category: 'main', archive_old: false, game: 'FINAL FANTASY XIII (Steam)', requires: '' };
 const ctx = (f, over = {}) => {
   const written = {};
-  return { written, fetchImpl: f, token: 'T', apiKey: 'K', repo: 'o/r', outDir: 'stage', readLegal: () => 'NOTICES', writeFile: (p, d) => (written[p] = d), ...over };
+  return { written, fetchImpl: f, token: 'T', apiKey: 'K', repo: 'o/r', outDir: 'stage', writeFile: (p, d) => (written[p] = d), ...over };
 };
 
 test('stageItem builds the package, changelog and description', async () => {
@@ -343,23 +338,20 @@ test('stageItem builds the package, changelog and description', async () => {
   assert.equal(r.zip, 'stage/a.cws.zip');
   assert.equal(r.changelog, '- Renamed.\n- Works on XIII-2.');
   assert.match(r.description, /^XIII — Loot Your Way 0\.2\.0 for FINAL FANTASY XIII \(Steam\)\. Needs PulseDepot 0\.2\.0-beta or newer\. SHA-256: /);
-  assert.deepEqual(r.warnings, []);
   const entries = zipEntries(c.written['stage/a.cws.zip']);
-  assert.deepEqual(entries.map((e) => e.name), ['a.cws', 'README.txt', 'THIRD-PARTY-NOTICES.txt']);
+  assert.deepEqual(entries.map((e) => e.name), ['a.cws']);
   assert.equal(entries[0].read().toString(), 'shard bytes');
-  assert.equal(entries[2].read().toString(), 'NOTICES');
   assert.equal(f.calls[0].init.headers.apikey, 'K');
   assert.ok(f.calls[0].url.endsWith('/v3/mods/5/files'));
   assert.ok(f.calls.some((x) => x.url === 'https://api.github.com/repos/o/r/releases/tags/loot-your-way-v0.2.0'));
 });
 
-test('stageItem: no notices file, no changelog section, custom api', async () => {
+test('stageItem: no changelog section, custom api', async () => {
   const f = nexusFetch({ body: 'intro only' });
-  const c = ctx(f, { readLegal: () => null, api: 'https://gh.test/', token: undefined });
+  const c = ctx(f, { api: 'https://gh.test/', token: undefined });
   const r = await stageItem(item, c);
   assert.equal(r.changelog, 'Version 0.2.0');
-  assert.match(r.warnings[0], /no third-party notices/);
-  assert.deepEqual(zipEntries(c.written['stage/a.cws.zip']).map((e) => e.name), ['a.cws', 'README.txt']);
+  assert.deepEqual(zipEntries(c.written['stage/a.cws.zip']).map((e) => e.name), ['a.cws']);
   assert.ok(f.calls.some((x) => x.url.startsWith('https://gh.test/repos/')));
 });
 
@@ -380,12 +372,12 @@ test('stageItem refuses: wrong file for the mod, already on Nexus, wrong bytes, 
   await assert.rejects(stageItem({ ...item, display_name: 'Ghidra pack' }, ctx(nexusFetch())), /name: "Ghidra"/);
 });
 
-test('stageItem checks the notices for banned names only', async () => {
+test('stageItem rejects hashed names in Nexus metadata', async () => {
   const hashes = [sha(canonical('Hidden Person'))];
-  // Ordinary words the plain list bans are fine in notices.
-  const ok = await stageItem(item, ctx(nexusFetch(), { hashes, readLegal: () => 'Uses the serde crate. See ghidra.' }));
-  assert.equal(ok.skip, false);
-  await assert.rejects(stageItem(item, ctx(nexusFetch(), { hashes, readLegal: () => 'Thanks to Hidden Person' })), /notices: banned name #1/);
+  const dirty = { ...item, requires: 'Hidden Person' };
+  const c = ctx(nexusFetch(), { hashes });
+  await assert.rejects(stageItem(dirty, c), /description: banned name #1/);
+  assert.deepEqual(c.written, {});
 });
 
 test('outputLine: single and multi-line values', () => {
@@ -397,8 +389,8 @@ test('outputLine: single and multi-line values', () => {
 
 test('runStage: skip, staged outputs and failures', async () => {
   const base = { ITEM: JSON.stringify(item), GITHUB_REPOSITORY: 'o/r', NEXUS_API_KEY: 'K', GITHUB_OUTPUT: 'out' };
-  const run = async (env, f, files = { 'public/legal/mod-loot-your-way.txt': 'NOTICES' }) => {
-    const fs = fakeFs(files);
+  const run = async (env, f) => {
+    const fs = fakeFs();
     const logs = [];
     const code = await runStage({ ...base, ...env }, { fs, fetchImpl: f, log: (x) => logs.push(x) });
     return { code, fs, logs, out: fs.appended.out || '' };
@@ -415,10 +407,10 @@ test('runStage: skip, staged outputs and failures', async () => {
   assert.ok(r.fs.files['out/a.cws.zip']);
   assert.deepEqual(r.logs, []);
 
-  // No notices file: warning; no GITHUB_OUTPUT: nothing is written.
-  r = await run({ GITHUB_OUTPUT: '' }, nexusFetch(), {});
+  // No GITHUB_OUTPUT: the archive is staged without workflow outputs.
+  r = await run({ GITHUB_OUTPUT: '' }, nexusFetch());
   assert.equal(r.code, 0);
-  assert.ok(r.logs[0].startsWith('::warning::'));
+  assert.deepEqual(r.logs, []);
   assert.equal(r.out, '');
 
   r = await run({}, nexusFetch({ modFiles: [] }));
@@ -460,4 +452,93 @@ test('makeZip round-trips through the reader with real CRCs', () => {
   assert.deepEqual(e.map((x) => x.name), ['ü.txt', 'b.bin']);
   assert.equal(e[0].read().toString(), 'héllo');
   assert.deepEqual([...e[1].read()], [1, 2, 3]);
+});
+
+test('runPlan merges stable R2 shards with GitHub and maps each game to its Nexus IDs', async () => {
+  const primary = 'pain-your-way';
+  const prefixed = ['xiii', 'xiii2', 'lr'].map((game) => `${game}-${primary}-0.2.3.cws`);
+  const products = JSON.parse(readFileSync(new URL('../../nexus/products.json', import.meta.url), 'utf8'));
+  const mapping = { ...map(), ...Object.fromEntries(
+    [primary, `${primary}-xiii2`, `${primary}-lr`, 'seventh-ark', 'strike-a-pose']
+      .map((slug, i) => [slug, { ...products[slug], mod_id: i + 10, file_id: i + 20 }]),
+  ) };
+  const manifest = (product, version, names) => ({
+    schemaVersion: 1, product, version,
+    files: names.map((name) => ({ name, url: `${DEFAULT_R2_BASE}/releases/${product}/${version}/${name}`, sizeBytes: CWS.length, sha256: SHA })),
+  });
+  const paths = {
+    'channels/stable/pain-your-way.json': manifest(primary, '0.2.3', prefixed),
+    'channels/stable/seventh-ark.json': manifest('seventh-ark', '1.0.0', ['seventh-ark-1.0.0.cws']),
+    'channels/beta/pain-your-way.json': manifest(primary, '0.3.0', ['xiii-pain-your-way-0.3.0.cws']),
+    'channels/beta/strike-a-pose.json': { ...manifest('strike-a-pose', '0.3.0', ['strike-a-pose-0.3.0.cws']), channel: 'stable' },
+  };
+  const scans = [entry()];
+  for (const m of Object.values(paths)) {
+    const tag = `${m.product}-v${m.version}`;
+    for (const { name } of m.files) scans.push({ ...entry({}, tag), id: name, name, version: m.version });
+  }
+  const fs = fakeFs({
+    'nexus/products.json': mapping,
+    'nexus/published.json': {},
+    'public/api/scans.json': doc(...scans),
+  });
+  const fetchImpl = async (url) => {
+    if (url === `${DEFAULT_R2_BASE}/channels/index.json`) return json({ schemaVersion: 1, manifests: Object.keys(paths) });
+    if (url.startsWith(DEFAULT_R2_BASE)) return json(paths[url.slice(DEFAULT_R2_BASE.length + 1)]);
+    assert.match(url, /^https:\/\/api\.github\.com\/repos\/o\/r\/releases\?/);
+    return json([rel('loot-your-way-v0.2.0'), rel('pain-your-way-v0.2.3')]);
+  };
+  const plan = async () => {
+    fs.appended.out = '';
+    const logs = [];
+    assert.equal(await runPlan({ GITHUB_REPOSITORY: 'o/r', GITHUB_OUTPUT: 'out' }, { fs, fetchImpl, log: (line) => logs.push(line) }), 0, logs.join('\n'));
+    return JSON.parse(/^items=(.*)$/m.exec(fs.appended.out)[1]);
+  };
+  const items = await plan();
+  assert.deepEqual(items.map(({ slug, source, version, asset, mod_id, file_id }) => [slug, source, version, asset, mod_id, file_id]), [
+    ['loot-your-way', 'github', '0.2.0', 'a.cws', '5', '9'],
+    [primary, 'r2', '0.2.3', prefixed[0], '10', '20'],
+    [`${primary}-xiii2`, 'r2', '0.2.3', prefixed[1], '11', '21'],
+    [`${primary}-lr`, 'r2', '0.2.3', prefixed[2], '12', '22'],
+    ['seventh-ark', 'r2', '1.0.0', 'seventh-ark-1.0.0.cws', '13', '23'],
+  ]);
+
+  scans.find((scan) => scan.name === prefixed[1]).sha256 = sha('older bytes');
+  assert.deepEqual((await plan()).map(({ slug }) => slug), ['loot-your-way', primary, `${primary}-lr`, 'seventh-ark']);
+});
+
+test('R2 staging verifies the shard, bypasses GitHub, and writes a one-file zip', async () => {
+  const r2BaseUrl = 'https://r2.example.test/bucket';
+  const r2Item = { ...item, source: 'r2', asset_url: `${r2BaseUrl}/releases/loot-your-way/0.2.0/a.cws` };
+  const nexus = nexusFetch();
+  const calls = [];
+  const fetchImpl = async (url, init) => {
+    calls.push(url);
+    if (url === r2Item.asset_url) {
+      assert.deepEqual(init.headers, { accept: 'application/octet-stream' });
+      assert.equal(init.redirect, 'error');
+      return new Response(CWS);
+    }
+    assert.match(url, /\/v3\//);
+    return nexus(url, init);
+  };
+  const fs = fakeFs();
+  const logs = [];
+  assert.equal(await runStage({
+    ITEM: JSON.stringify(r2Item), R2_BASE_URL: r2BaseUrl, GITHUB_TOKEN: 'T', NEXUS_API_KEY: 'K', GITHUB_OUTPUT: 'out',
+  }, { fs, fetchImpl, log: (line) => logs.push(line) }), 0, logs.join('\n'));
+  assert.match(fs.appended.out, /^changelog=Version 0\.2\.0$/m);
+  assert.ok(fs.appended.out.includes(descriptionOf(r2Item)));
+  const entries = zipEntries(fs.files['stage/a.cws.zip']);
+  assert.deepEqual(entries.map((e) => e.name), ['a.cws']);
+  assert.deepEqual(entries[0].read(), CWS);
+
+  const c = ctx(fetchImpl, { r2BaseUrl });
+  assert.equal((await stageItem({ ...r2Item, source: undefined }, c)).changelog, 'Version 0.2.0');
+  await assert.rejects(stageItem({ ...r2Item, sha256: sha('other') }, c), /does not match the manifest SHA-256/);
+  await assert.rejects(stageItem({ ...r2Item, sha256: 'bad' }, c), /missing manifest SHA-256/);
+  await assert.rejects(stageItem({ ...r2Item, asset_url: 'https://evil.test/releases/a.cws' }, c), /outside R2 releases prefix/);
+  await assert.rejects(stageItem({ ...r2Item, asset_url: `${r2BaseUrl}/channels/stable/a.cws` }, c), /outside R2 releases prefix/);
+  await assert.rejects(stageItem({ ...r2Item, display_name: 'Nova pack' }, c), /internal terms/);
+  assert.equal(calls.filter((url) => url === r2Item.asset_url).length, 4);
 });
