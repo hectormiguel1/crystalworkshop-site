@@ -81,6 +81,46 @@ export const heroTour: Tour = {
       },
     },
     {
+      label: 'Mod settings',
+      shot: {
+        name: 'pulsedepot/mod-settings',
+        alt: "PulseDepot mod settings page for one mod, with the target save chosen and the mod's options ready to apply with the game closed.",
+        caption: "A mod's gear opens its settings: pick a save, New games, or every save, then Apply settings.",
+        app: 'pulsedepot',
+        game: 'xiii',
+      },
+    },
+    {
+      label: 'Presets',
+      shot: {
+        name: 'pulsedepot/presets',
+        alt: 'PulseDepot presets for a mod: saved presets and presets shipped by the mod, with Import, Paste and Export.',
+        caption: 'Save a favourite combination as a preset, import .preset files, or export one to share.',
+        app: 'pulsedepot',
+        game: 'xiii',
+      },
+    },
+    {
+      label: 'Preferences',
+      shot: {
+        name: 'pulsedepot/preferences-advanced',
+        alt: 'PulseDepot Advanced preferences: JDK folder with Detect, largest package, Crux folder and game folders, each showing where its value comes from.',
+        caption: 'Advanced preferences: JDK folder, largest package, Crux folder and game folders, each with its source.',
+        app: 'pulsedepot',
+        game: 'xiii',
+      },
+    },
+    {
+      label: 'Crux settings',
+      shot: {
+        name: 'pulsedepot/crux-settings',
+        alt: "PulseDepot Crux settings for one game, including Log detail and Log the game engine's debug text.",
+        caption: "Crux settings per game, including Log detail and the game engine's debug text.",
+        app: 'pulsedepot',
+        game: 'xiii',
+      },
+    },
+    {
       label: 'XIII-2',
       shot: {
         name: 'pulsedepot/xiii2',

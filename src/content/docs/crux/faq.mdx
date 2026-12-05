@@ -25,6 +25,18 @@ In `mod-state.dat` in the Crux mod folder, kept per save slot. Your save files a
 
 `Crux.jsonl` appears in the `addons` folder beside the game executable after the game starts. See [Logs](../logs/).
 
+## Can I use loose files instead of a packed mod?
+
+Yes for pack entries: copy the contents of a Nova Chrysalia mod's `Data` folder into Crux's mod folder (`mod_data`) as they are. A file in a `_<pack>` folder replaces or adds that entry of the pack, and a `_<pack>/_<inner pack>` path changes an entry of the pack inside it. Crux combines them once when the game starts. If a pack cannot be combined, the log says why and the game keeps its own file.
+
+## My Crux files are damaged. What now?
+
+Use **Repair Crux** in PulseDepot: it installs PulseDepot's Crux into the game folder again. Your mods and saves stay as they are.
+
+## Where do PulseDepot and my presets live?
+
+PulseDepot keeps its own settings in `pulsedepot.json` next to the program, your added mods in the `mods` folder next to it, and your saved setting presets in the `presets` folder beside `pulsedepot.json`. Copy those folders to move everything to another PC.
+
 ## Is Crux open source?
 
 No. Crux, like PulseDepot and CrystalWorkshop, is freeware, all rights reserved. See the [licence](../../legal/).

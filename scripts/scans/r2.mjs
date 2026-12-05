@@ -1,8 +1,9 @@
 // Reads published release manifests from Cloudflare R2 (public HTTPS, no
 // credentials): discovers channel pointers from channels/index.json (falling
 // back to the default app channels while index.json is 404), merges any
-// manifest paths passed by a dispatch payload, verifies every URL stays on
-// the configured R2 origin, and checks every downloaded file's SHA-256.
+// manifest paths passed by a dispatch payload (channel pointers, or one exact
+// release's releases/<product>/<version>/manifest.json), verifies every URL
+// stays on the configured R2 origin, and checks every downloaded file's SHA-256.
 import { sha256 } from './collect.mjs';
 
 export const DEFAULT_R2_BASE = 'https://releases.crystalworkshop.dev';
@@ -15,6 +16,7 @@ export const FALLBACK_MANIFESTS = [
 
 const SHA = /^[0-9a-f]{64}$/;
 const CHANNEL_PATH = /^channels\/[a-z0-9_-]+\/[a-z0-9][a-z0-9._-]*\.json$/i;
+const RELEASE_PATH = /^releases\/[a-z0-9][a-z0-9_-]*\/[a-z0-9][a-z0-9._+-]*\/manifest\.json$/i;
 const SAFE_NAME = /^[^/\\]+$/;
 
 /** Validates and normalizes an R2 public base URL, or returns null. */
@@ -33,10 +35,11 @@ export function normalizeBaseUrl(raw) {
 }
 
 /**
- * Validates one channel manifest path or full URL against `baseUrl`.
- * Accepts relative `channels/<channel>/<product>.json` or a full URL under
- * `${baseUrl}/channels/`. Rejects traversal, query/hash, index.json, and any
- * other origin. Returns the canonical relative path, or null.
+ * Validates one manifest path or full URL against `baseUrl`. Accepts
+ * relative `channels/<channel>/<product>.json` or
+ * `releases/<product>/<version>/manifest.json`, or a full URL of either under
+ * `${baseUrl}/`. Rejects traversal, query/hash, index.json, and any other
+ * origin. Returns the canonical relative path, or null.
  */
 export function normalizeManifestPath(raw, baseUrl) {
   if (typeof raw !== 'string') return null;
@@ -57,7 +60,7 @@ export function normalizeManifestPath(raw, baseUrl) {
     }
   }
   rel = rel.replace(/^\/+/, '');
-  if (!CHANNEL_PATH.test(rel)) return null;
+  if (!CHANNEL_PATH.test(rel) && !RELEASE_PATH.test(rel)) return null;
   if (rel.toLowerCase().endsWith('/index.json')) return null;
   return rel;
 }
@@ -92,13 +95,13 @@ export function parseManifestList(raw, baseUrl, warn = () => {}) {
   return [...out].sort();
 }
 
-/** Orders stable channel manifests before beta, then lexicographically. */
+/** Orders stable channel manifests before beta, then other channels, then exact releases, lexicographically. */
 function sortManifestPaths(paths) {
-  const rank = (p) => (p.startsWith('channels/stable/') ? 0 : p.startsWith('channels/beta/') ? 1 : 2);
+  const rank = (p) => (p.startsWith('channels/stable/') ? 0 : p.startsWith('channels/beta/') ? 1 : p.startsWith('channels/') ? 2 : 3);
   return [...paths].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
 }
 
-/** Lists channel manifest relative paths from R2 channels/index.json plus `extraManifests`. */
+/** Lists manifest relative paths from R2 channels/index.json plus `extraManifests`. */
 export async function listR2ManifestPaths(fetchImpl, { baseUrl, extraManifests = [], warn = () => {} }) {
   const base = normalizeBaseUrl(baseUrl);
   if (!base) return [];
@@ -161,7 +164,7 @@ export function parseR2Manifest(doc, baseUrl, { warn = () => {}, path = '' } = {
     return null;
   }
   const tag = typeof doc.tag === 'string' && doc.tag.trim() ? doc.tag.trim() : `${product}-v${version}`;
-  const channel = path.split('/')[1] ?? (typeof doc.channel === 'string' ? doc.channel : null);
+  const channel = path.startsWith('channels/') ? path.split('/')[1] : typeof doc.channel === 'string' ? doc.channel : null;
   const assets = [];
   for (const f of doc.files) {
     const name = typeof f?.name === 'string' ? f.name.trim() : '';

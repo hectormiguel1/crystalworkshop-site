@@ -38,6 +38,16 @@ PulseDepot compares the package with your original game files when it reviews.
 
 Packages that need an **external setup** (`ExtPatch`) cannot join the merged list. The list marks them **SETUP**. Install them alone from their details panel with **External setup (this package only)**. On Linux this runs the package's setup through a Wine executable you choose.
 
+## Which game edition a code package targets
+
+A code package can be made for the Steam version, for the Microsoft Store version, or carry changes for both. PulseDepot installs the changes for the edition you have and checks conflicts for that edition. Such packages need PulseDepot 0.3.0 or newer and Crux 0.2.3 or newer; older PulseDepot builds refuse them with a message instead of installing them half-way.
+
+One safety rule for XIII-2: code packages for XIII-2 are made for the Steam version. On the Microsoft Store version PulseDepot refuses such a package with a message, instead of writing its code into unrelated code.
+
+## How `_<pack>` folders combine
+
+Packages that put files in `_<pack>` folders — folders that change single entries inside a game pack — are combined in the order the game itself reads packs. If a package also ships a whole file next to a `_<file>` folder of the same name, the folder's changes win. If you already have such packages installed, the next Apply may therefore place new pack entries where the game looks for them; your mods stay listed, and removing a mod works as before.
+
 ## Script changes in packages
 
 PulseDepot stores the script (`.clb`) changes of a Nova Chrysalia package as byte patches. How script changes from several mods are combined depends on whether a JDK is installed: see [Script mods and Java](../order-and-conflicts/#script-mods-and-java).

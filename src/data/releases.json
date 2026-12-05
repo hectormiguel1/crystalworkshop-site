@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-01",
+  "date": "2026-12-04",
   "downloadBase": "https://github.com/hectormiguel1/crystalworkshop-site/releases",
   "games": {
     "xiii": {
@@ -106,9 +106,9 @@
       "id": "pulsedepot",
       "name": "PulseDepot",
       "kind": "app",
-      "version": "0.2.0-beta",
+      "version": "0.3.1-beta",
       "stage": "beta",
-      "date": "2026-11-01",
+      "date": "2026-12-04",
       "games": [
         "xiii",
         "xiii2",
@@ -125,7 +125,7 @@
         }
       ],
       "summary": "The mod manager for the FINAL FANTASY XIII trilogy on PC: install CrystalWorkshop shards and older Nova Chrysalia mod packages without touching your archives or your saves.",
-      "tag": "pulsedepot-v0.2.0-beta",
+      "tag": "pulsedepot-v0.3.1-beta",
       "docs": "pulsedepot",
       "icon": "pulsedepot",
       "contents": [
@@ -136,20 +136,23 @@
       ],
       "features": [
         "FF13 / XIII2 / LR tabs; each game has its own folder, list and launcher options. Steam games are detected automatically on Windows and Linux.",
-        "Add **.cws** shards and Nova Chrysalia **.ncmp**/.zip packages with Add mod… or drag and drop.",
+        "Add **.cws** shards and Nova Chrysalia **.ncmp**/.zip packages with Add mod… or drag and drop. Added mods are kept in a `mods` folder next to PulseDepot, one readable file per mod.",
         "Enable, disable and order mods (later mods win). Conflicts are flagged, and text, database and WPD files are merged entry by entry.",
         "**Review changes** shows exactly what will be installed, updated, downgraded or removed before anything is written. **Apply changes** installs the set.",
-        "Version-aware: updates replace a listed mod, downgrades ask first, and changelogs show what is new.",
+        "**Mod settings and presets**: a mod with settings shows a gear on the Mods page. Change its settings with the game closed (per save, for new games, or for every save), load, save, import, paste and export presets, and reset to defaults. Your presets live in a `presets` folder next to `pulsedepot.json`.",
+        "Version-aware: updates replace a listed mod, downgrades ask first, and changelogs show what is new. Code mods made for one version of the game (Steam or Microsoft Store) are checked against the version you have installed.",
         "A clear warning for mods that ship native code.",
         "Crux is installed and verified by SHA-256 for you: the standalone build, or the addon build when PulseDepot detects the third-party NovaFix loader.",
         "Saves are never read or written. Mod settings live in Crux's own per-slot storage.",
+        "Advanced preferences for the JDK folder, the largest package a mod may unpack to, the Crux folder and each game's folder.",
         "Game launcher (Steam), Create package, and Format tools (WPD/WDB/ZTR/filelist/TRB/SCD/xlsx/SQLite conversions)."
       ],
       "platforms": {
         "windows": {
-          "file": "pulsedepot-0.2.0-beta-windows-x86_64.zip",
-          "bytes": 15801561,
-          "sha256": "1fbcf30bc58d8b6b9cc6dba75b7878d9ab770b547e72accf6f25864220fa363f",
+          "file": "pulsedepot-0.3.1-beta-windows-x86_64.zip",
+          "bytes": 16792472,
+          "sha256": "e38c01015697c1925e1102cd7cfb78af974fe0f966d88b9323660a630f97289d",
+          "url": "https://releases.crystalworkshop.dev/releases/pulsedepot/0.3.1-beta/pulsedepot-0.3.1-beta-windows-x86_64.zip",
           "requirements": [
             "**PulseDepot:** Windows 10/11 x64; D3D12 or Vulkan",
             "**The game:** Steam (XIII-2 from the Microsoft Store: experimental)",
@@ -158,18 +161,80 @@
           "label": "Windows 10/11 x64"
         },
         "linux": {
-          "file": "pulsedepot-0.2.0-beta-linux-x86_64.zip",
-          "bytes": 17698487,
-          "sha256": "a6c2a46f380dd86452250502dafb0de63ddd64834938dbd75bac7c430f9982cb",
+          "file": "pulsedepot-0.3.1-beta-linux-x86_64.zip",
+          "bytes": 18999927,
+          "sha256": "1f6a035e23905c55e03a88277050c1d47fc6b730f76904c0ea968c1db242756a",
+          "url": "https://releases.crystalworkshop.dev/releases/pulsedepot/0.3.1-beta/pulsedepot-0.3.1-beta-linux-x86_64.zip",
           "requirements": [
             "**PulseDepot:** x86_64; Vulkan or OpenGL",
             "**The game:** Steam with Proton. The standalone Crux needs the launch option `WINEDLLOVERRIDES=\"version=n,b\" %command%`",
             "**Script mods and script editing:** A JDK 17 or newer from your distribution (not bundled)"
           ],
-          "label": "Linux x86_64"
+          "label": "Linux x86_64",
+          "alternates": [
+            {
+              "file": "pulsedepot-0.3.1-beta-linux-x86_64.AppImage",
+              "bytes": 18749944,
+              "sha256": "8217173e7400e877b95f257467d6d4527d175fdcf3248b9b60a4979accf82698",
+              "label": "AppImage",
+              "url": "https://releases.crystalworkshop.dev/releases/pulsedepot/0.3.1-beta/pulsedepot-0.3.1-beta-linux-x86_64.AppImage"
+            }
+          ]
         }
       },
       "changelog": [
+        {
+          "version": "0.3.1-beta",
+          "title": "Mod settings",
+          "items": [
+            "A mod that has settings shows a gear on the Mods page (Settings for the mod). It opens a page where you change that mod's settings with the game closed: for one of your saves, for New games, or for every save at once, depending on the mod",
+            "Changes wait until you choose Apply settings; leaving the page or switching game with changes waiting asks you to apply, discard or stay",
+            "When PulseDepot writes the settings it tells you which backup file it kept, and Reset all to defaults is on the page",
+            "A mod without settings shows no gear and is not affected",
+            "Presets: Load preset lists your own presets and the presets the mod ships, Save as preset… keeps the current values under a name, Import… reads one or several .preset files at once, Paste takes preset text, and Export… writes the values to a file or the clipboard",
+            "Your presets are kept in a presets folder next to pulsedepot.json",
+            "Before a preset is applied PulseDepot shows what it changes (old and new value of every setting), says what it cannot use and why, and asks before it also changes other installed mods",
+            "Saving a preset under a name you already have asks Replace or Keep both",
+            "Crux 0.2.6-beta is included"
+          ]
+        },
+        {
+          "version": "0.3.0-beta",
+          "title": "Mods library, per-version code mods and Advanced preferences",
+          "items": [
+            "Added mods are kept in a mods folder next to PulseDepot, one readable file per mod (Name-version.cws, or .ncmp / .zip for older packages), instead of numbered files in your user data folder",
+            "Adding a newer version replaces the old file, and Remove from library now deletes the mod's file after you confirm",
+            "The first start moves the mods in your list over; other files left in the old folder are only deleted if you choose Delete in the notice that shows their number and size (Keep and Open folder are there too). A folder you chose yourself stays where it is",
+            "Installs code mods made for one version of the game (Steam or Microsoft Store), and mods that carry changes for both. Conflicts are checked for the version you have installed. Such mods need this PulseDepot and Crux 0.2.3 or newer; older PulseDepot builds refuse them with a message instead of installing them half-way",
+            "Nova Chrysalia code mods for FINAL FANTASY XIII-2 are made for the Steam version; on the Microsoft Store version PulseDepot now refuses such a mod, with a message, instead of writing its code into unrelated code",
+            "Nova Chrysalia packages that put files in pack folders (folders whose name starts with an underscore) are now combined the way the game reads packs. If you already have such mods installed, the next Apply can give a different result for two kinds of package: ones that add new entries to a pack (the new entries now go where the game looks for them), and ones that ship a whole file next to a folder of the same name that starts with an underscore (the folder's changes now win, as in Nova). Your mods stay listed, and removing a mod works as before",
+            "Advanced preferences: under Preferences, an Advanced card sets the JDK folder (with a Detect button that says whether java and javac were found), the largest package a mod may unpack to (at least 256 MiB, 512 MiB by default, or No limit), the Crux folder (Use bundled and Re-detect) and shows each game's folder with Change and Re-detect buttons",
+            "Every Advanced value says where it comes from: Preferences, an environment variable, or detected. A value set in Preferences wins over an environment variable, which wins over detection. A new PULSEDEPOT_MAX_PACKAGE_MB environment variable sets the largest package too. The JDK folder and the package limit apply on the next review, with no restart",
+            "A mod with a file larger than Crux can serve (512 MiB) is refused at Review, naming the file, whatever the package limit is",
+            "Review no longer stops when PulseDepot cannot read one of a mod's game scripts to compare its changes. The review says \"couldn't review\", names those scripts and adds the details for a bug report, and they are merged as whole files: when another mod changes the same script, the later mod in the load order wins that whole script and the review lists it under Shared files. The mod's other scripts are still merged change by change, and Apply is available",
+            "A single mod that changes one script file in both ways, when the two cannot be combined, is refused and named",
+            "A Java that cannot start or is too old, a damaged Vineflower jar, wrong extra Vineflower options, or a decompile that runs out of time or memory still stops the review with its message, since every script would fail the same way",
+            "Create package says which scripts it could not store change by change: those ship as whole files and only install over the original game files",
+            "Packages whose game scripts were built by other tools (such as the FINAL FANTASY XIII-2 Randomizer) pass Review",
+            "A mod that changes part of a script PulseDepot keeps as original code no longer stops the review: that script is merged as a whole file, which applies only over the original game file, and the review names it"
+          ]
+        },
+        {
+          "version": "0.2.1-beta",
+          "title": "Record-level merging, voice detection and clearer messages",
+          "items": [
+            "Mods' database and text changes now install as changes to individual records. A mod works on game files that differ from the originals, as long as the records it changes exist in your game file",
+            "Review warns when a mod replaces a change that is already in your game file",
+            "A mod whose records are missing from your game file is refused, and the message names the file and the record",
+            "Detects whether the game uses English or Japanese voices. The Voice setting in Game setup is now Automatic by default and shows what it found; English and Japanese set it by hand. Apply builds for the detected voices. When your installed mods were built for other voices than the game uses, PulseDepot says so and Apply again rebuilds them; nothing is applied by itself",
+            "Mods made for this version need PulseDepot 0.2.1 or newer. Older PulseDepot versions refuse them and ask you to update PulseDepot",
+            "The message shown when a mod's script changes need a JDK now says what to do on your system: on Windows, install a JDK (such as Eclipse Temurin) with \"Set JAVA_HOME variable\" and \"Add to PATH\" on, then close PulseDepot and start it again with Start-PulseDepot.cmd; on Linux, install your distribution's OpenJDK package and restart PulseDepot. A missing Vineflower jar is reported separately",
+            "When Crux does not support the game executable, Review now says why in plain words: which file, that it is not the Steam release or that its game code differs, how to fix it (Verify integrity of game files in Steam, then Apply again), and the file's size, SHA-256 and flags to include in a bug report",
+            "FINAL FANTASY XIII (Steam): a game executable whose game code is the Steam release's is supported even when its size or hash is not one PulseDepot lists",
+            "Copy diagnostics now includes the game executable (its path, size, SHA-256, large memory flag, Steam DRM), whether Crux supports it, and the last review error",
+            "Large memory support never changes the Steam DRM executable or any other executable with Steam's DRM. If an earlier PulseDepot set the flag there (Steam then refuses to start the game, error 3:0000065432), PulseDepot tells you in Game setup, the review and the Apply result and leaves the file as it is; Verify integrity of game files in Steam fixes it"
+          ]
+        },
         {
           "version": "0.2.0-beta",
           "text": "Redesigned interface and new pages. A new look with an icon rail (new Mods and Review pages, a details drawer for the selected mod and confirmations for danger-zone actions), a Game setup page (game folder, archive and optional data, Crux host, large memory support and Uninstall all in one place), Create package is now a wizard (Source, Details and Output steps), Format tools has a search box, a Crux settings page (choices and filters, and reset any setting to its default), an Apply result page that shows each stage of Apply (if the Crux settings could not be saved, your edits are kept so you can retry them), an Activity page (recent reviews, applies and Crux repairs for each game), Preferences for interface density and scale, a large memory support switch for the game executable (on by default; not available where Steam's DRM would reject a changed game file, so on Linux the Proton launch option PROTON_FORCE_LARGE_ADDRESS_AWARE=1 is suggested instead; a change made there by an earlier PulseDepot is undone), each mod is checked against the bundled Crux before Apply (and against the raised script capacity setting when it needs it), Repair Crux installs PulseDepot's Crux into the game folder again (your mods and saves stay as they are), PulseDepot keeps its own settings in pulsedepot.json next to the program (game folders, launch options and install choices), the Crux console window is hidden by default, the Mod Settings menu (Configuration, Mod Settings) is now part of Crux and installed with it, Game setup shows the installed and bundled Crux versions and says when an update is available (an older Crux in the game folder is replaced on Apply and the review names it), mod lists saved by older versions load again and installed mods are always listed, PulseDepot reports the real state of the game executable if writing the large memory flag fails, packages are still not code-signed (Windows SmartScreen asks once) and there is no installer."
@@ -180,19 +245,17 @@
         }
       ],
       "knownIssues": [
-        "Tested in game on Linux (Proton); not yet tested on real Windows.",
-        "Unsigned (SmartScreen: More info → Run anyway); no installer; no AppImage on Linux.",
-        "Uninstalling never removes Crux itself.",
-        "The list cannot be reordered by drag and drop; use the ▲/▼ buttons."
+        "Unsigned (SmartScreen: More info → Run anyway); no installer.",
+        "Uninstalling never removes Crux itself."
       ]
     },
     {
       "id": "crux",
       "name": "Crux",
       "kind": "component",
-      "version": "0.2.0-beta",
+      "version": "0.2.6-beta",
       "stage": "beta",
-      "date": "2026-11-01",
+      "date": "2026-12-04",
       "games": [
         "xiii",
         "xiii2",
@@ -209,7 +272,7 @@
         }
       ],
       "summary": "The mod host the game loads. It serves the merged mod image to the game while it runs and loads the mods’ native code. It ships inside PulseDepot, which installs the right build for you.",
-      "tag": "pulsedepot-v0.2.0-beta",
+      "tag": "pulsedepot-v0.3.1-beta",
       "bundledWith": "pulsedepot",
       "docs": "crux",
       "icon": "crux",
@@ -217,41 +280,94 @@
         {
           "file": "Crux.dll",
           "variant": "addon",
-          "bytes": 2100224,
-          "sha256": "f95050d74ba2bb0601316bdead2ad66f3fdefa2a48c45d090ee67fcbbc002007",
+          "bytes": 2500096,
+          "sha256": "9346be3f7e35d35ad2bf9174892b0bbb5ac6fbd237817a00137988d47a9097ee",
           "install": "Crux.dll in the NovaFix addons folder (NovaFix loads addons\\*.dll)"
         },
         {
           "file": "version.dll",
           "variant": "standalone",
-          "bytes": 2103808,
-          "sha256": "d9d383fdaf28fb8b13747fe646376d751764bc3e6778b8f29d6094cc934625df",
+          "bytes": 2505728,
+          "sha256": "e691507dc5219c12c76798b899e33c1873b1fa79a234c42af59c536276927055",
           "install": "version.dll beside the game executable, without NovaFix; forwards every export to System32\\version.dll"
         }
       ],
       "platforms": {
         "windows": {
-          "file": "pulsedepot-0.2.0-beta-windows-x86_64.zip",
-          "bytes": 15801561,
-          "sha256": "1fbcf30bc58d8b6b9cc6dba75b7878d9ab770b547e72accf6f25864220fa363f",
+          "file": "pulsedepot-0.3.1-beta-windows-x86_64.zip",
+          "bytes": 16792472,
+          "sha256": "e38c01015697c1925e1102cd7cfb78af974fe0f966d88b9323660a630f97289d",
+          "url": "https://releases.crystalworkshop.dev/releases/pulsedepot/0.3.1-beta/pulsedepot-0.3.1-beta-windows-x86_64.zip",
           "requirements": [
-            "**Installed by PulseDepot** 0.2.0-beta: it checks each DLL's SHA-256 before installing it.",
+            "**Installed by PulseDepot** 0.3.1-beta: it checks each DLL's SHA-256 before installing it.",
             "**The game:** Steam (XIII-2 from the Microsoft Store: experimental)"
           ],
           "label": "Windows 10/11 x64"
         },
         "linux": {
-          "file": "pulsedepot-0.2.0-beta-linux-x86_64.zip",
-          "bytes": 17698487,
-          "sha256": "a6c2a46f380dd86452250502dafb0de63ddd64834938dbd75bac7c430f9982cb",
+          "file": "pulsedepot-0.3.1-beta-linux-x86_64.zip",
+          "bytes": 18999927,
+          "sha256": "1f6a035e23905c55e03a88277050c1d47fc6b730f76904c0ea968c1db242756a",
+          "url": "https://releases.crystalworkshop.dev/releases/pulsedepot/0.3.1-beta/pulsedepot-0.3.1-beta-linux-x86_64.zip",
           "requirements": [
-            "**Installed by PulseDepot** 0.2.0-beta: it checks each DLL's SHA-256 before installing it.",
+            "**Installed by PulseDepot** 0.3.1-beta: it checks each DLL's SHA-256 before installing it.",
             "**The game:** Steam with Proton. The standalone Crux needs the launch option `WINEDLLOVERRIDES=\"version=n,b\" %command%`"
           ],
-          "label": "Linux x86_64"
+          "label": "Linux x86_64",
+          "alternates": [
+            {
+              "file": "pulsedepot-0.3.1-beta-linux-x86_64.AppImage",
+              "bytes": 18749944,
+              "sha256": "8217173e7400e877b95f257467d6d4527d175fdcf3248b9b60a4979accf82698",
+              "label": "AppImage",
+              "url": "https://releases.crystalworkshop.dev/releases/pulsedepot/0.3.1-beta/pulsedepot-0.3.1-beta-linux-x86_64.AppImage"
+            }
+          ]
         }
       },
       "changelog": [
+        {
+          "version": "0.2.6-beta",
+          "title": "Crux 0.2.6-beta",
+          "items": [
+            "New Crux.ini settings for mod authors, off by default: [log] engineDebug (PulseDepot: \"Log the game engine's debug text\") writes the game's own debug messages (sound, effect and resource warnings) to Crux.jsonl as engine_debug lines, and [log] engineDebugLevel sets the lowest message level kept (0, the default, keeps every line). A message the game repeats is written once and counted in an engine_debug_repeat line",
+            "Works in FINAL FANTASY XIII, FINAL FANTASY XIII-2 (Steam) and LIGHTNING RETURNS; not yet the Microsoft Store version of FINAL FANTASY XIII-2"
+          ]
+        },
+        {
+          "version": "0.2.5-beta",
+          "title": "Crux 0.2.5-beta",
+          "items": [
+            "New Crux.ini setting [log] level (PulseDepot: \"Log detail\"): 0 errors only, 1 warnings and errors, 2 normal (the default), 3 debug. Mods' routine messages are written only at 3, so the log no longer fills up; start-up lines, warnings and errors are unchanged",
+            "When the game crashes, Crux writes one unhandled_exception line to Crux.jsonl before the game closes: what went wrong, where it happened (the game, Crux, a mod by its unit id, or Windows), a few calls before it, and the lines Crux had not written yet. The game's own crash handling still runs as before",
+            "Code mods can now carry separate changes for the Steam and Microsoft Store versions of FINAL FANTASY XIII-2 in one mod. Crux applies only the changes for the version you are running",
+            "Code changes can check the game's bytes first. If your game's code is different from what the mod expects (another game version, or another tool already changed it), Crux skips that change and says so in its log instead of writing over it. The mod's other changes still apply",
+            "Code changes stay correct when Windows loads FINAL FANTASY XIII-2 or LIGHTNING RETURNS at a different memory address",
+            "A broken code mod no longer stops Crux: only the code changes are turned off (the log says why), and file mods, Mod Settings and every other feature keep working",
+            "A damaged code part inside a mod image no longer stops the other mods in that image: only its code changes are left out",
+            "With the standalone build, the game now waits (at most two seconds) at its first call into version.dll until Crux has applied the code changes, so mods that change how the game sets up its sound in FINAL FANTASY XIII-2 (Steam) work from the first start. With the NovaFix addon build such changes can come too late, so use the standalone build for those mods. Without code mods, the game never waits for Crux"
+          ]
+        },
+        {
+          "version": "0.2.2-beta",
+          "title": "Crux 0.2.2-beta",
+          "items": [
+            "FINAL FANTASY XIII-2: mod settings now save when you save from the pause menu. Saves the game makes on its own (autosave and quick save) keep your mod settings too, so loading that save no longer brings back older settings. The save itself is never touched",
+            "Nova Chrysalia mods that change single entries inside a game pack now work as loose files, in all three games: copy the contents of the mod's Data folder into Crux's mod folder (mod_data) as they are. A file in an underscore-prefixed pack folder replaces or adds that entry of the pack, and a file in a pack folder inside it changes an entry of the pack inside it, as Nova does. Crux combines them with the pack once when the game starts, so file loading stays as fast as before. If a pack cannot be combined, the log says why and the game keeps its file",
+            "FINAL FANTASY XIII: new battle script entries beyond the 270 the unmodified game holds are used only when Crux's script capacity raise is on"
+          ]
+        },
+        {
+          "version": "0.2.1-beta",
+          "title": "Crux 0.2.1-beta",
+          "items": [
+            "Remembers whether the game started with English or Japanese voices, in a small file beside the mod storage in Crux's mod folder, so PulseDepot can build for the voices you use. Saves are never touched, and a folder that cannot be written never affects the game",
+            "Clearer log for finding out why files are not used: Crux's diagnostics log now names the file, the open mode and the provider for every request it leaves to the game because of its open mode, and for every game text request it does not serve",
+            "Crux's log is now written by a background thread, so logging no longer slows the game's file loading. If the game is closed abruptly, the last fraction of a second of log lines can be missing",
+            "A FINAL FANTASY XIII Steam executable that is not on Crux's list of supported files is now accepted when every part of the game that Crux checks or changes is the same as in the supported executable. Executables protected by Steam's copy protection are not accepted this way",
+            "When Crux refuses an executable, its log now records the file's size and checksum, whether it has large memory support, whether it is wrapped by Steam's copy protection, the closest supported build, and the first place where it differs"
+          ]
+        },
         {
           "version": "0.2.0-beta",
           "title": "Crux 0.2.0-beta",
@@ -1203,7 +1319,7 @@
   ],
   "knownIssues": [
     "The packages are not code-signed (Windows SmartScreen asks once); there is no installer.",
-    "PulseDepot is tested in game on Linux (Proton), not yet on a real Windows PC. It cannot start Microsoft Store games yet.",
+    "PulseDepot cannot start Microsoft Store games yet.",
     "PulseDepot never removes Crux: uninstalling every mod leaves <code>Crux.dll</code> or <code>version.dll</code> in place.",
     "The XIII-2 and LIGHTNING RETURNS builds of Loot Your Way and Pain Your Way, and XIII-2 — Accessorize, are not yet tested in game (see each mod's Known issues). Strike a Pose is experimental.",
     "Crux: the Mod Settings menu on the Microsoft Store edition of XIII-2 and on LIGHTNING RETURNS is not yet tested in game.",

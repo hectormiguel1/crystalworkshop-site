@@ -365,7 +365,14 @@ export function fallbackFiles(releases) {
     out.push({ id: fileId(name, container), name, container, product: i.id, version: i.version, release: i.tag, sha256, size, scanned_at: null, scans: {} });
   };
   for (const i of [...(releases.products || []), ...(releases.mods || [])]) {
-    if (!i.bundledWith) for (const os of ['windows', 'linux']) if (i.platforms?.[os]) add(i, i.platforms[os].file, i.platforms[os].sha256, i.platforms[os].bytes);
+    if (!i.bundledWith) {
+      for (const os of ['windows', 'linux']) {
+        const p = i.platforms?.[os];
+        if (!p) continue;
+        add(i, p.file, p.sha256, p.bytes);
+        for (const a of p.alternates || []) add(i, a.file, a.sha256, a.bytes);
+      }
+    }
     for (const b of i.builds || []) add(i, b.file, b.sha256, b.bytes);
   }
   return out;

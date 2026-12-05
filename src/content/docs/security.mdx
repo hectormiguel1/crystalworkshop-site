@@ -10,6 +10,8 @@ import { repoUrl } from '../../lib/data';
 
 Every download on this site, and the programs and DLLs inside the app packages, is checked when a release is published and again every week with two online multi-engine scanners, [VirusTotal](https://www.virustotal.com/) and [MetaDefender](https://metadefender.com/), with the [Kaspersky Threat Intelligence Portal](https://opentip.kaspersky.com/), and with two sandboxes that run the file and rate what it does: [Hybrid Analysis](https://hybrid-analysis.com/) and [Triage](https://tria.ge/). This page lists the latest result for each file, a link to the full report and the file's SHA-256, so you can check it yourself.
 
+The scan results cover **every published package**: the Windows `.zip`, the Linux `.zip`, the Linux **AppImage**, the unpacked executables inside them, the Crux DLLs, and every mod shard. Results refresh automatically on every release, so the verdicts below always belong to the exact files the Downloads page offers.
+
 ## Reading the results
 
 - **VirusTotal 0/72**, for example, means none of the 72 engines that gave a verdict flagged the file. Engines that do not support the file type are not counted.

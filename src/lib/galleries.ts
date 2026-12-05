@@ -79,17 +79,11 @@ export const pdTour: Tour = {
     { label: 'Load order', shot: heroTour.tabs[1].shot },
     { label: 'Review', shot: reviewTour.tabs[0].shot },
     { label: 'Conflicts', shot: reviewTour.tabs[1].shot },
+    { label: 'Mod settings', shot: heroTour.tabs[3].shot },
+    { label: 'Presets', shot: heroTour.tabs[4].shot },
     { label: 'Updates', shot: heroTour.tabs[2].shot },
-    {
-      label: 'Crux settings',
-      shot: {
-        name: 'pulsedepot/crux',
-        alt: 'PulseDepot Crux settings for FINAL FANTASY XIII: Show Crux console and Raised script capacity switched on and Log output set to Console only, each marked Edited, beside the installed Crux version and how the changes are saved to Crux.ini.',
-        caption: "Change Crux's own settings for each game. Edits wait for Review and Apply, and the game needs a restart afterwards.",
-        app: 'pulsedepot',
-        game: 'xiii',
-      },
-    },
+    { label: 'Crux settings', shot: heroTour.tabs[6].shot },
+    { label: 'Preferences', shot: heroTour.tabs[5].shot },
     {
       label: 'Launcher',
       shot: {

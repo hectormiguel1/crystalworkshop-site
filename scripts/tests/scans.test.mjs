@@ -174,6 +174,15 @@ test('without scan results the downloads from the release data are listed', () =
   assert.match(fileHtml(files[0]), /Not scanned yet/);
 });
 
+test('without scan results a system\'s alternate downloads (the Linux AppImage) are listed too', () => {
+  const alt = { file: 'l.AppImage', sha256: sha('i'), bytes: 9, url: 'https://r2.example/l.AppImage', label: 'AppImage' };
+  const releases = {
+    products: [{ id: 'pulsedepot', version: '1', tag: 'pulsedepot-v1', platforms: { windows: { file: 'w.zip', sha256: A, bytes: 3 }, linux: { file: 'l.zip', sha256: B, bytes: 4, alternates: [alt] } } }],
+    mods: [],
+  };
+  assert.deepEqual(fallbackFiles(releases).map((f) => f.name), ['w.zip', 'l.zip', 'l.AppImage']);
+});
+
 // ---------------------------------------------------------------- collect
 
 test('release tags, latest releases and scannable assets', () => {

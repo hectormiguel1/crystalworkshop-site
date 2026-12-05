@@ -20,7 +20,9 @@ PulseDepot never removes Crux, even when you uninstall every mod. Remove it by h
 
 3. On Linux, remove `WINEDLLOVERRIDES="version=n,b" %command%` from the game's Steam launch options.
 
-4. Optional: delete `Crux.ini`, the `Crux.jsonl` logs (in the `addons` folder) and `mod-state.dat` (the mods' settings, in the mod folder beside `active.crximg`).
+4. Optional: delete `Crux.ini`, the `Crux.jsonl` logs (in the `addons` folder) and `mod-state.dat` (the mods' settings, in the mod folder beside `active.crximg`). Loose files you copied into `mod_data` yourself, including any `_<pack>` folders, can be deleted with the rest of that folder's contents.
+
+5. Optional: to remove PulseDepot's own library as well, delete the `mods` folder (one file per added mod) and the `presets` folder (your saved setting presets) next to the PulseDepot program. Copy them first if you want to keep them.
 
 </Steps>
 

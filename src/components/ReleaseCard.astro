@@ -101,6 +101,25 @@ const osGroup = `os-${i.id}${compact ? '-compact' : ''}`;
                 </dd>
               </div>
             </dl>
+            {p.alternates?.length && (
+              <div class="rc-builds">
+                <p class="rc-sub">Also for {label[os]}</p>
+                <ul>
+                  {p.alternates.map((a) => (
+                    <li>
+                      <code>{a.file}</code> ({a.label}, {bytes(a.bytes)})
+                      <span class="build-sha">
+                        <code class="sha">{a.sha256}</code>
+                        <button type="button" class="copy-btn" data-copy={a.sha256} aria-label={`Copy the SHA-256 of ${a.file}`}>
+                          Copy
+                        </button>
+                      </span>
+                      <span class="scan-badges" {...scanAttrs(a.file)} set:html={cardBadgesHtml(scans, a.file, securityHref)} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             {i.builds && (
               <div class="rc-builds">
                 <p class="rc-sub">Crux builds in the package</p>
@@ -127,9 +146,14 @@ const osGroup = `os-${i.id}${compact ? '-compact' : ''}`;
               ))}
             </ul>
             <div class="rc-actions">
-              <a class="cw-button primary" href={downloadUrl(i, os)} data-download-placeholder={placeholderDownloads ? '' : undefined} rel="noopener">
+              <a class="cw-button primary" href={downloadUrl(i, os)} data-download-placeholder={placeholderDownloads && !p.url ? '' : undefined} rel="noopener">
                 Download for {label[os]}
               </a>
+              {p.alternates?.map((a) => (
+                <a class="cw-button" href={a.url} rel="noopener">
+                  Download {a.label}
+                </a>
+              ))}
               <a class="cw-button" href={docsHref}>
                 {i.kind === 'mod' ? 'Mod page' : 'Documentation'}
               </a>

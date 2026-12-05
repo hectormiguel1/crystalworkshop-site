@@ -38,12 +38,22 @@ test('normalizeBaseUrl and normalizeManifestPath reject unsafe URLs', () => {
     normalizeManifestPath('https://releases.crystalworkshop.dev/channels/stable/loot-your-way.json', DEFAULT_R2_BASE),
     'channels/stable/loot-your-way.json',
   );
+  assert.equal(normalizeManifestPath('releases/pulsedepot/0.3.0-beta/manifest.json', DEFAULT_R2_BASE), 'releases/pulsedepot/0.3.0-beta/manifest.json');
+  assert.equal(
+    normalizeManifestPath('https://releases.crystalworkshop.dev/releases/pulsedepot/0.3.1-beta/manifest.json', DEFAULT_R2_BASE),
+    'releases/pulsedepot/0.3.1-beta/manifest.json',
+  );
   for (const bad of [
     'channels/index.json',
     'channels/beta/index.json',
     'channels/beta/../secret.json',
     'https://other.example/channels/beta/pulsedepot.json',
-    'releases/pulsedepot/0.3.0-beta/manifest.json',
+    'releases/pulsedepot/0.3.0-beta/manifest.json?x=1',
+    'releases/pulsedepot/0.3.0-beta/other.json',
+    'releases/pulsedepot/manifest.json',
+    'releases/pulsedepot/../crux/manifest.json',
+    'releases/pulsedepot/0.3.0-beta/pulsedepot.zip',
+    'https://other.example/releases/pulsedepot/0.3.0-beta/manifest.json',
     'channels/beta/pulsedepot.json?x=1',
     'channels/beta/pulsedepot.txt',
   ]) {
@@ -128,6 +138,32 @@ test('fetchR2Releases parses app and mod manifests, rejects foreign URLs, and de
   assert.deepEqual(scannableAssets(pd).map((a) => a.name), ['pulsedepot-0.3.0-beta-linux-x86_64.AppImage', 'pulsedepot-0.3.0-beta-windows-x86_64.zip']);
   assert.ok(warns.some((w) => w.includes('evil.zip')));
   assert.equal(parseR2Manifest({ schemaVersion: 2 }, DEFAULT_R2_BASE), null);
+});
+
+test('an exact releases/<product>/<version>/manifest.json is scanned next to the channel pointer, once per tag', async () => {
+  const files = (v) => [{ os: 'windows', arch: 'x86_64', format: 'zip', name: `pulsedepot-${v}-windows-x86_64.zip`, url: `${DEFAULT_R2_BASE}/releases/pulsedepot/${v}/pulsedepot-${v}-windows-x86_64.zip`, sizeBytes: 12, sha256: B }];
+  const manifest = (v) => ({ schemaVersion: 1, product: 'pulsedepot', version: v, tag: `pulsedepot-v${v}`, files: files(v) });
+  const docs = {
+    'channels/index.json': { schemaVersion: 1, manifests: ['channels/beta/pulsedepot.json'] },
+    'channels/beta/pulsedepot.json': { ...manifest('0.3.1-beta'), channel: 'beta' },
+    'releases/pulsedepot/0.3.0-beta/manifest.json': manifest('0.3.0-beta'),
+    'releases/pulsedepot/0.3.1-beta/manifest.json': manifest('0.3.1-beta'),
+  };
+  const serve = async (u) => (docs[u.slice(DEFAULT_R2_BASE.length + 1)] ? json(docs[u.slice(DEFAULT_R2_BASE.length + 1)]) : json({}, 404));
+  const warns = [];
+  const rels = await fetchR2Releases(serve, {
+    baseUrl: DEFAULT_R2_BASE,
+    extraManifests: ['releases/pulsedepot/0.3.0-beta/manifest.json', 'releases/pulsedepot/0.3.1-beta/manifest.json', 'releases/../evil/manifest.json'],
+    warn: (m) => warns.push(m),
+  });
+  assert.deepEqual(rels.map((r) => r.tag).sort(), ['pulsedepot-v0.3.0-beta', 'pulsedepot-v0.3.1-beta']);
+  assert.equal(rels.find((r) => r.tag === 'pulsedepot-v0.3.1-beta').channel, 'beta');
+  assert.equal(rels.find((r) => r.tag === 'pulsedepot-v0.3.0-beta').channel, null);
+  assert.equal(warns.filter((w) => w.includes('invalid R2 manifest path')).length, 1);
+  assert.deepEqual(await listR2ManifestPaths(serve, { baseUrl: DEFAULT_R2_BASE, extraManifests: ['releases/pulsedepot/0.3.0-beta/manifest.json'] }), [
+    'channels/beta/pulsedepot.json',
+    'releases/pulsedepot/0.3.0-beta/manifest.json',
+  ]);
 });
 
 test('downloadR2File verifies SHA-256 fail-closed and sends no auth header', async () => {
