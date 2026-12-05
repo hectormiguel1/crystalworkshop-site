@@ -11,6 +11,12 @@ import PdTour from '../../../components/PdTour.astro';
 
 PulseDepot is the mod manager for the PC releases of FINAL FANTASY XIII, FINAL FANTASY XIII-2, and LIGHTNING RETURNS: FINAL FANTASY XIII. It installs mods made with CrystalWorkshop, and older Nova Chrysalia mod packages, without editing your game archives or your save files.
 
+## Steam Deck and controllers
+
+- **Steam integration.** Add PulseDepot to your library as a Non-Steam Game to launch it from Big Picture or Steam Deck Gaming Mode. The Game launcher supplies copyable Proton options for the selected game. See [Steam and Proton setup](install/#steam-deck-gaming-mode-and-big-picture).
+- **Handheld Linux.** Download the native AppImage or ZIP built with a glibc 2.36 ceiling. PulseDepot scales for the Deck’s 1280 × 800 screen, has a controller-friendly file browser and can add itself to the Linux application menu. See [Install PulseDepot](install/).
+- **Gamepad navigation.** Move between controls with the D-pad or left stick and scroll the active pane with the right stick. The prompt bar shows what each button does. Choose Auto, Xbox, PlayStation or Nintendo under **Preferences › Controller prompts**. See [Gamepad controls](other-tools/#gamepad-navigation).
+
 ## The screens
 
 <PdTour />
@@ -27,7 +33,7 @@ PulseDepot is in beta. Mods never change your save files. Report problems with t
 
 - **Mod settings and presets (0.3.1-beta):** mods with settings show a gear, **Settings for** the mod, on the Mods page. Change values with the game closed — for one save, for **New games**, or for every save at once — then **Apply settings**. Save combinations as presets, import or export `.preset` files, or paste preset text. See [Mod settings and presets](mod-settings-and-presets/).
 - **A portable `mods` folder (0.3.0-beta):** added mods live in a `mods` folder next to PulseDepot, one readable file per mod (`Name-version.cws`, or `.ncmp` / `.zip` for older packages), so the whole library is easy to back up or move.
-- **Linux AppImage, Advanced preferences and store-edition safety (0.3.0-beta):** Linux ships a standalone AppImage as well as a `.zip`; **Preferences › Advanced** sets the JDK folder, the largest package, the Crux folder and each game's folder; and code mods made for Steam, for the Microsoft Store, or for both install and conflict-check against the edition you actually have.
+- **Advanced preferences and store-edition code mods (0.3.0-beta).** Set the JDK folder, package size limit, Crux location and game folders under **Preferences › Advanced**. Code mods can target Steam, Microsoft Store or both, and Review checks conflicts for the edition you installed.
 - **Voice detection and record-by-record merging (0.2.1-beta):** Game setup detects English or Japanese voices automatically, and database and text changes install as individual record edits, so mods keep working on game files that differ from the originals as long as the records they change are still there.
 - **Crux 0.2.6-beta:** the built-in Mod Settings menu, voice-language tracking, loose `_<pack>` folder merging, settings kept through XIII-2 pause, autosave and quicksave saves, dual Steam / Microsoft Store code mods, code changes that check the game's bytes before they write, broken code mods isolated instead of stopping everything, and crash diagnostics in the log. See [Crux](../crux/).
 

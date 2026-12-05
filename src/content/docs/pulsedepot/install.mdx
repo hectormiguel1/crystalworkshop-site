@@ -1,6 +1,6 @@
 ---
 title: Install PulseDepot
-description: Install PulseDepot on Windows, or on Linux for games running through Steam Play (Proton).
+description: Install PulseDepot on Windows, Linux or Steam Deck and set up Steam Play (Proton) for your games.
 sidebar:
   label: Install
 ---
@@ -40,7 +40,7 @@ PulseDepot has no installer: you extract the package and start it. Pick your sys
    ./pulsedepot-…-linux-x86_64.AppImage
    ```
 
-   The AppImage is built for glibc 2.36 or older, so it also runs on the Steam Deck. Keep it in a folder you can write to: PulseDepot keeps its `mods`, `presets` and settings next to the program.
+   The Linux packages are built with a glibc 2.36 ceiling for Steam Deck compatibility. Keep the AppImage in a writable folder where PulseDepot can store its `mods`, `presets` and settings.
 
    **`.zip`:** extract it anywhere you can write, for example `~/Games/PulseDepot`, with `unzip pulsedepot-…-linux-x86_64.zip` (or any archive manager that keeps file permissions). Start `./pulsedepot` or `./start-pulsedepot.sh`. If it won't start, run `chmod +x pulsedepot start-pulsedepot.sh check-java.sh` in the extracted folder.
 
@@ -58,9 +58,20 @@ PulseDepot has no installer: you extract the package and start it. Pick your sys
 
 </Steps>
 
-PulseDepot writes only into the game folder (see [What Apply writes](../review-and-apply/#what-apply-writes)). It never touches the Proton prefix or your saves.
+Mod installation writes the files described in [What Apply writes](../review-and-apply/#what-apply-writes).
 
 </TabItem>
 </Tabs>
+
+## Steam Deck Gaming Mode and Big Picture
+
+1. On Steam Deck, switch to Desktop Mode and start the Linux AppImage or extracted ZIP build. Keep the program in a writable folder such as `~/Games/PulseDepot`.
+2. Open **Preferences › Advanced** and choose **Add to Steam**. PulseDepot adds or updates its shortcut in your Steam library. Restart Steam or return to Gaming Mode and open PulseDepot under **Non-Steam Games**. The same shortcut works in Big Picture.
+3. If the AppImage cannot start because FUSE2 is unavailable, add `--appimage-extract-and-run` to the **PulseDepot shortcut’s** launch options.
+4. If you use standalone Crux, open **Game launcher › On Linux (Proton)** and copy the line for your setup into the **game’s** Steam **Properties › General › Launch options**. The launcher also offers a combined line for running NovaFix alongside standalone Crux. When large memory support is enabled for XIII or XIII-2, the launcher offers variants with `PROTON_FORCE_LARGE_ADDRESS_AWARE=1`.
+
+Steam libraries on microSD are found through Steam’s library list. You can browse to the game folder manually in **Game setup**. For script mods, extract a portable JDK 17 or newer into a `jdk/` folder beside the extracted program, or set its location under **Preferences › Advanced**.
+
+For a shortcut in the Linux desktop application menu, choose **Preferences › Desktop › Install desktop entry**. For button mappings and handheld file browsing, see [Gamepad navigation](../other-tools/#gamepad-navigation).
 
 Next: [1. First setup](../first-setup/).

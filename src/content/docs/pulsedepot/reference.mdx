@@ -25,6 +25,14 @@ problems with the files listed under [Troubleshooting](#troubleshooting).
 
 ![The Mods page with five XIII shards listed](../../../assets/shots/pd/mods.webp)
 
+## Steam, Steam Deck and controllers
+
+- **Steam integration.** Choose **Preferences › Advanced › Add to Steam** to add or update PulseDepot as a Non-Steam Game. Restart Steam or return to Gaming Mode. The shortcut also works in Big Picture. **Game launcher › On Linux (Proton)** has copy buttons for the game’s launch options, including combined lines for supported Crux and large memory setups.
+- **Handheld Linux.** The AppImage and ZIP use a glibc 2.36 build ceiling. PulseDepot scales for a 1280 × 800 Deck display, discovers Steam libraries on microSD and includes a controller-friendly file browser. **Preferences › Desktop › Install desktop entry** adds a launcher and icon to the Linux application menu.
+- **Gamepad navigation.** Use the D-pad or left stick to move focus, the right stick to scroll the active pane, and the face buttons to activate, go back, open details or open the palette as shown in the prompt bar. Bumpers switch games or page through a long file list. **Preferences › Controller prompts** offers **Auto**, **Xbox**, **PlayStation** and **Nintendo** icons.
+
+See [Steam Deck setup](../install/#steam-deck-gaming-mode-and-big-picture) and the [gamepad controls](../other-tools/#gamepad-navigation).
+
 ## What's new in 0.3.1
 
 ### PulseDepot 0.3.1-beta
@@ -37,7 +45,7 @@ problems with the files listed under [Troubleshooting](#troubleshooting).
 ### PulseDepot 0.3.0-beta
 
 - Added mods are kept in a portable `mods` folder next to PulseDepot, one readable file per mod (`Name-version.cws`, or `.ncmp` / `.zip` for older packages). Adding a newer version replaces the old file, and **Remove from library** deletes the mod's file after you confirm. The first start moves the listed mods over; other files left in the old folder are only deleted if you choose **Delete** in the notice (**Keep** and **Open folder** are there too). A folder you chose yourself stays where it is.
-- Linux ships a standalone **AppImage** (built for glibc 2.36 or older, Steam Deck included) as well as the `.zip`.
+- This release adds the Linux AppImage, Steam and desktop shortcuts, handheld scaling and controller navigation. See [Steam, Steam Deck and controllers](#steam-steam-deck-and-controllers).
 - Code mods made for one store edition (Steam or Microsoft Store), and mods carrying changes for both, install and conflict-check against the edition you have (needs Crux 0.2.3 or newer). Steam-only XIII-2 code packages are refused on the Microsoft Store version instead of being written into unrelated code.
 - Packages that put files in `_<pack>` folders are combined the way the game reads packs, and a `_<file>` folder's changes win over a sibling whole file.
 - **Advanced** preferences under **Preferences**: JDK folder with **Detect**, largest package (at least 256 MiB, 512 MiB by default, or **No limit**, also settable with `PULSEDEPOT_MAX_PACKAGE_MB`), Crux folder (**Use bundled**, **Re-detect**) and each game's folder (**Change**, **Re-detect**). Every value shows its source — Preferences, environment variable or detected, in that order of precedence. A single file over 512 MiB is refused at Review, naming the file, whatever the package limit says.
@@ -226,7 +234,7 @@ Crux             ──loads───▶ that image inside the game (a small DLL
 ## Install on Linux (Steam / Proton)
 
 1. On Linux, download either the standalone AppImage (`chmod +x` it and run
-   it directly; built for glibc 2.36 or older, Steam Deck included) or
+   it directly, built with a glibc 2.36 ceiling for Steam Deck) or
    extract `pulsedepot-0.3.1-beta-linux-x86_64.zip` anywhere you can write,
    for example `~/Games/PulseDepot`, with
    `unzip pulsedepot-0.3.1-beta-linux-x86_64.zip` (or any archive manager that
