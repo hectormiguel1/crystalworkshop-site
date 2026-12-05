@@ -1,6 +1,6 @@
 ---
 title: "Complete guide"
-description: "The full PulseDepot 0.2.0-beta guide on one page."
+description: "The full PulseDepot 0.3.1-beta guide on one page."
 sidebar:
   label: "Complete guide (one page)"
 ---
@@ -19,13 +19,43 @@ packages without editing your game archives or your save files.
 [Report a problem](https://github.com/hectormiguel1/crystalworkshop-site/issues/new/choose)).
 
 :::caution[BETA]
-PulseDepot is in beta. It is tested in game and has
-passed automated tests on Linux and under Wine, but it has **not** been
-tested on a real Windows PC. Mods never change your save files. Report
+PulseDepot is in beta. Mods never change your save files. Report
 problems with the files listed under [Troubleshooting](#troubleshooting).
 :::
 
 ![The Mods page with five XIII shards listed](../../../assets/shots/pd/mods.webp)
+
+## What's new in 0.3.1
+
+### PulseDepot 0.3.1-beta
+
+**Added**
+
+- **Mod settings.** A mod that has settings shows a gear on the Mods page (**Settings for** the mod). It opens a page where you change that mod's settings with the game closed: for one of your saves, for **New games**, or for every save at once, depending on the mod. Changes wait until you choose **Apply settings**; leaving the page or switching game with changes waiting asks you to apply, discard or stay. When PulseDepot writes the settings it tells you which backup file it kept, and **Reset all to defaults** is on the page. A mod without settings shows no gear.
+- **Presets.** On that page, **Load preset** lists your own presets and the presets the mod ships, **Save as preset…** keeps the current values under a name (asking **Replace** or **Keep both** when the name is taken), **Import…** reads one or several `.preset` files at once, **Paste** takes preset text, and **Export…** writes the values to a file or the clipboard. Your presets are kept in a `presets` folder next to `pulsedepot.json`. Before a preset is applied, PulseDepot shows what it changes (old and new value of every setting), says what it cannot use and why, and asks before it also changes other installed mods.
+
+### PulseDepot 0.3.0-beta
+
+- Added mods are kept in a portable `mods` folder next to PulseDepot, one readable file per mod (`Name-version.cws`, or `.ncmp` / `.zip` for older packages). Adding a newer version replaces the old file, and **Remove from library** deletes the mod's file after you confirm. The first start moves the listed mods over; other files left in the old folder are only deleted if you choose **Delete** in the notice (**Keep** and **Open folder** are there too). A folder you chose yourself stays where it is.
+- Linux ships a standalone **AppImage** (built for glibc 2.36 or older, Steam Deck included) as well as the `.zip`.
+- Code mods made for one store edition (Steam or Microsoft Store), and mods carrying changes for both, install and conflict-check against the edition you have (needs Crux 0.2.3 or newer). Steam-only XIII-2 code packages are refused on the Microsoft Store version instead of being written into unrelated code.
+- Packages that put files in `_<pack>` folders are combined the way the game reads packs, and a `_<file>` folder's changes win over a sibling whole file.
+- **Advanced** preferences under **Preferences**: JDK folder with **Detect**, largest package (at least 256 MiB, 512 MiB by default, or **No limit**, also settable with `PULSEDEPOT_MAX_PACKAGE_MB`), Crux folder (**Use bundled**, **Re-detect**) and each game's folder (**Change**, **Re-detect**). Every value shows its source — Preferences, environment variable or detected, in that order of precedence. A single file over 512 MiB is refused at Review, naming the file, whatever the package limit says.
+- A script that cannot be reviewed no longer stops Review: it is named under "couldn't review" and merged as a whole file (later mod wins, listed under Shared files), while other scripts still merge change by change. A Java install that cannot start, a damaged decompiler file, or a decompile that runs out of time or memory still stops Review with its message. Scripts built by other tools pass Review.
+
+### PulseDepot 0.2.1-beta
+
+- Database and text changes install as changes to individual records, so a mod works on game files that differ from the originals as long as the records it changes exist. Review warns when a mod replaces a change already in your game file, and refuses a mod whose records are missing, naming the file and the record.
+- The game voice (English or Japanese) is detected automatically: **Voice** in Game setup is Automatic by default and shows what it found. Apply builds for the detected voices; mods built for other voices are reported, and applying again rebuilds them.
+- When Crux does not support the game executable, Review explains why in plain words, with the file's size, SHA-256 and flags to copy. **Copy diagnostics** includes the executable details and the last review error. Large memory support never changes an executable protected by Steam's copy protection.
+
+### Crux 0.2.6-beta (included)
+
+- New log settings: `[log] level` (PulseDepot: **Log detail**; 0 errors only, 1 warnings and errors, 2 normal, 3 debug) and `[log] engineDebug` with `[log] engineDebugLevel` (PulseDepot: **Log the game engine's debug text**), with repeated messages counted once.
+- When the game crashes, Crux writes one `unhandled_exception` log line — what went wrong, where, and the calls before it — and the game's own crash handling still runs.
+- Code mods can carry separate Steam and Microsoft Store changes for XIII-2; code changes can check the game's bytes first and skip themselves when the game differs. A broken code mod only loses its code changes.
+- The standalone build waits up to two seconds at the game's first `version.dll` call while code changes are applied, so early sound and startup mods work on first launch; with no code mods there is no wait.
+- Loose `_<pack>` files in `mod_data` merge into their packs; XIII-2 mod settings survive pause-menu, autosave and quicksave saves; voice language is remembered for PulseDepot; the log is written in the background without slowing game loading.
 
 ## What's new in 0.2.0
 
@@ -195,12 +225,14 @@ Crux             ──loads───▶ that image inside the game (a small DLL
 
 ## Install on Linux (Steam / Proton)
 
-1. Extract `pulsedepot-0.2.0-beta-linux-x86_64.zip` anywhere you can write,
+1. On Linux, download either the standalone AppImage (`chmod +x` it and run
+   it directly; built for glibc 2.36 or older, Steam Deck included) or
+   extract `pulsedepot-0.3.1-beta-linux-x86_64.zip` anywhere you can write,
    for example `~/Games/PulseDepot`, with
-   `unzip pulsedepot-0.2.0-beta-linux-x86_64.zip` (or any archive manager that
+   `unzip pulsedepot-0.3.1-beta-linux-x86_64.zip` (or any archive manager that
    keeps file permissions). Start `./pulsedepot` or `./start-pulsedepot.sh`.
    If it won't start, run `chmod +x pulsedepot start-pulsedepot.sh check-java.sh`
-   in the extracted folder. (No AppImage is built for this release.)
+   in the extracted folder.
 2. PulseDepot finds Steam libraries in these places, reading every library
    listed in each one's `libraryfolders.vdf`:
    - `~/.steam/steam`
@@ -252,8 +284,9 @@ or your saves.
 ## Adding mods
 
 Use **Add mod…**, or drop files onto the window. PulseDepot copies each file
-into its own library, so the file you added can be moved or deleted
-afterwards.
+into the portable `mods` folder next to the program (one readable file per
+mod, `Name-version.cws`), so the file you added can be moved or deleted
+afterwards, and the whole library can be backed up by copying that folder.
 
 | File | What it is |
 |---|---|
@@ -488,13 +521,8 @@ write save files.
 ## Known issues (BETA)
 
 - Not code-signed and no installer.
-- Not yet tested on a real Windows PC. It was checked on Linux and under
-  Wine.
-- The Linux build is a native x86_64 binary and is not packaged as an
-  AppImage. Its runtime has been tested less than the Windows build's.
 - PulseDepot never removes Crux itself (see [Uninstalling](#uninstalling)).
 - Some XIII-2 and LIGHTNING RETURNS mod builds are not yet tested in game;
   each mod's page says so.
 - The Mod Settings menu on the Microsoft Store edition of XIII-2 and on
   LIGHTNING RETURNS is not yet tested in game.
-- Only the ▲/▼ buttons reorder the list.

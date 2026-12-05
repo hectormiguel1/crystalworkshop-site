@@ -9,7 +9,7 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import ReleaseCard from '../../../components/ReleaseCard.astro';
 import PdTour from '../../../components/PdTour.astro';
 
-PulseDepot is the mod manager for the PC (Steam) releases of FINAL FANTASY XIII and XIII-2. It installs mods made with CrystalWorkshop, and older Nova Chrysalia mod packages, without editing your game archives or your save files.
+PulseDepot is the mod manager for the PC releases of FINAL FANTASY XIII, FINAL FANTASY XIII-2, and LIGHTNING RETURNS: FINAL FANTASY XIII. It installs mods made with CrystalWorkshop, and older Nova Chrysalia mod packages, without editing your game archives or your save files.
 
 ## The screens
 
@@ -20,8 +20,16 @@ PulseDepot is the mod manager for the PC (Steam) releases of FINAL FANTASY XIII 
 <ReleaseCard id="pulsedepot" compact />
 
 :::caution[Beta]
-This is the first public build. It is tested in game and passed automated tests on Linux and under Wine, but it has **not** been tested on a real Windows PC. Mods never change your save files. Report problems with the files listed under [Troubleshooting](troubleshooting/).
+PulseDepot is in beta. Mods never change your save files. Report problems with the files listed under [Troubleshooting](troubleshooting/).
 :::
+
+## What's new in PulseDepot 0.3.1-beta and Crux 0.2.6-beta
+
+- **Mod settings and presets (0.3.1-beta):** mods with settings show a gear, **Settings for** the mod, on the Mods page. Change values with the game closed — for one save, for **New games**, or for every save at once — then **Apply settings**. Save combinations as presets, import or export `.preset` files, or paste preset text. See [Mod settings and presets](mod-settings-and-presets/).
+- **A portable `mods` folder (0.3.0-beta):** added mods live in a `mods` folder next to PulseDepot, one readable file per mod (`Name-version.cws`, or `.ncmp` / `.zip` for older packages), so the whole library is easy to back up or move.
+- **Linux AppImage, Advanced preferences and store-edition safety (0.3.0-beta):** Linux ships a standalone AppImage as well as a `.zip`; **Preferences › Advanced** sets the JDK folder, the largest package, the Crux folder and each game's folder; and code mods made for Steam, for the Microsoft Store, or for both install and conflict-check against the edition you actually have.
+- **Voice detection and record-by-record merging (0.2.1-beta):** Game setup detects English or Japanese voices automatically, and database and text changes install as individual record edits, so mods keep working on game files that differ from the originals as long as the records they change are still there.
+- **Crux 0.2.6-beta:** the built-in Mod Settings menu, voice-language tracking, loose `_<pack>` folder merging, settings kept through XIII-2 pause, autosave and quicksave saves, dual Steam / Microsoft Store code mods, code changes that check the game's bytes before they write, broken code mods isolated instead of stopping everything, and crash diagnostics in the log. See [Crux](../crux/).
 
 ## How it works
 
@@ -39,13 +47,14 @@ This is the first public build. It is tested in game and passed automated tests 
   <LinkCard title="4. Order, enable and resolve conflicts" description="Later mods win; see who overrides whom." href="order-and-conflicts/" />
   <LinkCard title="5. Review and apply" description="Build the Crux image, then install it." href="review-and-apply/" />
   <LinkCard title="6. Launch the game" description="Steam, the Game launcher, Proton and offline play." href="launch/" />
-  <LinkCard title="7. Update and remove mods" description="New versions, downgrades and removals." href="update-and-remove/" />
-  <LinkCard title="8. Uninstall" description="Remove every mod, Crux and PulseDepot itself." href="uninstall/" />
+  <LinkCard title="7. Mod settings and presets" description="Set a mod's options offline, and save them as presets." href="mod-settings-and-presets/" />
+  <LinkCard title="8. Update and remove mods" description="New versions, downgrades and removals." href="update-and-remove/" />
+  <LinkCard title="9. Uninstall" description="Remove every mod, Crux and PulseDepot itself." href="uninstall/" />
 </CardGrid>
 
 ## Requirements
 
-- The Steam release of FINAL FANTASY XIII and/or XIII-2. LIGHTNING RETURNS is in the game list, but no LR mods ship with this release: treat LR support as experimental.
+- The Steam release of FINAL FANTASY XIII, FINAL FANTASY XIII-2, or LIGHTNING RETURNS: FINAL FANTASY XIII.
 - **Microsoft Store versions:** only XIII-2, and only as an experiment: PulseDepot cannot start Store games yet. See [Compatibility](../compatibility/).
 - **Windows:** 64-bit Windows 10 or 11 with Direct3D 12 or Vulkan drivers.
 - **Linux:** x86_64 with a Vulkan or OpenGL driver. The games run through Steam Play (Proton).
@@ -69,8 +78,4 @@ This is the first public build. It is tested in game and passed automated tests 
 ## Known issues (beta)
 
 - Not code-signed and no installer.
-- Not yet tested on a real Windows PC.
-- The Linux build is a native x86_64 binary, not an AppImage. Its runtime has been tested less than the Windows build's.
 - PulseDepot never removes Crux itself (see [Uninstall](uninstall/)).
-- LIGHTNING RETURNS appears in the game list, but no LR mod ships with this release.
-- Only the ▲/▼ buttons reorder the list (no drag and drop).

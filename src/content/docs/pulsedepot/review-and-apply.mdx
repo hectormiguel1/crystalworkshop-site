@@ -54,4 +54,35 @@ Apply stops **before writing anything** in these cases:
 | "… version.dll belongs to another program (it is not Crux)." | Another tool, such as an ASI loader, owns `version.dll`. PulseDepot never replaces it. Remove that file yourself, or choose **NovaFix addon (Crux.dll)** under **Crux host**. |
 | "installed mod set changed since review; review again" | The installed set changed since you reviewed. Review again. |
 
+## Size limits at Review
+
+Two different limits apply, and Review keeps them apart:
+
+- **Largest package** (Preferences › Advanced, 512 MiB by default, at least 256 MiB, or **No limit**) caps how much a whole mod package may unpack to.
+- A hard ceiling of 512 MiB for any **single file** always applies, whatever the package limit says: a mod containing one file over 512 MiB is refused at Review, and the message names that file.
+
+## Scripts that could not be reviewed
+
+If PulseDepot cannot read or rebuild one of a mod's scripts, Review does not stop. The script is named under **couldn't review** with details for a bug report, and it is merged as a whole file — the later mod wins it, listed under **Shared files** — while the mod's other scripts still merge change by change. A broken Java install, a damaged decompiler file, or a decompile that runs out of time or memory still stops Review with a message that says what to fix. See [When a script cannot be reviewed](../order-and-conflicts/#when-a-script-cannot-be-reviewed).
+
+## Unsupported game executable
+
+When Crux does not support your game executable, Review explains why in plain words: which file, whether it is not the Steam release or its game code differs (for example after another tool patched it), and how to fix it — Verify integrity of game files in Steam, then Apply again. The full text, with the file's size, SHA-256 and flags, is on the Review page where you can select and copy it. **Copy diagnostics** also includes the executable (path, size, SHA-256, large-memory flag and copy-protection status), whether Crux supports it, and the last review error.
+
+Large memory support never changes an executable protected by Steam's copy protection. PulseDepot warns cleanly instead and leaves the file as it is; Verify integrity of game files in Steam repairs one an older build changed, and on Linux under Proton, `PROTON_FORCE_LARGE_ADDRESS_AWARE=1` as a launch option does the same job without touching the file.
+
+## Crux settings and Activity
+
+Two pages sit beside Review in daily use:
+
+- **Crux settings** changes Crux's own settings for each game — including **Log detail** and **Log the game engine's debug text** — with every edit waiting for Review and Apply like a mod change.
+
+  ![Crux settings in PulseDepot](../../../assets/shots/pd/crux-settings.webp)
+
+- **Activity** lists recent reviews, applies and Crux repairs for each game, so you can see what was installed and when.
+
+  ![The Activity page: recent reviews, applies and repairs](../../../assets/shots/pd/activity.webp)
+
+See also [Repair Crux](../other-tools/#repair-crux) and the [Crux settings and Activity](../other-tools/#crux-settings-and-activity) notes.
+
 Next: [6. Launch the game](../launch/).

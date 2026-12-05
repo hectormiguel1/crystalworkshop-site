@@ -22,7 +22,7 @@ PulseDepot has no installer: you extract the package and start it. Pick your sys
 
 4. Start `pulsedepot.exe`. The build is **not code-signed**, so SmartScreen may say "Windows protected your PC". Choose **More info**, check that the file is `pulsedepot.exe` from this folder, then choose **Run anyway**.
 
-5. Only for script mods: install a JDK 17 or newer, for example the Eclipse Temurin JDK 17 (or 21) MSI from adoptium.net with **Set JAVA_HOME variable** and **Add to PATH** turned on. Then start PulseDepot with `Start-PulseDepot.cmd`, which puts `%JAVA_HOME%\bin` first on `PATH`. `Check-Java.cmd` shows the versions it finds.
+5. Only for script mods: install a JDK 17 or newer. On Windows, get the Eclipse Temurin JDK 17 (or 21) installer from adoptium.net and turn on **Set JAVA_HOME variable** and **Add to PATH** during setup. Then close PulseDepot and start it again with `Start-PulseDepot.cmd`, which puts `%JAVA_HOME%\bin` first on `PATH`. `Check-Java.cmd` shows the versions it finds. You can also point PulseDepot at a JDK folder directly under **Preferences › Advanced** and press **Detect** — see [First setup](../first-setup/#advanced-preferences).
 
 </Steps>
 
@@ -31,9 +31,18 @@ PulseDepot has no installer: you extract the package and start it. Pick your sys
 
 <Steps>
 
-1. Download `pulsedepot-…-linux-x86_64.zip` from [Downloads](../../downloads/#pulsedepot) and check it with `sha256sum`.
+1. Download PulseDepot for Linux from [Downloads](../../downloads/#pulsedepot): either the standalone **AppImage** or the `.zip` archive. Check the file with `sha256sum`.
 
-2. Extract it anywhere you can write, for example `~/Games/PulseDepot`, with `unzip pulsedepot-…-linux-x86_64.zip` (or any archive manager that keeps file permissions). Start `./pulsedepot` or `./start-pulsedepot.sh`. If it won't start, run `chmod +x pulsedepot start-pulsedepot.sh check-java.sh` in the extracted folder.
+2. **AppImage:** make it executable and run it directly — nothing to extract:
+
+   ```bash
+   chmod +x pulsedepot-…-linux-x86_64.AppImage
+   ./pulsedepot-…-linux-x86_64.AppImage
+   ```
+
+   The AppImage is built for glibc 2.36 or older, so it also runs on the Steam Deck. Keep it in a folder you can write to: PulseDepot keeps its `mods`, `presets` and settings next to the program.
+
+   **`.zip`:** extract it anywhere you can write, for example `~/Games/PulseDepot`, with `unzip pulsedepot-…-linux-x86_64.zip` (or any archive manager that keeps file permissions). Start `./pulsedepot` or `./start-pulsedepot.sh`. If it won't start, run `chmod +x pulsedepot start-pulsedepot.sh check-java.sh` in the extracted folder.
 
 3. PulseDepot finds your Steam libraries in `~/.steam/steam`, `~/.steam/root`, `~/.local/share/Steam` and the Flatpak Steam folder, reading every library listed in each one's `libraryfolders.vdf`. `FF13_GAME_DIR`, `FF13_2_GAME_DIR` and `LR_GAME_DIR` override the detection.
 
@@ -45,7 +54,7 @@ PulseDepot has no installer: you extract the package and start it. Pick your sys
 
    Without this override, Proton uses Wine's own `version.dll` and Crux never loads. **With NovaFix** (Crux as `addons/Crux.dll`), keep whatever NovaFix itself needs: Crux adds no requirement.
 
-5. Only for script mods: install a JDK 17 or newer from your distribution, for example Arch `jdk17-openjdk` or `jdk21-openjdk`, Debian/Ubuntu `openjdk-17-jdk`, Fedora `java-17-openjdk-devel`. `./check-java.sh` shows the versions it finds.
+5. Only for script mods: install a JDK 17 or newer from your distribution, for example Arch `jdk17-openjdk` or `jdk21-openjdk`, Debian/Ubuntu `openjdk-17-jdk`, Fedora `java-17-openjdk-devel`. `./check-java.sh` shows the versions it finds. Or set the JDK folder directly under **Preferences › Advanced** and press **Detect** — see [First setup](../first-setup/#advanced-preferences).
 
 </Steps>
 

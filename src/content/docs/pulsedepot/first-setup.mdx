@@ -44,6 +44,27 @@ import { Steps } from '@astrojs/starlight/components';
 
 </Steps>
 
+## Voice: Automatic by default
+
+The **Voice** setting in Game setup is **Automatic** by default. PulseDepot detects whether your game uses English or Japanese voices and shows what it found. Choose **English** or **Japanese** only to override the detection by hand.
+
+Apply builds your mods for the voices the game uses. If mods you already installed were built for different voices, PulseDepot tells you; applying again rebuilds them for the detected voices. Nothing is applied by itself, and voice and cutscene changes only take effect when the mods are built for the voices in use.
+
+## Advanced preferences
+
+Under **Preferences**, the **Advanced** card sets the paths and limits PulseDepot otherwise detects by itself:
+
+![Advanced preferences: JDK folder, largest package, Crux folder and game folders, each with its source](../../../assets/shots/pd/preferences-advanced.webp)
+
+| Setting | What it does |
+|---|---|
+| **JDK folder** | The JDK used for script mods. **Detect** checks the folder and reports whether `java` and `javac` were found. |
+| **Largest package** | The largest size a mod may unpack to: at least 256 MiB, 512 MiB by default, or **No limit**. The same limit can be set with the `PULSEDEPOT_MAX_PACKAGE_MB` environment variable. One hard ceiling always applies: a single file over 512 MiB is refused at Review, whatever this limit says — see [Review and apply](../review-and-apply/). |
+| **Crux folder** | Where PulseDepot takes Crux from. **Use bundled** returns to the Crux that ships with PulseDepot; **Re-detect** looks again. |
+| **Each game's folder** | **Change** picks a folder by hand; **Re-detect** searches your Steam libraries again. |
+
+Every value shows where it comes from — **Preferences**, an environment variable, or detected — and a value set in Preferences wins over an environment variable, which wins over detection. The JDK folder and the package limit take effect on the next Review, with no restart.
+
 **Result:** the header names the game install and its edition. Nothing has been written yet: PulseDepot only writes when you choose **Apply changes**.
 
 Next: [2. Install shard mods (.cws)](../install-shards/).
