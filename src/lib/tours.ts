@@ -104,6 +104,7 @@ export const heroTour: Tour = {
       label: 'Preferences',
       shot: {
         name: 'pulsedepot/preferences-advanced',
+        full: 'pulsedepot/preferences-advanced-full',
         alt: 'PulseDepot Advanced preferences: JDK folder with Detect, largest package, Crux folder and game folders, each showing where its value comes from.',
         caption: 'Advanced preferences: JDK folder, largest package, Crux folder and game folders, each with its source.',
         app: 'pulsedepot',
@@ -114,6 +115,7 @@ export const heroTour: Tour = {
       label: 'Crux settings',
       shot: {
         name: 'pulsedepot/crux-settings',
+        full: 'pulsedepot/crux-settings-full',
         alt: "PulseDepot Crux settings for one game, including Log detail and Log the game engine's debug text.",
         caption: "Crux settings per game, including Log detail and the game engine's debug text.",
         app: 'pulsedepot',

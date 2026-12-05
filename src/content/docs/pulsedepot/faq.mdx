@@ -1,6 +1,6 @@
 ---
 title: PulseDepot FAQ
-description: Short answers about saves, game archives, Crux, NovaFix, Linux, script mods and offline play.
+description: Short answers about Steam Deck, gamepads, Linux, saves, Crux, script mods and offline play.
 sidebar:
   label: FAQ
 ---
@@ -17,9 +17,17 @@ No. Apply writes one merged file, `active.crximg`, plus Crux and PulseDepot's ow
 
 No. With NovaFix, Crux runs as its addon. Without it, Crux runs as the standalone `version.dll`. **Automatic** under **Crux host** picks the right one.
 
-## Does it work on Linux?
+## Does it work on Linux and Steam Deck?
 
-Yes. PulseDepot is a native x86_64 Linux program, and the games run through Steam Play (Proton). Without NovaFix, add `WINEDLLOVERRIDES="version=n,b" %command%` to the game's launch options. See [Install](../install/).
+Yes. PulseDepot is available as a native x86_64 AppImage or ZIP built with a glibc 2.36 ceiling. It adapts the layout to the Deck screen and can add a Linux application-menu shortcut under **Preferences › Desktop › Install desktop entry**. The games run through Steam Play (Proton). See [Install](../install/).
+
+## Can I start PulseDepot from Steam Gaming Mode or Big Picture?
+
+Yes. Start PulseDepot and select **Preferences › Advanced › Add to Steam**. Restart Steam or return to Gaming Mode to open it under **Non-Steam Games**. To configure Proton for a game separately, use the copyable options under **Game launcher › On Linux (Proton)**. See [Steam and Proton setup](../install/#steam-deck-gaming-mode-and-big-picture).
+
+## Can I use a controller instead of a mouse?
+
+Yes. The D-pad or left stick moves focus through pages, dialogs and the file browser. The right stick scrolls the focused pane, and the prompt bar labels the actions for the face buttons. Choose **Auto**, **Xbox**, **PlayStation** or **Nintendo** under **Preferences › Controller prompts**. See the [gamepad controls](../other-tools/#gamepad-navigation).
 
 ## Which games are supported?
 

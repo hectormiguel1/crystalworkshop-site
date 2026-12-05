@@ -23,9 +23,9 @@
       "id": "crystalworkshop",
       "name": "CrystalWorkshop",
       "kind": "app",
-      "version": "0.2.0-alpha",
+      "version": "0.2.2-alpha",
       "stage": "alpha",
-      "date": "2026-11-01",
+      "date": "2026-12-01",
       "games": [
         "xiii",
         "xiii2",
@@ -42,7 +42,7 @@
         }
       ],
       "summary": "A modding editor for the FINAL FANTASY XIII trilogy on PC: sheets, text, models, effects, scenes, scripts and the Crystarium. It exports CrystalWorkshop Shards (.cws) that players install with PulseDepot.",
-      "tag": "crystalworkshop-v0.2.0-alpha",
+      "tag": "crystalworkshop-v0.2.2-alpha",
       "docs": "crystalworkshop",
       "icon": "crystalworkshop",
       "contents": [
@@ -66,9 +66,10 @@
       ],
       "platforms": {
         "windows": {
-          "file": "crystalworkshop-0.2.0-alpha-windows-x86_64.zip",
-          "bytes": 58013295,
-          "sha256": "37419dc9e9e8ea09ff00e65ce7e3a65214ab2ec657cd4471da54509b098a4b23",
+          "file": "crystalworkshop-0.2.2-alpha-windows-x86_64.zip",
+          "bytes": 70973510,
+          "sha256": "68be5c4561a59932a024be2b8e0c82f02828a6a1fd76ac5488156b1597689b2d",
+          "url": "https://releases.crystalworkshop.dev/releases/crystalworkshop/0.2.2-alpha/crystalworkshop-0.2.2-alpha-windows-x86_64.zip",
           "requirements": [
             "**CrystalWorkshop previews:** Bundled DXVK 3.1.1; a GPU and driver with Vulkan 1.3",
             "**Script mods and script editing:** A JDK 17 or newer (not bundled), e.g. Eclipse Temurin"
@@ -76,9 +77,19 @@
           "label": "Windows 10/11 x64"
         },
         "linux": {
-          "file": "crystalworkshop-0.2.0-alpha-linux-x86_64.zip",
-          "bytes": 59466630,
-          "sha256": "cce63b4b79462d9a261dc293f1878999aeb3e2be92dd76fd3f6db0af07b99a9f",
+          "file": "crystalworkshop-0.2.2-alpha-linux-x86_64.zip",
+          "bytes": 73436743,
+          "sha256": "de13d3b7b7bf54fdc278ec8da7c9da6bc09767156a00a8a4a2c8e880459b0282",
+          "url": "https://releases.crystalworkshop.dev/releases/crystalworkshop/0.2.2-alpha/crystalworkshop-0.2.2-alpha-linux-x86_64.zip",
+          "alternates": [
+            {
+              "file": "crystalworkshop-0.2.2-alpha-linux-x86_64.AppImage",
+              "bytes": 69483000,
+              "sha256": "428423d9641dbfcdd0e3d3bd912a5ee7d54abf1f8acfbfc6b2fd2a27844916f4",
+              "url": "https://releases.crystalworkshop.dev/releases/crystalworkshop/0.2.2-alpha/crystalworkshop-0.2.2-alpha-linux-x86_64.AppImage",
+              "label": "AppImage"
+            }
+          ],
           "requirements": [
             "**CrystalWorkshop previews:** The system's DXVK-native (`libdxvk_d3d9.so`, e.g. Arch `libdxvk`) with SDL3 or SDL2; Vulkan 1.3",
             "**Script mods and script editing:** A JDK 17 or newer from your distribution (not bundled)"
@@ -87,6 +98,51 @@
         }
       },
       "changelog": [
+        {
+          "version": "0.2.2-alpha",
+          "title": "Live VFX authoring, cross-game ports, project folders and Steam Deck support",
+          "items": [
+            "Projects are saved in their own folders. Create, open, save or close one from the File menu or automation, and reopen a recent project from the welcome screen. Shards no longer contain the author’s private project. Opening project data in an older shard either completes or leaves the current project intact.",
+            "The Project page has a tabbed overview and reviewed add, register and clone actions. Build shard and Export loose files are separate commands. Export reviews show blocked files with reasons, and a new project no longer inherits the previous project’s README or artwork.",
+            "Project code writes target Any, Steam or Microsoft Store, so a single XIII-2 mod can carry both variants. CrystalWorkshop reads the original game bytes for checks by default and identifies writes that need relocation support in XIII-2 or LIGHTNING RETURNS. Export shows the required player tool versions.",
+            "Archive filelists support changing the path behind an existing FileID, editing installed sibling lists against the corresponding retail variant, and registering files in nested XIII-2 zone lists. Encrypted XIII-2 and LIGHTNING RETURNS lists keep their encryption and can export as record edits.",
+            "The Effects editor has a searchable outline, a pinned inspector and typed property, emitter and placement controls. Character and joint pickers sit by playback, and the preview keeps its camera, playhead and attachment during edits, Apply, Undo and Redo.",
+            "Effects edits use a live draft with Cancel, Apply as one undo step and confirmed Revert. Validation checks the current revision before export. Tool dialogs show a dry run and require a new review after the inputs or package change.",
+            "Edit curves and HDR colour ramps by dragging or typing exact values, with multi-select, zoom and pan. Recolour an effect, unit or emitter with paired swatches and a preview. The timeline supports frame stepping, lifetime and loop handles, and staggering effect-list tracks.",
+            "Create or duplicate effects and effect lists, merge complete effect packages, move effects between packages, and add or repoint individual effect placements. Copy a placement from the open game, edit its attachment joint and transform, or review dependencies before removing it.",
+            "Effect validation now catches more bad references, incompatible classes, malformed key and control data, and effects that can fail to start. Cross-game ports report exactly what they adapt, omit or refuse, and can reuse dependencies already in a destination package.",
+            "VFX playback covers more particle generators, animated models, lights, flares, ribbons, weapon trails, screen filters and grouped effects. Timing, transforms, attachment and material handling more closely match each game. Preview reports name unsupported or approximate draws.",
+            "The Port page browses effects, sounds, enemy abilities and enemy AI across the trilogy. Plans show prerequisites, conflicts and parts left out. Apply and check report individual steps with undo. Zones also have a dedicated port workflow with explicit choices for what to carry or bake.",
+            "Battle tools can add an existing enemy to scenes and check formations across all three games. Mod authors can create enemy forms, edit parts and weapon links, and trace abilities through damage sources, actions, AI, cameras, models and effects.",
+            "Crystarium authoring can move nodes to offshoots and reseat stretched or rotated attachments against their original positions. Alignment, pattern swaps and ring resizing carry attached clusters with them. Ring growth from multiple mods follows mod order, and geometry checks flag inward links or strained attachments.",
+            "The XIII Crystarium preview uses the game’s menu effects. It opens near the root crystal and adds a fly camera, distance culling and a background-streaks toggle. Picking and dragging reuse existing effects and geometry, and the layout summary exposes pattern rows, attachments and world positions.",
+            "Scene tools add and remove light, light-set and environment records, and can delete supported XIII layout records as a batch after checking references. The scene editor has a View / Inspector toggle and shared viewport navigation and gizmo shortcuts.",
+            "Scene rendering better follows active map sets, lighting, shadows, fog and colour grading, including LIGHTNING RETURNS probe lighting. Lighting tools transfer rigs and grading, paint floors by area, and capture, import or export environment cubes. Zone tools inspect collision and report walkability and placement problems.",
+            "Terrain and model ports preserve more alpha cutouts, blend states, baked lighting, texture detail and normal maps. Material tools list shader programs, bake texture layers, change render states and swap materials while showing what carries over.",
+            "Model tools can edit bone sockets, swap active or stowed weapons, and remove battle collisions. Model validation and export catch attached models whose collision would crash a battle. Preview can render supported attached weapons and scene lighting on a model.",
+            "glTF import reports removed required geometry or skinning channels. Model and motion tools preserve more skeleton layouts, reject invalid or oversized motion data, and name clips that a port cannot carry. Motion schedule changes have dry-run previews.",
+            "Sound tools can read and edit playback controls, carry a chosen stream and its 3D range, and use an existing sound as a stand-in where needed. Sound and model browsing resolves more game archives and later-game file IDs.",
+            "Script Tools show game names for typed arguments, resolve those names on compile and warn about invalid argument values. The Java tools handle larger classes more reliably, and scripts from other tools with empty tables or added classes can be read and checked.",
+            "Sheet filters match displayed names, references and localised text as well as stored keys. Cross-links reach more scenes, layouts, scripts, battle data, models and sound. Font tools use the selected font’s encoding and UI layout rendering uses less per-frame work.",
+            "The interface has a refreshed welcome screen, dock tabs and editor panels, app window controls, and improvements for narrow layouts. Controller navigation and a handheld file picker complement the keyboard and mouse, with held-modifier controls in 3D views.",
+            "Linux ships an x86_64 AppImage alongside the ZIP, built with a glibc 2.36 ceiling for Steam Deck. Desktop-entry and Steam shortcut support, portable JDK discovery and improved CJK font handling are available on Linux.",
+            "MCP and command-line workflows expose the expanded editors, port reviews, validation results and project commands. Event listeners can receive updates as soon as registration is acknowledged, and disconnected sessions and finished video exports release their workers.",
+            "Faster archive reads, smaller undo and export copies, reused rendering work and background indexing reduce memory use and keep large projects responsive. An idle Workshop stops requesting redraws."
+          ]
+        },
+        {
+          "version": "0.2.1-alpha",
+          "title": "Record-level shard exports, pack fixes and clearer editor labels",
+          "items": [
+            "The archive picker and status bar identify archives by English or Japanese voices.",
+            "Shards keep database and text inserts, updates and removals as changes to individual records. This lets the edits install on game files that differ from retail and requires PulseDepot 0.2.1 or newer.",
+            "Export names the file and reason when a change needs a whole-file difference, such as a database layout change or reordered script classes.",
+            "Pack edits preserve the original header and layout where possible. Added records go in the expected order, unchanged packs stay out of exports and undo uses the bytes that were actually staged.",
+            "Sound import can restore the original bank when its edits are undone.",
+            "Long game titles leave room for top-bar controls. The model mesh table fits its panel, and the Crystarium shows role names in its warnings and fits the export hint with full text on hover.",
+            "The bundled database editing guide has a corrected example query. App changelogs are included in the release ZIPs."
+          ]
+        },
         {
           "version": "0.2.0-alpha",
           "text": "a redesigned interface with new pages and fixes. A new app layout (app bar, project explorer, status footer, command palette Ctrl+K, document tabs, icon rail), a script outline and problems drawer with token-based highlighting, a scene placement outline and viewport toolbar with an inspector showing original and current values, a multi-track cutscene timeline with transport controls and export, XIII motion clips checked with the game's own evaluation beside the preview, an effects layout with a playback timeline and typed fields, a UI Layouts page that edits and previews menu layouts for all three games, a Fonts page for the game's menu fonts, one undo history for the whole project, a redesigned Settings page with row density (Compact or Comfortable), an export wizard with a package-details step and grouped warnings, exports and AI assistants kept inside a workspace folder beside the game executable, revert one script class or a whole file (asks first and can be undone), Java script tools capped at 30% of memory, exports never drop a changed file and merge file lists, XIII scene lights no longer draw black, undo steps whose files changed since are refused, multi-byte text no longer cut in half, shards keep their name and version, unsaved work protected when you leave or switch sessions, the interface no longer freezes during background work."
@@ -99,7 +155,7 @@
       "knownIssues": [
         "XIII-2/LR VFX fields are read-only, and their exports are unverified in game.",
         "Model imports apply only simple changes (no new vertices, materials or bones).",
-        "Unsigned (SmartScreen: More info → Run anyway); no installer; no AppImage."
+        "Unsigned (SmartScreen: More info → Run anyway); no installer."
       ]
     },
     {
@@ -136,6 +192,9 @@
       ],
       "features": [
         "FF13 / XIII2 / LR tabs; each game has its own folder, list and launcher options. Steam games are detected automatically on Windows and Linux.",
+        "**Steam integration.** Add PulseDepot as a Non-Steam Game for Big Picture and Steam Deck Gaming Mode. The Game launcher has copyable Proton launch options for the selected game.",
+        "**Steam Deck and Linux.** Use the native AppImage or ZIP built with a glibc 2.36 ceiling, a handheld layout, a controller-friendly file browser and an Install desktop entry button.",
+        "**Gamepad navigation.** Use the D-pad or left stick to move, the right stick to scroll and face buttons to activate or go back. Controller prompts offers Auto, Xbox, PlayStation and Nintendo icons.",
         "Add **.cws** shards and Nova Chrysalia **.ncmp**/.zip packages with Add mod… or drag and drop. Added mods are kept in a `mods` folder next to PulseDepot, one readable file per mod.",
         "Enable, disable and order mods (later mods win). Conflicts are flagged, and text, database and WPD files are merged entry by entry.",
         "**Review changes** shows exactly what will be installed, updated, downgraded or removed before anything is written. **Apply changes** installs the set.",
@@ -185,54 +244,58 @@
       "changelog": [
         {
           "version": "0.3.1-beta",
-          "title": "Mod settings",
+          "title": "Offline Mod Settings, shareable presets and Crux 0.2.6-beta",
           "items": [
-            "A mod that has settings shows a gear on the Mods page (Settings for the mod). It opens a page where you change that mod's settings with the game closed: for one of your saves, for New games, or for every save at once, depending on the mod",
-            "Changes wait until you choose Apply settings; leaving the page or switching game with changes waiting asks you to apply, discard or stay",
-            "When PulseDepot writes the settings it tells you which backup file it kept, and Reset all to defaults is on the page",
-            "A mod without settings shows no gear and is not affected",
-            "Presets: Load preset lists your own presets and the presets the mod ships, Save as preset… keeps the current values under a name, Import… reads one or several .preset files at once, Paste takes preset text, and Export… writes the values to a file or the clipboard",
-            "Your presets are kept in a presets folder next to pulsedepot.json",
-            "Before a preset is applied PulseDepot shows what it changes (old and new value of every setting), says what it cannot use and why, and asks before it also changes other installed mods",
-            "Saving a preset under a name you already have asks Replace or Keep both",
-            "Crux 0.2.6-beta is included"
+            "The Settings for gear on supported mods opens Mod Settings while the game is closed. Choose an existing save slot or New games for per-save mods. Global mods have one set of values shared by every save.",
+            "Settings are grouped into cards with switches, choices, number controls and visible help. Rows with no available label stay hidden, and turning off a group dims and disables its dependent controls. A note identifies values the game may ignore under its own rules.",
+            "Apply settings saves your draft and shows where the backup is kept. Leaving or switching games with edits pending offers Apply, Discard or Stay. Reset restores an individual saved value, and Default or Reset all to defaults restores the mod author’s defaults.",
+            "Load preset lists your own presets and the ones shipped with the mod. Save as preset keeps the current values under a name. Your presets live in a presets folder next to pulsedepot.json, and you can remove saved presets from the Load menu.",
+            "Import accepts multiple .preset files at once, Paste reads HOCON preset text, and Export writes to a file or the clipboard. When a name is taken, Replace updates it and Keep both gives the copy a distinct name.",
+            "The preset preview lists old and new values, names entries it cannot use and explains why, and asks before changing other installed mods. Confirmed changes for several mods share a backup.",
+            "Includes Crux 0.2.6-beta, with optional game-engine debug text in the log."
           ]
         },
         {
           "version": "0.3.0-beta",
-          "title": "Mods library, per-version code mods and Advanced preferences",
+          "title": "Steam Deck, controller navigation, a portable mod library and safer installs",
           "items": [
-            "Added mods are kept in a mods folder next to PulseDepot, one readable file per mod (Name-version.cws, or .ncmp / .zip for older packages), instead of numbered files in your user data folder",
-            "Adding a newer version replaces the old file, and Remove from library now deletes the mod's file after you confirm",
-            "The first start moves the mods in your list over; other files left in the old folder are only deleted if you choose Delete in the notice that shows their number and size (Keep and Open folder are there too). A folder you chose yourself stays where it is",
-            "Installs code mods made for one version of the game (Steam or Microsoft Store), and mods that carry changes for both. Conflicts are checked for the version you have installed. Such mods need this PulseDepot and Crux 0.2.3 or newer; older PulseDepot builds refuse them with a message instead of installing them half-way",
-            "Nova Chrysalia code mods for FINAL FANTASY XIII-2 are made for the Steam version; on the Microsoft Store version PulseDepot now refuses such a mod, with a message, instead of writing its code into unrelated code",
-            "Nova Chrysalia packages that put files in pack folders (folders whose name starts with an underscore) are now combined the way the game reads packs. If you already have such mods installed, the next Apply can give a different result for two kinds of package: ones that add new entries to a pack (the new entries now go where the game looks for them), and ones that ship a whole file next to a folder of the same name that starts with an underscore (the folder's changes now win, as in Nova). Your mods stay listed, and removing a mod works as before",
-            "Advanced preferences: under Preferences, an Advanced card sets the JDK folder (with a Detect button that says whether java and javac were found), the largest package a mod may unpack to (at least 256 MiB, 512 MiB by default, or No limit), the Crux folder (Use bundled and Re-detect) and shows each game's folder with Change and Re-detect buttons",
-            "Every Advanced value says where it comes from: Preferences, an environment variable, or detected. A value set in Preferences wins over an environment variable, which wins over detection. A new PULSEDEPOT_MAX_PACKAGE_MB environment variable sets the largest package too. The JDK folder and the package limit apply on the next review, with no restart",
-            "A mod with a file larger than Crux can serve (512 MiB) is refused at Review, naming the file, whatever the package limit is",
-            "Review no longer stops when PulseDepot cannot read one of a mod's game scripts to compare its changes. The review says \"couldn't review\", names those scripts and adds the details for a bug report, and they are merged as whole files: when another mod changes the same script, the later mod in the load order wins that whole script and the review lists it under Shared files. The mod's other scripts are still merged change by change, and Apply is available",
-            "A single mod that changes one script file in both ways, when the two cannot be combined, is refused and named",
-            "A Java that cannot start or is too old, a damaged Vineflower jar, wrong extra Vineflower options, or a decompile that runs out of time or memory still stops the review with its message, since every script would fail the same way",
-            "Create package says which scripts it could not store change by change: those ship as whole files and only install over the original game files",
-            "Packages whose game scripts were built by other tools (such as the FINAL FANTASY XIII-2 Randomizer) pass Review",
-            "A mod that changes part of a script PulseDepot keeps as original code no longer stops the review: that script is merged as a whole file, which applies only over the original game file, and the review names it"
+            "Add to Steam in Preferences › Advanced adds or updates PulseDepot as a Non-Steam Game, so you can open it from Steam Big Picture or Steam Deck Gaming Mode. The shortcut points to your AppImage or the installed program or launcher.",
+            "The Game launcher’s On Linux (Proton) section offers copyable Steam launch options for standalone Crux, standalone Crux alongside NovaFix, and combinations with large memory support where available.",
+            "Linux ships an x86_64 AppImage alongside the ZIP. The packages use a glibc 2.36 build ceiling for Steam Deck compatibility. Preferences › Desktop can install an application-menu entry and icon.",
+            "Steam Deck support includes handheld scaling on a 1280 × 800 display, Steam library discovery for microSD installations, and a controller-friendly file browser. Portable JDK detection and lower Java memory use on shared-memory systems help with script mods.",
+            "Navigate pages, dialogs and controls with the D-pad or left stick and scroll the focused pane with the right stick. Face buttons activate controls, go back or open the command palette. The bar shows available actions for the current screen.",
+            "Controller prompts in Preferences offers Auto, Xbox, PlayStation and Nintendo button icons. Bumpers switch games, and triggers reorder a focused mod where reordering is available.",
+            "The in-app picker has shortcuts for the last-used folder, Downloads, Steam libraries, mounted drives and Home. It remembers the last folder for each picker, supports controller paging, and asks before overwriting a file. Save dialogs propose a name you can edit.",
+            "The refreshed interface adds a game ribbon, a clearer mod load-order column and window controls in the top bar. Those controls are hidden in Gaming Mode and fullscreen.",
+            "Added mods move into a portable mods folder next to PulseDepot, with one named file per mod. Updates replace the old file and Remove from library deletes it after confirmation. A custom library stays in its chosen folder.",
+            "On first start, PulseDepot moves listed mods and offers to open, keep or delete leftover files after showing their number and size. Imports and moves protect files belonging to other packages from being overwritten.",
+            "Apply and uninstall report a completed installation even if an old package file could not be deleted, and show which file was left behind. The installed list refreshes after a failed operation.",
+            "Code mods can target Steam, Microsoft Store or both. Review checks conflicts for the installed edition. The legacy Nova Chrysalia code format for XIII-2 targets Steam, so those packages are refused on Microsoft Store with an explanation.",
+            "Legacy underscore-prefixed pack folders combine in the game’s record order. New entries go where the game expects them, and the folder edits take priority when a mod also supplies the whole pack.",
+            "Encrypted XIII-2 and LIGHTNING RETURNS archive filelists merge by entry against the correct retail variant, including lists where a FileID appears more than once.",
+            "Advanced preferences configures the JDK, largest unpacked package, Crux location and each game folder. It shows where values come from and gives saved preferences priority over environment settings and detection. JDK and size changes take effect at the next Review.",
+            "The package limit defaults to 512 MiB, accepts values from 256 MiB and offers No limit. Review separately names any individual file over Crux’s 512 MiB ceiling. Package and archive reads use less memory, and PulseDepot returns freed memory after background jobs.",
+            "Unreadable or partially editable scripts can merge as whole files. Review names those scripts and lists whole-file conflicts under Shared files, with the last mod winning. Other scripts still merge by change. Incompatible whole and partial changes to the same script within one mod are refused.",
+            "Create package identifies scripts that can only ship as whole-file changes for the original game file. Review can read more scripts built by tools such as the XIII-2 Randomizer. Java startup, decompiler setup, time and memory failures still stop Review with a specific reason.",
+            "New installations use the mod_data folder under Crux’s addons folder. Apply, uninstall and Repair Crux move an older game-folder mod_data when the game is closed.",
+            "Browse now applies the selected Crux folder and Wine executable. Create package requires a game folder before it starts. Changing game folders clears stale loose-file previews, and invalid preferences are preserved without replacing earlier recovery copies.",
+            "Review steps and mod changelogs keep their own expanded state. Discard explains which removals are already permanent. Unreadable installed lists and unavailable Crux repairs give more specific messages. Audio conversion uses the source file directly."
           ]
         },
         {
           "version": "0.2.1-beta",
-          "title": "Record-level merging, voice detection and clearer messages",
+          "title": "Record-level merging, automatic voice selection and clearer diagnostics",
           "items": [
-            "Mods' database and text changes now install as changes to individual records. A mod works on game files that differ from the originals, as long as the records it changes exist in your game file",
-            "Review warns when a mod replaces a change that is already in your game file",
-            "A mod whose records are missing from your game file is refused, and the message names the file and the record",
-            "Detects whether the game uses English or Japanese voices. The Voice setting in Game setup is now Automatic by default and shows what it found; English and Japanese set it by hand. Apply builds for the detected voices. When your installed mods were built for other voices than the game uses, PulseDepot says so and Apply again rebuilds them; nothing is applied by itself",
-            "Mods made for this version need PulseDepot 0.2.1 or newer. Older PulseDepot versions refuse them and ask you to update PulseDepot",
-            "The message shown when a mod's script changes need a JDK now says what to do on your system: on Windows, install a JDK (such as Eclipse Temurin) with \"Set JAVA_HOME variable\" and \"Add to PATH\" on, then close PulseDepot and start it again with Start-PulseDepot.cmd; on Linux, install your distribution's OpenJDK package and restart PulseDepot. A missing Vineflower jar is reported separately",
-            "When Crux does not support the game executable, Review now says why in plain words: which file, that it is not the Steam release or that its game code differs, how to fix it (Verify integrity of game files in Steam, then Apply again), and the file's size, SHA-256 and flags to include in a bug report",
-            "FINAL FANTASY XIII (Steam): a game executable whose game code is the Steam release's is supported even when its size or hash is not one PulseDepot lists",
-            "Copy diagnostics now includes the game executable (its path, size, SHA-256, large memory flag, Steam DRM), whether Crux supports it, and the last review error",
-            "Large memory support never changes the Steam DRM executable or any other executable with Steam's DRM. If an earlier PulseDepot set the flag there (Steam then refuses to start the game, error 3:0000065432), PulseDepot tells you in Game setup, the review and the Apply result and leaves the file as it is; Verify integrity of game files in Steam fixes it"
+            "Database and text mods apply record by record. They can install over already-edited game files when the targeted records still exist. Review warns about changes it will replace and names the file and record when a target is missing.",
+            "Database merges preserve the game’s expected record order and pack headers. Changes that require a different file layout are treated as whole-file changes.",
+            "Mods exported with record-level edits require PulseDepot 0.2.1 or newer. Older builds ask you to update.",
+            "Game setup defaults to Automatic voice selection and shows whether it found English or Japanese. You can also select a voice manually. Apply builds for that voice, including voice and cutscene changes.",
+            "Voice detection refreshes after launch options change or the game exits. If the installed set was built for a different voice, PulseDepot prompts you to Apply again to rebuild it.",
+            "FINAL FANTASY XIII on Steam can be recognised by its matching game code even when its executable has an unfamiliar file size or checksum.",
+            "Review explains why an executable was refused, how to verify the game files in Steam, and which file details to copy. Copy diagnostics includes the executable path, size, SHA-256, large-memory and Steam protection flags, Crux support and the last Review error.",
+            "Executable checks run in the background and reuse their results until the file changes. Changing the game folder clears warnings from the previous installation.",
+            "Large memory support leaves Steam-protected executables alone. If an earlier version changed one and Steam reports error 3:0000065432, Game setup, Review and Apply explain how to repair it through Steam.",
+            "Script setup errors now give Windows and Linux instructions for installing a JDK. A missing Vineflower decompiler is reported separately."
           ]
         },
         {
@@ -328,44 +391,47 @@
       "changelog": [
         {
           "version": "0.2.6-beta",
-          "title": "Crux 0.2.6-beta",
+          "title": "Game-engine logging and improved mod storage",
           "items": [
-            "New Crux.ini settings for mod authors, off by default: [log] engineDebug (PulseDepot: \"Log the game engine's debug text\") writes the game's own debug messages (sound, effect and resource warnings) to Crux.jsonl as engine_debug lines, and [log] engineDebugLevel sets the lowest message level kept (0, the default, keeps every line). A message the game repeats is written once and counted in an engine_debug_repeat line",
-            "Works in FINAL FANTASY XIII, FINAL FANTASY XIII-2 (Steam) and LIGHTNING RETURNS; not yet the Microsoft Store version of FINAL FANTASY XIII-2"
+            "Log the game engine’s debug text is off by default. Turn it on to capture the game’s sound, effect and resource messages in Crux.jsonl. Set a minimum message level with engineDebugLevel and see how often repeated messages occur.",
+            "Engine logging works in FINAL FANTASY XIII, FINAL FANTASY XIII-2 on Steam and LIGHTNING RETURNS. Recent engine messages are included with crash records when available.",
+            "Crux defaults to mod_data in its addons folder and still uses an existing game-root mod_data when it is the only copy. An explicit modRoot in Crux.ini takes priority.",
+            "Archive loading uses fewer intermediate copies. The log identifies oversized loose code files, and compatibility checks use the bundled Crux version.",
+            "PulseDepot can safely open Crux’s settings storage for offline editing, including values for new games. The storage is locked before changes and a backup is made before writing."
           ]
         },
         {
           "version": "0.2.5-beta",
-          "title": "Crux 0.2.5-beta",
+          "title": "Edition-specific code mods and crash reporting",
           "items": [
-            "New Crux.ini setting [log] level (PulseDepot: \"Log detail\"): 0 errors only, 1 warnings and errors, 2 normal (the default), 3 debug. Mods' routine messages are written only at 3, so the log no longer fills up; start-up lines, warnings and errors are unchanged",
-            "When the game crashes, Crux writes one unhandled_exception line to Crux.jsonl before the game closes: what went wrong, where it happened (the game, Crux, a mod by its unit id, or Windows), a few calls before it, and the lines Crux had not written yet. The game's own crash handling still runs as before",
-            "Code mods can now carry separate changes for the Steam and Microsoft Store versions of FINAL FANTASY XIII-2 in one mod. Crux applies only the changes for the version you are running",
-            "Code changes can check the game's bytes first. If your game's code is different from what the mod expects (another game version, or another tool already changed it), Crux skips that change and says so in its log instead of writing over it. The mod's other changes still apply",
-            "Code changes stay correct when Windows loads FINAL FANTASY XIII-2 or LIGHTNING RETURNS at a different memory address",
-            "A broken code mod no longer stops Crux: only the code changes are turned off (the log says why), and file mods, Mod Settings and every other feature keep working",
-            "A damaged code part inside a mod image no longer stops the other mods in that image: only its code changes are left out",
-            "With the standalone build, the game now waits (at most two seconds) at its first call into version.dll until Crux has applied the code changes, so mods that change how the game sets up its sound in FINAL FANTASY XIII-2 (Steam) work from the first start. With the NovaFix addon build such changes can come too late, so use the standalone build for those mods. Without code mods, the game never waits for Crux"
+            "A single code mod can carry separate changes for the Steam and Microsoft Store editions of FINAL FANTASY XIII-2. Crux applies the matching set.",
+            "Code mods can check the original game bytes before a change. Crux logs and skips an individual write that fails its check, and adjusts supported writes when Windows relocates FINAL FANTASY XIII-2 or LIGHTNING RETURNS.",
+            "Invalid code changes are isolated from file mods and Mod Settings. If the code section of a mod image is damaged, Crux can still load the file changes and other mods in that image.",
+            "The standalone build waits up to two seconds for code mods at the first call to version.dll, so early changes such as XIII-2 Steam sound setup can take effect. Games without code mods start without that wait. The log records when code was applied.",
+            "A crash record in Crux.jsonl identifies the fault, the game, Crux, mod or system component involved, and a short call history. Crux writes recent log lines before the game’s own crash handling, including the Microsoft Store XIII-2 crash dump.",
+            "Log detail selects errors only, warnings and errors, normal or debug. Normal is the default. Routine messages from mods are kept at debug level, while startup messages, warnings and errors remain available.",
+            "Crux checks declared sizes for code, installation data and compression dictionaries before loading them. An oversized part is rejected with a diagnostic."
           ]
         },
         {
           "version": "0.2.2-beta",
-          "title": "Crux 0.2.2-beta",
+          "title": "XIII-2 save settings and loose pack edits",
           "items": [
-            "FINAL FANTASY XIII-2: mod settings now save when you save from the pause menu. Saves the game makes on its own (autosave and quick save) keep your mod settings too, so loading that save no longer brings back older settings. The save itself is never touched",
-            "Nova Chrysalia mods that change single entries inside a game pack now work as loose files, in all three games: copy the contents of the mod's Data folder into Crux's mod folder (mod_data) as they are. A file in an underscore-prefixed pack folder replaces or adds that entry of the pack, and a file in a pack folder inside it changes an entry of the pack inside it, as Nova does. Crux combines them with the pack once when the game starts, so file loading stays as fast as before. If a pack cannot be combined, the log says why and the game keeps its file",
-            "FINAL FANTASY XIII: new battle script entries beyond the 270 the unmodified game holds are used only when Crux's script capacity raise is on"
+            "FINAL FANTASY XIII-2 keeps mod settings when saving from the pause menu and during autosaves and quick saves. Reloading those slots uses the corresponding settings from Crux storage.",
+            "All three games can load loose Nova Chrysalia pack-entry edits from mod_data. An underscore-prefixed folder replaces or adds entries to its pack, including nested packs.",
+            "Crux combines pack edits once at startup using a supplied mod pack when available or the game’s original copy. If a pack cannot be combined, the log explains why and the game keeps its own copy.",
+            "FINAL FANTASY XIII uses added battle-script entries beyond the original 270 when Crux’s script capacity increase is enabled."
           ]
         },
         {
           "version": "0.2.1-beta",
-          "title": "Crux 0.2.1-beta",
+          "title": "Voice detection, clearer file diagnostics and broader XIII compatibility",
           "items": [
-            "Remembers whether the game started with English or Japanese voices, in a small file beside the mod storage in Crux's mod folder, so PulseDepot can build for the voices you use. Saves are never touched, and a folder that cannot be written never affects the game",
-            "Clearer log for finding out why files are not used: Crux's diagnostics log now names the file, the open mode and the provider for every request it leaves to the game because of its open mode, and for every game text request it does not serve",
-            "Crux's log is now written by a background thread, so logging no longer slows the game's file loading. If the game is closed abruptly, the last fraction of a second of log lines can be missing",
-            "A FINAL FANTASY XIII Steam executable that is not on Crux's list of supported files is now accepted when every part of the game that Crux checks or changes is the same as in the supported executable. Executables protected by Steam's copy protection are not accepted this way",
-            "When Crux refuses an executable, its log now records the file's size and checksum, whether it has large memory support, whether it is wrapped by Steam's copy protection, the closest supported build, and the first place where it differs"
+            "Crux remembers whether the game started with English or Japanese voices so PulseDepot can build for them. The voice record lives in the mod folder.",
+            "The diagnostics log names unserved game-text requests and requests left to the game because of their open mode. The session summary counts the game’s loose-file requests separately.",
+            "A background writer keeps routine logging off the game’s file-loading path. Crux reports dropped lines and attempts to finish writing on normal game exit.",
+            "An unfamiliar FINAL FANTASY XIII Steam executable can be accepted when the game code Crux relies on matches a supported build. This applies to copies without Steam’s executable protection, such as a copy with different header data.",
+            "An executable refusal records its size, checksum, large-memory and Steam protection flags, the closest supported build and where the differences begin."
           ]
         },
         {

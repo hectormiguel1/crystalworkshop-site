@@ -44,22 +44,36 @@ test('PulseDepot 0.3.1-beta ships the verified R2 files, with the Linux AppImage
   ]);
 });
 
+test('CrystalWorkshop 0.2.2-alpha ships the verified R2 files, with the Linux AppImage next to the zip', () => {
+  const cw = releases.products.find((p) => p.id === 'crystalworkshop');
+  assert.equal(cw.version, '0.2.2-alpha');
+  assert.equal(cw.tag, 'crystalworkshop-v0.2.2-alpha');
+  assert.equal(cw.platforms.windows.sha256, '68be5c4561a59932a024be2b8e0c82f02828a6a1fd76ac5488156b1597689b2d');
+  assert.equal(cw.platforms.linux.sha256, 'de13d3b7b7bf54fdc278ec8da7c9da6bc09767156a00a8a4a2c8e880459b0282');
+  assert.equal(cw.platforms.windows.alternates, undefined);
+  assert.deepEqual(cw.platforms.linux.alternates.map((a) => [a.file, a.label, a.bytes, a.sha256]), [
+    ['crystalworkshop-0.2.2-alpha-linux-x86_64.AppImage', 'AppImage', 69483000, '428423d9641dbfcdd0e3d3bd912a5ee7d54abf1f8acfbfc6b2fd2a27844916f4'],
+  ]);
+  assert.ok(!cw.knownIssues.some((s) => /AppImage/i.test(s)));
+});
+
 test('legacy GitHub downloads stay: items without a platform url keep working through the release tag', () => {
-  for (const i of [...releases.products.filter((p) => p.id === 'crystalworkshop'), ...releases.mods]) {
+  for (const i of releases.mods) {
     for (const os of ['windows', 'linux']) assert.equal(i.platforms[os].url, undefined, `${i.id} ${os}`);
   }
 });
 
-test('the changelog lists every PulseDepot and Crux release since 0.2.0-beta, newest first', () => {
+test('the changelog lists every CrystalWorkshop, PulseDepot and Crux release since 0.2.0, newest first', () => {
   const versions = (id) => changelog.filter((e) => e.product === id).map((e) => e.version);
+  assert.deepEqual(versions('crystalworkshop'), ['0.2.2-alpha', '0.2.1-alpha', '0.2.0-alpha', '0.1.0-alpha']);
   assert.deepEqual(versions('pulsedepot'), ['0.3.1-beta', '0.3.0-beta', '0.2.1-beta', '0.2.0-beta', '0.1.0-beta']);
   assert.deepEqual(versions('crux'), ['0.2.6-beta', '0.2.5-beta', '0.2.2-beta', '0.2.1-beta', '0.2.0-beta']);
   assert.equal(new Set(changelog.map((e) => e.id)).size, changelog.length);
-  for (const e of changelog.filter((e) => ['pulsedepot', 'crux'].includes(e.product))) assert.ok(e.items.length > 0, e.id);
+  for (const e of changelog.filter((e) => ['crystalworkshop', 'pulsedepot', 'crux'].includes(e.product))) assert.ok(e.items.length > 0, e.id);
 });
 
 test('each app card changelog matches the changelog page entries', () => {
-  for (const p of releases.products.filter((p) => ['pulsedepot', 'crux'].includes(p.id))) {
+  for (const p of releases.products.filter((p) => ['crystalworkshop', 'pulsedepot', 'crux'].includes(p.id))) {
     for (const c of p.changelog.filter((c) => c.items)) {
       const e = changelog.find((x) => x.id === `${p.id}-${c.version}`);
       assert.ok(e, `${p.id} ${c.version}`);
