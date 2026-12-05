@@ -11,7 +11,7 @@ import { Steps } from '@astrojs/starlight/components';
 
 1. **Enable or disable a mod** with the checkbox on its row. A disabled mod stays in the list. If it is installed, the next Apply removes it.
 
-2. **Set the order** with ▲ (load earlier) and ▼ (load later). **Later mods win conflicts.** Drag and drop is not supported.
+2. **Set the order** with ▲ (load earlier) and ▼ (load later). **Later mods win conflicts.**
 
    Here the example package was moved up and Paradigm Tuning was disabled:
 
@@ -45,6 +45,21 @@ import { Steps } from '@astrojs/starlight/components';
 - For any other file type, the whole file comes from the latest mod in the list.
 - Game scripts: see below.
 
+## Record-by-record merging
+
+Database and text changes install as changes to individual records, not as whole replacement files. A mod therefore works on game files that differ from the originals — for example files another tool already changed — as long as the records it changes still exist in your file.
+
+- If a mod replaces a change that is already in your game file, Review warns you.
+- If a record a mod needs is missing from your game file, the mod is refused, and the message names the file and the record.
+
+## Conflicts are checked for your game edition
+
+Code mods can target the Steam version, the Microsoft Store version, or both. PulseDepot checks conflicts for the edition you have installed, and installs only that edition's changes. XIII-2 code packages made for Steam are refused on the Microsoft Store version with a message, instead of being written into unrelated code. See [Install Nova Chrysalia mods](../install-ncmp/#which-game-edition-a-code-package-targets).
+
+## Voices
+
+Apply builds mods for the voices your game uses. Game setup detects English or Japanese voices automatically (**Voice: Automatic**) and shows what it found; if installed mods were built for different voices, PulseDepot says so and applying again rebuilds them. Nothing is applied by itself. See [First setup](../first-setup/#voice-automatic-by-default).
+
 ## Script mods and Java
 
 A JDK 17 or newer (`java` and `javac`) is needed only for mods that change game scripts. PulseDepot finds Java through `JAVA_HOME`, then `PATH`. `Start-PulseDepot.cmd` / `start-pulsedepot.sh` put `JAVA_HOME`'s JDK first, and `Check-Java` shows what it finds. The Vineflower jar it also needs ships in the package.
@@ -53,5 +68,11 @@ A JDK 17 or newer (`java` and `javac`) is needed only for mods that change game 
 - **Without a JDK:**
   - A mod whose script changes are stored as Java source (as CrystalWorkshop stores them when its author has a JDK) cannot be applied. **Review changes** stops and asks you to install a JDK 17 or newer.
   - Script changes stored as byte patches still apply, but they are not merged class by class: when two mods change the same script file, the later mod wins that whole file, and the other mod's changes to it are lost. The review shows a warning and lists the conflict.
+
+## When a script cannot be reviewed
+
+Review no longer stops just because one script cannot be read or rebuilt. PulseDepot names those scripts under **couldn't review**, adds the details a bug report needs, and merges them as whole files: if another mod changes the same script, the later mod in the list wins that whole file, and the review lists it under **Shared files**. Every other script still merges change by change, and Apply stays available. Scripts built by other tools, such as the XIII-2 Randomizer, pass Review the same way.
+
+Some problems still stop Review, because every script would fail the same way: a Java install that cannot start or is too old, a damaged decompiler file, wrong extra decompiler options, or a decompile that runs out of time or memory. The message says which one and what to do. Set or fix the JDK under **Preferences › Advanced** with **Detect**, then review again — see [First setup](../first-setup/#advanced-preferences).
 
 Next: [5. Review and apply](../review-and-apply/).

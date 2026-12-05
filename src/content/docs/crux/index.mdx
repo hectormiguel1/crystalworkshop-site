@@ -15,6 +15,16 @@ import ReleaseCard from '../../../components/ReleaseCard.astro';
 
 You do not install Crux by hand: [PulseDepot](../pulsedepot/) ships both builds and installs the right one when you apply, after checking its SHA-256.
 
+## What's new in Crux 0.2.6-beta
+
+- **Built-in Mod Settings menu:** every installed mod's options under **Configuration › Mod Settings**, in the language the game runs in, kept per save slot.
+- **Voice language tracking:** Crux remembers whether the game started with English or Japanese voices, so PulseDepot can build mods for the voices you use. Saves are never touched.
+- **Loose `_<pack>` folder merging:** Nova Chrysalia mods that change single entries inside a game pack also work as loose files copied into the mod folder (`mod_data`) — a file in a `_<pack>` folder replaces or adds that entry of the pack, including packs inside packs.
+- **XIII-2 settings survive every save:** settings save from the pause menu, and saves the game makes on its own (autosave and quicksave) keep your current settings too, so loading them no longer brings back older values. The save itself is never touched.
+- **One code mod, both store editions:** code mods can carry separate changes for the Steam and Microsoft Store versions of XIII-2; Crux applies only the changes for the version you are running.
+- **Safer code changes:** a code change can check the game's bytes first and skip itself, with a note in the log, when the game differs from what it expects. A broken code mod only loses its code changes — file mods, Mod Settings and everything else keep working — and a damaged code part never stops the other mods in the same image.
+- **Crash diagnostics:** when the game crashes, Crux writes one line to its log saying what went wrong, where it happened and the calls leading up to it, then lets the game's own crash handling run as before. See [Logs](logs/).
+
 ## Two builds
 
 | Build | File | Where it goes | When |
@@ -31,8 +41,6 @@ Both are 32-bit, like the games. Installing one removes the other, so only one C
 | FINAL FANTASY XIII | `white_data\prog\win\bin\addons\` | `white_data\prog\win\bin\` |
 | FINAL FANTASY XIII-2 | `alba_data\prog\win\bin\addons\` | `alba_data\prog\win\bin\` |
 | LIGHTNING RETURNS | — | the game folder |
-
-LIGHTNING RETURNS support is experimental: no LR mods ship with this release.
 
 ## Download
 

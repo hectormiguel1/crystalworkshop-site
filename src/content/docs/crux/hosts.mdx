@@ -17,6 +17,18 @@ PulseDepot's **Crux host** option (under **Game folder and install options**) de
 
 The `d3d9.dll` in the game folder belongs to NovaFix. PulseDepot never ships or changes it.
 
+## Early startup: why standalone suits early code mods
+
+With the standalone build, the game waits at its first call into `version.dll` — for up to two seconds — until Crux has applied the code changes. In XIII-2 (Steam) that first call is part of the sound setup, so mods that change how the game sets up its sound or other very early startup work from the first launch. The log notes when the code changes were applied.
+
+With the NovaFix addon build, such early changes can arrive too late. Use the standalone build for mods that hook early sound or startup code.
+
+When no code mods are active, the game never waits at all: the wait only happens while code changes are being applied.
+
+## Which game files Crux accepts
+
+Crux recognises the Steam releases, including a XIII executable repacked with different header data when every part Crux checks or changes matches the supported build, and an executable already patched for large memory support. Executables protected by Steam's copy protection are not accepted this way. When Crux refuses an executable, its log records the file's size and checksum, whether it has large memory support, whether it is copy-protected, the closest supported build, and the first place where it differs — everything a bug report needs.
+
 ## Per platform
 
 <Tabs syncKey="os">

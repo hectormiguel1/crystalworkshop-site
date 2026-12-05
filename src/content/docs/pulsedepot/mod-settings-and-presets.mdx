@@ -1,0 +1,58 @@
+---
+title: 7. Mod settings and presets
+description: Change a mod's settings in PulseDepot with the game closed, for one save, for new games or for every save, and save, share and reuse those values as presets.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+**Goal:** set a mod's options in PulseDepot itself, before you next play, and keep favourite combinations as presets you can reuse or share.
+
+Many mods also offer the same settings in game under **Configuration › Mod Settings**. The page below is the offline way: it works with the game closed, and it can set values for a save you have not started yet.
+
+## Open a mod's settings
+
+<Steps>
+
+1. **Close the game.** Settings are written while the game is not running.
+
+2. **Find the gear on the Mods page.** A mod that has settings shows a gear button, **Settings for** the mod, on its row. A mod without settings shows no gear and is not affected.
+
+3. **Choose what the settings apply to.** Depending on the mod, pick one of your saves, **New games**, or every save at once (a global choice that covers all saves). Pick the target before you change values, so you know which save you are editing.
+
+   ![A mod's settings page in PulseDepot, with the target save and its options](../../../assets/shots/pd/mod-settings.webp)
+
+4. **Change the values.** Nothing is written yet: your changes queue on the page.
+
+5. **Choose Apply settings.** PulseDepot writes the settings and tells you which backup file it kept, so you can find the previous values again. To start over instead, choose **Reset all to defaults** to restore the mod's defaults.
+
+</Steps>
+
+:::note[Unapplied changes]
+If you leave the page or switch to another game while changes are still waiting, PulseDepot asks whether to apply them, discard them, or stay on the page. Nothing is lost silently.
+:::
+
+## Presets: save and reuse a set of values
+
+A preset is a named set of values for one mod's settings. You can keep your own, use one the mod ships with, or share one as a small file.
+
+![Presets for a mod: your presets and the ones the mod ships, with import and export](../../../assets/shots/pd/presets.webp)
+
+- **Load preset** lists your own saved presets and the presets the mod ships. Choosing one fills the page with its values; they still wait for **Apply settings** like any other edit.
+- **Save as preset...** saves the values currently on the page under a name. If that name is already taken, PulseDepot asks **Replace** or **Keep both**.
+- **Import...** reads one or several `.preset` files at once, for example presets a friend sent you.
+- **Paste** accepts preset text, for example text copied from a message or a guide.
+- **Export...** writes the current values to a `.preset` file or copies them to the clipboard, ready to share.
+
+Your presets are stored in a `presets` folder next to `pulsedepot.json`, in the folder that holds PulseDepot's own settings. Copy that folder's files to move your presets to another PC.
+
+## Before a preset is applied
+
+PulseDepot never applies a preset blindly. Before anything is written, it shows:
+
+- a preview of every change, with the old value and the new value side by side;
+- anything in the preset it cannot use, and why — for example a setting the installed version of the mod no longer has;
+- a confirmation prompt before it changes the settings of any other installed mod.
+
+Read the preview, confirm, and the values queue like any other edit until you choose **Apply settings**.
+
+Next: [8. Update and remove mods](../update-and-remove/).
