@@ -4,6 +4,7 @@
   "repoUrl": "https://github.com/hectormiguel1/crystalworkshop-site",
   "siteUrl": "https://hectormiguel1.github.io/crystalworkshop-site/",
   "downloadBase": "https://github.com/hectormiguel1/crystalworkshop-site/releases",
+  "r2PublicUrl": "https://releases.crystalworkshop.dev",
   "tagPattern": "{id}-v{version}",
   "author": "CrystalWorkshop",
   "releaseDir": "../dist/release-2026-11-01"

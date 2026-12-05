@@ -1,18 +1,26 @@
-// Runtime virus scan results: reads api/scans.json from the same origin
-// (committed by the public repository's scans workflow) and, when it is newer
-// than what the page was built with, re-renders
+// Runtime virus scan results: reads scans/scans.json from R2 (published by the
+// public repository's scans workflow when R2 upload is set up) and api/scans.json
+// from the same origin (committed by the same workflow), keeps the newer usable
+// one and, when it is newer than what the page was built with, re-renders
 //   [data-scans]        the list on the Security page,
 //   [data-scan-badges]  the scan badges on release cards (data-file: the download).
 // Without the file the build-time content stays.
+import siteConfig from '../../site.config.json';
 import { cardBadgesHtml, day, filesHtml, usableScans } from '../../scripts/scans/model.mjs';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-let pending: Promise<any | null> | null = null;
-const load = () =>
-  (pending ??= fetch(`${base}api/scans.json`, { cache: 'no-cache' })
+const r2 = String(siteConfig.r2PublicUrl || '').replace(/\/+$/, '');
+// A network, CORS or 404 failure of either copy only means "not usable".
+const fetchScans = (url: string): Promise<any | null> =>
+  fetch(url, { cache: 'no-cache' })
     .then((r) => (r.ok ? r.json() : null))
     .then((d) => usableScans(d))
-    .catch(() => null));
+    .catch(() => null);
+let pending: Promise<any | null> | null = null;
+const load = () =>
+  (pending ??= Promise.all([r2 ? fetchScans(`${r2}/scans/scans.json`) : null, fetchScans(`${base}api/scans.json`)]).then(([fromR2, local]) =>
+    fromR2 && (!local || fromR2.generated >= local.generated) ? fromR2 : local,
+  ));
 
 function parse<T>(s: string | undefined, fallback: T): T {
   try {

@@ -6,7 +6,10 @@ import { feedbackLinks, isPlaceholder } from '../../scripts/lib/feedback.mjs';
 // One page per mod: grouping shared with scripts/generate.mjs and astro.config.mjs.
 import { buildGame, buildPath, buildsOf, modPagesOf, publicName } from '../../scripts/lib/modpage.mjs';
 
-export type Platform = { file: string; bytes: number; sha256: string; requirements: string[]; label: string };
+/** A further download for the same system, e.g. the Linux AppImage next to the .zip. */
+export type Alternate = { file: string; bytes: number; sha256: string; url: string; label: string };
+/** `url`, when set, is the file's full download address (Cloudflare R2); without it the GitHub release is used. */
+export type Platform = { file: string; bytes: number; sha256: string; requirements: string[]; label: string; url?: string; alternates?: Alternate[] };
 export type Store = { name: string; status?: 'experimental'; note?: string };
 export type Item = {
   id: string;
@@ -87,6 +90,8 @@ export const platformsDiffer = (i: Item): boolean =>
 export const placeholderDownloads = /^\{\{.*\}\}$/.test(releases.downloadBase);
 
 export function downloadUrl(i: Item, os: 'windows' | 'linux'): string {
+  const url = i.platforms[os].url;
+  if (url) return url;
   const base = releases.downloadBase.replace(/\/$/, '');
   return `${base}/download/${encodeURIComponent(i.tag)}/${encodeURIComponent(i.platforms[os].file)}`;
 }

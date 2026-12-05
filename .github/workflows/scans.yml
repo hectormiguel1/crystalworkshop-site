@@ -7,12 +7,18 @@
 # shards (via channels/index.json) plus any GitHub-only releases, unpacks the
 # executables and DLLs inside app zips, checks each SHA-256 on VirusTotal,
 # MetaDefender, Kaspersky OpenTIP, Hybrid Analysis and Triage (uploading only
-# unknown files), writes public/api/scans.json, commits it, and triggers Pages.
+# unknown files), writes public/api/scans.json, commits it, triggers Pages, and
+# (when the R2 secrets below exist) also publishes it to R2 as scans/scans.json,
+# which the site reads first and falls back from to its own api/scans.json.
 #
 # API keys: repository secrets VT_API_KEY, METADEFENDER_API_KEY,
 # KASPERSKY_OPENTIP_KEY, HYBRID_ANALYSIS_KEY and TRIAGE_API_KEY. Without one,
 # that service is skipped and recorded as "not configured"; the run still
 # succeeds. Repository variable R2_PUBLIC_URL overrides the default R2 origin.
+# R2 upload (optional): secrets R2_ACCOUNT_ID, R2_ACCESS_KEY_ID and
+# R2_SECRET_ACCESS_KEY (an R2 API token with Object Read & Write on the
+# crystal-workshop-public-releases bucket). Without all three the upload step
+# is skipped and the committed file stays the only copy.
 name: Virus scans
 
 on:
@@ -30,7 +36,7 @@ on:
         options: [full, incremental]
         default: full
       manifests:
-        description: 'Optional extra R2 channel manifest paths (comma-separated, e.g. channels/beta/pulsedepot.json)'
+        description: 'Optional extra R2 manifest paths (comma-separated, e.g. channels/beta/pulsedepot.json or releases/pulsedepot/0.3.1-beta/manifest.json)'
         type: string
         default: ''
 
@@ -85,6 +91,15 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"
+      # Optional second home for the results, read by the site before its own
+      # copy. A failed upload leaves the committed file and the deploy intact.
+      - name: Publish the results to R2
+        continue-on-error: true
+        run: node scripts/scans/upload-r2.mjs public/api/scans.json
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
       # A push made with GITHUB_TOKEN does not start other workflows, so the
       # Pages deploy is started explicitly.
       - name: Deploy the site
