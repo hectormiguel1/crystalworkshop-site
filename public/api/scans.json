@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-05T23:27:24.959Z",
+  "generated": "2026-12-07T16:41:06.426Z",
   "scanners": {
     "virustotal": "configured",
     "metadefender": "configured",
@@ -18,7 +18,7 @@
       "release": "crystalworkshop-v0.2.2-alpha",
       "sha256": "428423d9641dbfcdd0e3d3bd912a5ee7d54abf1f8acfbfc6b2fd2a27844916f4",
       "size": 69483000,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -51,7 +51,14 @@
                 "confidence": 99
               }
             ],
-            "yara": [],
+            "yara": [
+              {
+                "rule": "Windows_API_Function",
+                "ruleset": "Windows_API_Function",
+                "source": "https://github.com/InQuest/yara-rules-vt",
+                "description": "This signature detects the presence of a number of Windows API functionality often seen within embedded executables. When this signature alerts on an executable, it is not an indication of malicious behavior. However, if seen firing in other file types, deeper investigation may be warranted."
+              }
+            ],
             "sigma": {
               "stats": null,
               "rules": []
@@ -323,11 +330,11 @@
         },
         "kaspersky": {
           "status": "ok",
-          "zone": "Grey",
-          "file_status": "NotCategorized",
+          "zone": "Green",
+          "file_status": "NoThreats",
           "detections": [],
           "flagged": [],
-          "type": "ELF 64 LE",
+          "type": "elf.64.le",
           "signer": null,
           "first_seen": null,
           "scanned_at": null,
@@ -351,7 +358,7 @@
       "release": "crystalworkshop-v0.2.2-alpha",
       "sha256": "de13d3b7b7bf54fdc278ec8da7c9da6bc09767156a00a8a4a2c8e880459b0282",
       "size": 73436743,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -661,8 +668,8 @@
         },
         "kaspersky": {
           "status": "ok",
-          "zone": "Grey",
-          "file_status": "NotCategorized",
+          "zone": "Green",
+          "file_status": "NoThreats",
           "detections": [],
           "flagged": [],
           "type": "zip",
@@ -689,7 +696,7 @@
       "release": "crystalworkshop-v0.2.2-alpha",
       "sha256": "95f6297289fc89f0ec5d437d1d59970ef5e3823975d3e8f4d8170ff1b18d6e25",
       "size": 43779360,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -729,7 +736,14 @@
               "names": []
             },
             "sandboxes": [],
-            "yara": [],
+            "yara": [
+              {
+                "rule": "Windows_API_Function",
+                "ruleset": "Windows_API_Function",
+                "source": "https://github.com/InQuest/yara-rules-vt",
+                "description": "This signature detects the presence of a number of Windows API functionality often seen within embedded executables. When this signature alerts on an executable, it is not an indication of malicious behavior. However, if seen firing in other file types, deeper investigation may be warranted."
+              }
+            ],
             "sigma": {
               "stats": null,
               "rules": []
@@ -858,11 +872,11 @@
         },
         "kaspersky": {
           "status": "ok",
-          "zone": "Grey",
-          "file_status": "NotCategorized",
+          "zone": "Green",
+          "file_status": "NoThreats",
           "detections": [],
           "flagged": [],
-          "type": "ELF 64 LE",
+          "type": "elf.64.le",
           "signer": null,
           "first_seen": null,
           "scanned_at": null,
@@ -886,7 +900,7 @@
       "release": "crystalworkshop-v0.2.2-alpha",
       "sha256": "f052f5d2288e12c3216bea5c342e8b9e8e8860159a94fe1afa246d374081051c",
       "size": 31161336,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -938,7 +952,14 @@
                 "confidence": 97
               }
             ],
-            "yara": [],
+            "yara": [
+              {
+                "rule": "Windows_API_Function",
+                "ruleset": "Windows_API_Function",
+                "source": "https://github.com/InQuest/yara-rules-vt",
+                "description": "This signature detects the presence of a number of Windows API functionality often seen within embedded executables. When this signature alerts on an executable, it is not an indication of malicious behavior. However, if seen firing in other file types, deeper investigation may be warranted."
+              }
+            ],
             "sigma": {
               "stats": null,
               "rules": []
@@ -1264,11 +1285,11 @@
         },
         "kaspersky": {
           "status": "ok",
-          "zone": "Grey",
-          "file_status": "NotCategorized",
+          "zone": "Green",
+          "file_status": "NoThreats",
           "detections": [],
           "flagged": [],
-          "type": "ELF 64 LE",
+          "type": "elf.64.le",
           "signer": null,
           "first_seen": null,
           "scanned_at": null,
@@ -1292,7 +1313,7 @@
       "release": "crystalworkshop-v0.2.2-alpha",
       "sha256": "e4790b0edeed84ae328fd74f4b2505f0ed7fb7390441ce7f52ec85933a6c33ae",
       "size": 72153288,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -1443,11 +1464,11 @@
         },
         "kaspersky": {
           "status": "ok",
-          "zone": "Grey",
-          "file_status": "NotCategorized",
+          "zone": "Green",
+          "file_status": "NoThreats",
           "detections": [],
           "flagged": [],
-          "type": "ELF 64 LE",
+          "type": "elf.64.le",
           "signer": null,
           "first_seen": null,
           "scanned_at": null,
@@ -1471,7 +1492,7 @@
       "release": "crystalworkshop-v0.2.2-alpha",
       "sha256": "68be5c4561a59932a024be2b8e0c82f02828a6a1fd76ac5488156b1597689b2d",
       "size": 70973510,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -1826,8 +1847,8 @@
         },
         "kaspersky": {
           "status": "ok",
-          "zone": "Grey",
-          "file_status": "NotCategorized",
+          "zone": "Green",
+          "file_status": "NoThreats",
           "detections": [],
           "flagged": [],
           "type": "zip",
@@ -1854,7 +1875,7 @@
       "release": "crystalworkshop-v0.2.2-alpha",
       "sha256": "472cca212707de6b84ef296bc41f63bc216109335ce5c0e578a134b5384eee1e",
       "size": 64688128,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -1873,7 +1894,8 @@
               "64bits",
               "peexe",
               "detect-debug-environment",
-              "obfuscated"
+              "obfuscated",
+              "checks-user-input"
             ],
             "threat": null,
             "sandboxes": [],
@@ -1895,7 +1917,8 @@
           "behaviour": {
             "tags": [
               "DETECT_DEBUG_ENVIRONMENT",
-              "OBFUSCATED"
+              "OBFUSCATED",
+              "CHECKS_USER_INPUT"
             ],
             "verdicts": [],
             "techniques": [
@@ -1984,21 +2007,21 @@
                 "severity": "IMPACT_SEVERITY_LOW"
               },
               {
-                "name": "antidebug_setunhandledexceptionfilter",
-                "severity": "IMPACT_SEVERITY_INFO"
+                "name": "Tries to detect sandboxes and other dynamic analysis tools (process name or module or function)",
+                "severity": "IMPACT_SEVERITY_LOW"
               },
               {
-                "name": "stealth_timeout",
+                "name": "antidebug_setunhandledexceptionfilter",
                 "severity": "IMPACT_SEVERITY_INFO"
               }
             ],
             "counts": {
-              "processes_created": 2,
-              "files_written": 5,
-              "files_dropped": 0,
-              "registry_keys_set": 0,
-              "dns_lookups": 0,
-              "ip_traffic": 0
+              "processes_created": 4,
+              "files_written": 13,
+              "files_dropped": 1,
+              "registry_keys_set": 18,
+              "dns_lookups": 1,
+              "ip_traffic": 1
             },
             "tactics": [
               {
@@ -2012,6 +2035,20 @@
                   {
                     "id": "T1106",
                     "name": "Native API"
+                  }
+                ]
+              },
+              {
+                "id": "TA0003",
+                "name": "Persistence",
+                "techniques": [
+                  {
+                    "id": "T1542",
+                    "name": "Pre-OS Boot"
+                  },
+                  {
+                    "id": "T1542.003",
+                    "name": "Bootkit"
                   }
                 ]
               },
@@ -2048,6 +2085,24 @@
                   {
                     "id": "T1027",
                     "name": "Obfuscated Files or Information"
+                  },
+                  {
+                    "id": "T1542",
+                    "name": "Pre-OS Boot"
+                  },
+                  {
+                    "id": "T1542.003",
+                    "name": "Bootkit"
+                  }
+                ]
+              },
+              {
+                "id": "TA0006",
+                "name": "Credential Access",
+                "techniques": [
+                  {
+                    "id": "T1056",
+                    "name": "Input Capture"
                   }
                 ]
               },
@@ -2062,6 +2117,24 @@
                   {
                     "id": "T1082",
                     "name": "System Information Discovery"
+                  },
+                  {
+                    "id": "T1518",
+                    "name": "Software Discovery"
+                  },
+                  {
+                    "id": "T1518.001",
+                    "name": "Security Software Discovery"
+                  }
+                ]
+              },
+              {
+                "id": "TA0009",
+                "name": "Collection",
+                "techniques": [
+                  {
+                    "id": "T1056",
+                    "name": "Input Capture"
                   }
                 ]
               },
@@ -2212,8 +2285,8 @@
         },
         "kaspersky": {
           "status": "ok",
-          "zone": "Grey",
-          "file_status": "NotCategorized",
+          "zone": "Green",
+          "file_status": "NoThreats",
           "detections": [],
           "flagged": [],
           "type": "exe x64",
@@ -2226,12 +2299,12 @@
           "status": "ok",
           "verdict": "no verdict",
           "threat_score": null,
-          "av_detect": 0,
+          "av_detect": null,
           "family": null,
           "environment": "Windows 10 64 bit",
           "tags": [],
           "flagged": [],
-          "scanned_at": "2026-12-05T17:48:11.000Z",
+          "scanned_at": null,
           "url": "https://hybrid-analysis.com/sample/472cca212707de6b84ef296bc41f63bc216109335ce5c0e578a134b5384eee1e"
         },
         "triage": {
@@ -2248,7 +2321,7 @@
       "release": "crystalworkshop-v0.2.2-alpha",
       "sha256": "a8f843632172298dc95da48f34332148cfb89325583949ce1e0f413c6cc96726",
       "size": 25007616,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -2267,7 +2340,8 @@
               "64bits",
               "peexe",
               "detect-debug-environment",
-              "obfuscated"
+              "obfuscated",
+              "checks-user-input"
             ],
             "threat": null,
             "sandboxes": [],
@@ -2289,7 +2363,8 @@
           "behaviour": {
             "tags": [
               "DETECT_DEBUG_ENVIRONMENT",
-              "OBFUSCATED"
+              "OBFUSCATED",
+              "CHECKS_USER_INPUT"
             ],
             "verdicts": [],
             "techniques": [
@@ -2378,19 +2453,19 @@
                 "severity": "IMPACT_SEVERITY_LOW"
               },
               {
-                "name": "antidebug_setunhandledexceptionfilter",
-                "severity": "IMPACT_SEVERITY_INFO"
+                "name": "Tries to detect sandboxes and other dynamic analysis tools (process name or module or function)",
+                "severity": "IMPACT_SEVERITY_LOW"
               },
               {
-                "name": "stealth_timeout",
+                "name": "antidebug_setunhandledexceptionfilter",
                 "severity": "IMPACT_SEVERITY_INFO"
               }
             ],
             "counts": {
-              "processes_created": 2,
-              "files_written": 5,
-              "files_dropped": 0,
-              "registry_keys_set": 0,
+              "processes_created": 4,
+              "files_written": 16,
+              "files_dropped": 2,
+              "registry_keys_set": 18,
               "dns_lookups": 0,
               "ip_traffic": 0
             },
@@ -2406,6 +2481,20 @@
                   {
                     "id": "T1106",
                     "name": "Native API"
+                  }
+                ]
+              },
+              {
+                "id": "TA0003",
+                "name": "Persistence",
+                "techniques": [
+                  {
+                    "id": "T1542",
+                    "name": "Pre-OS Boot"
+                  },
+                  {
+                    "id": "T1542.003",
+                    "name": "Bootkit"
                   }
                 ]
               },
@@ -2442,6 +2531,24 @@
                   {
                     "id": "T1027",
                     "name": "Obfuscated Files or Information"
+                  },
+                  {
+                    "id": "T1542",
+                    "name": "Pre-OS Boot"
+                  },
+                  {
+                    "id": "T1542.003",
+                    "name": "Bootkit"
+                  }
+                ]
+              },
+              {
+                "id": "TA0006",
+                "name": "Credential Access",
+                "techniques": [
+                  {
+                    "id": "T1056",
+                    "name": "Input Capture"
                   }
                 ]
               },
@@ -2456,6 +2563,24 @@
                   {
                     "id": "T1082",
                     "name": "System Information Discovery"
+                  },
+                  {
+                    "id": "T1518",
+                    "name": "Software Discovery"
+                  },
+                  {
+                    "id": "T1518.001",
+                    "name": "Security Software Discovery"
+                  }
+                ]
+              },
+              {
+                "id": "TA0009",
+                "name": "Collection",
+                "techniques": [
+                  {
+                    "id": "T1056",
+                    "name": "Input Capture"
                   }
                 ]
               },
@@ -2606,8 +2731,8 @@
         },
         "kaspersky": {
           "status": "ok",
-          "zone": "Grey",
-          "file_status": "NotCategorized",
+          "zone": "Green",
+          "file_status": "NoThreats",
           "detections": [],
           "flagged": [],
           "type": "exe x64",
@@ -2620,12 +2745,12 @@
           "status": "ok",
           "verdict": "no verdict",
           "threat_score": null,
-          "av_detect": 0,
+          "av_detect": null,
           "family": null,
           "environment": "Windows 10 64 bit",
           "tags": [],
           "flagged": [],
-          "scanned_at": "2026-12-05T17:48:25.000Z",
+          "scanned_at": null,
           "url": "https://hybrid-analysis.com/sample/a8f843632172298dc95da48f34332148cfb89325583949ce1e0f413c6cc96726"
         },
         "triage": {
@@ -2642,7 +2767,7 @@
       "release": "crystalworkshop-v0.2.2-alpha",
       "sha256": "3604b5755b86af588dda8f3c94d8e3df176434543a4a93676d4b98a5ee135b18",
       "size": 41240576,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -2659,10 +2784,22 @@
           "details": {
             "tags": [
               "peexe",
-              "64bits"
+              "64bits",
+              "detect-debug-environment",
+              "obfuscated"
             ],
             "threat": null,
-            "sandboxes": [],
+            "sandboxes": [
+              {
+                "sandbox": "C2AE",
+                "category": "undetected",
+                "classification": [
+                  "UNKNOWN_VERDICT"
+                ],
+                "names": [],
+                "confidence": null
+              }
+            ],
             "yara": [],
             "sigma": {
               "stats": null,
@@ -2680,77 +2817,129 @@
           },
           "behaviour": {
             "tags": [
-              "DETECT_DEBUG_ENVIRONMENT"
+              "DETECT_DEBUG_ENVIRONMENT",
+              "OBFUSCATED"
             ],
-            "verdicts": [],
+            "verdicts": [
+              "UNKNOWN_VERDICT"
+            ],
             "techniques": [
               {
-                "id": "T1542.003",
-                "description": "May use bcdedit to modify the Windows boot settings",
-                "severity": "IMPACT_SEVERITY_INFO"
+                "id": "T1082",
+                "description": "Repeatedly opens the MountPointManager device to enumerate drive letters and resolve volume paths to discover all attached drives and network shares",
+                "severity": "IMPACT_SEVERITY_MEDIUM"
+              },
+              {
+                "id": "T1071",
+                "description": "Yara detections observed in process dumps, payloads or dropped files",
+                "severity": "IMPACT_SEVERITY_MEDIUM"
+              },
+              {
+                "id": "T1553.002",
+                "description": "Authenticode signature is invalid",
+                "severity": "IMPACT_SEVERITY_LOW"
+              },
+              {
+                "id": "T1036",
+                "description": "Authenticode signature is invalid",
+                "severity": "IMPACT_SEVERITY_LOW"
+              },
+              {
+                "id": "T1055",
+                "description": "Contains .tls (Thread Local Storage) section",
+                "severity": "IMPACT_SEVERITY_LOW"
+              },
+              {
+                "id": "T1574",
+                "description": "A DLL was loaded from a suspicious directory",
+                "severity": "IMPACT_SEVERITY_LOW"
+              },
+              {
+                "id": "T1027",
+                "description": "The PE file contains TLS callbacks which execute before the entry point and before debugger attachment, commonly used by packers for anti-analysis or pre-EP decryption",
+                "severity": "IMPACT_SEVERITY_LOW"
+              },
+              {
+                "id": "T1553",
+                "description": "Authenticode signature is invalid",
+                "severity": "IMPACT_SEVERITY_LOW"
               },
               {
                 "id": "T1497",
-                "description": "Checks if the current process is being debugged",
+                "description": "Possible date expiration check, exits too soon after checking local time",
                 "severity": "IMPACT_SEVERITY_INFO"
               },
               {
-                "id": "T1518.001",
-                "description": "Checks if the current process is being debugged",
+                "id": "T1106",
+                "description": "SetUnhandledExceptionFilter detected (possible anti-debug)",
                 "severity": "IMPACT_SEVERITY_INFO"
               }
             ],
             "signatures": [
               {
+                "name": "mountpoint_manager_access",
+                "severity": "IMPACT_SEVERITY_MEDIUM"
+              },
+              {
+                "name": "binary_yara",
+                "severity": "IMPACT_SEVERITY_MEDIUM"
+              },
+              {
+                "name": "procmem_yara",
+                "severity": "IMPACT_SEVERITY_MEDIUM"
+              },
+              {
+                "name": "query_fips_reconnaissance",
+                "severity": "IMPACT_SEVERITY_LOW"
+              },
+              {
+                "name": "dllload_suspicious_directory",
+                "severity": "IMPACT_SEVERITY_LOW"
+              },
+              {
+                "name": "antianalysis_tls_section",
+                "severity": "IMPACT_SEVERITY_LOW"
+              },
+              {
+                "name": "pe_tls_callbacks",
+                "severity": "IMPACT_SEVERITY_LOW"
+              },
+              {
+                "name": "invalid_authenticode_signature",
+                "severity": "IMPACT_SEVERITY_LOW"
+              },
+              {
                 "name": "Tries to detect sandboxes and other dynamic analysis tools (process name or module or function)",
                 "severity": "IMPACT_SEVERITY_LOW"
               },
               {
-                "name": "May use bcdedit to modify the Windows boot settings",
-                "severity": "IMPACT_SEVERITY_INFO"
-              },
-              {
-                "name": "Submission file is bigger than most known malware samples",
-                "severity": "IMPACT_SEVERITY_INFO"
-              },
-              {
-                "name": "PE file has an executable .text section and no other executable section",
-                "severity": "IMPACT_SEVERITY_INFO"
-              },
-              {
-                "name": "Reads software policies",
-                "severity": "IMPACT_SEVERITY_INFO"
-              },
-              {
-                "name": "AV process strings found (often used to terminate AV products)",
-                "severity": "IMPACT_SEVERITY_INFO"
-              },
-              {
-                "name": "PE file has a big code size",
-                "severity": "IMPACT_SEVERITY_INFO"
-              },
-              {
-                "name": "One or more processes crash",
-                "severity": "IMPACT_SEVERITY_INFO"
-              },
-              {
-                "name": "Sample may be VM or Sandbox-aware, try analysis on a native machine",
-                "severity": "IMPACT_SEVERITY_INFO"
-              },
-              {
-                "name": "Spawns processes",
+                "name": "antidebug_setunhandledexceptionfilter",
                 "severity": "IMPACT_SEVERITY_INFO"
               }
             ],
             "counts": {
-              "processes_created": 3,
-              "files_written": 12,
+              "processes_created": 5,
+              "files_written": 17,
               "files_dropped": 2,
               "registry_keys_set": 18,
               "dns_lookups": 0,
               "ip_traffic": 1
             },
             "tactics": [
+              {
+                "id": "TA0002",
+                "name": "Execution",
+                "techniques": [
+                  {
+                    "id": "T1574",
+                    "name": "Hijack Execution Flow"
+                  },
+                  {
+                    "id": "T1106",
+                    "name": "Native API"
+                  }
+                ]
+              },
               {
                 "id": "TA0003",
                 "name": "Persistence",
@@ -2766,9 +2955,39 @@
                 ]
               },
               {
+                "id": "TA0004",
+                "name": "Privilege Escalation",
+                "techniques": [
+                  {
+                    "id": "T1055",
+                    "name": "Process Injection"
+                  }
+                ]
+              },
+              {
                 "id": "TA0005",
                 "name": "Stealth",
                 "techniques": [
+                  {
+                    "id": "T1036",
+                    "name": "Masquerading"
+                  },
+                  {
+                    "id": "T1055",
+                    "name": "Process Injection"
+                  },
+                  {
+                    "id": "T1497",
+                    "name": "Virtualization/Sandbox Evasion"
+                  },
+                  {
+                    "id": "T1574",
+                    "name": "Hijack Execution Flow"
+                  },
+                  {
+                    "id": "T1027",
+                    "name": "Obfuscated Files or Information"
+                  },
                   {
                     "id": "T1542",
                     "name": "Pre-OS Boot"
@@ -2776,10 +2995,6 @@
                   {
                     "id": "T1542.003",
                     "name": "Bootkit"
-                  },
-                  {
-                    "id": "T1497",
-                    "name": "Virtualization/Sandbox Evasion"
                   }
                 ]
               },
@@ -2792,12 +3007,40 @@
                     "name": "Virtualization/Sandbox Evasion"
                   },
                   {
+                    "id": "T1082",
+                    "name": "System Information Discovery"
+                  },
+                  {
                     "id": "T1518",
                     "name": "Software Discovery"
                   },
                   {
                     "id": "T1518.001",
                     "name": "Security Software Discovery"
+                  }
+                ]
+              },
+              {
+                "id": "TA0011",
+                "name": "Command and Control",
+                "techniques": [
+                  {
+                    "id": "T1071",
+                    "name": "Application Layer Protocol"
+                  }
+                ]
+              },
+              {
+                "id": "TA0112",
+                "name": "Defense Impairment",
+                "techniques": [
+                  {
+                    "id": "T1553",
+                    "name": "Subvert Trust Controls"
+                  },
+                  {
+                    "id": "T1553.002",
+                    "name": "Code Signing"
                   }
                 ]
               }
@@ -2924,8 +3167,8 @@
         },
         "kaspersky": {
           "status": "ok",
-          "zone": "Grey",
-          "file_status": "NotCategorized",
+          "zone": "Green",
+          "file_status": "NoThreats",
           "detections": [],
           "flagged": [],
           "type": "exe x64",
@@ -2938,12 +3181,12 @@
           "status": "ok",
           "verdict": "no verdict",
           "threat_score": null,
-          "av_detect": 0,
+          "av_detect": null,
           "family": null,
           "environment": "Windows 10 64 bit",
           "tags": [],
           "flagged": [],
-          "scanned_at": "2026-12-05T17:48:38.000Z",
+          "scanned_at": null,
           "url": "https://hybrid-analysis.com/sample/3604b5755b86af588dda8f3c94d8e3df176434543a4a93676d4b98a5ee135b18"
         },
         "triage": {
@@ -2960,7 +3203,7 @@
       "release": "crystalworkshop-v0.2.2-alpha",
       "sha256": "c126316f7478eaff1ad8087702eda5930f2400187b9c8b3592219c34f6632780",
       "size": 7286798,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -3415,7 +3658,7 @@
       "release": "crystalworkshop-v0.2.0-alpha",
       "sha256": "cce63b4b79462d9a261dc293f1878999aeb3e2be92dd76fd3f6db0af07b99a9f",
       "size": 59466630,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -3805,7 +4048,7 @@
       "release": "crystalworkshop-v0.2.0-alpha",
       "sha256": "52869a795ac07006999df8b4f4e7091f7adf39e31807d5fc9404d8bba68134e0",
       "size": 57182832,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -3991,7 +4234,7 @@
       "release": "crystalworkshop-v0.2.0-alpha",
       "sha256": "2544bfb219643c996198ede43a4b68ee03d4ef7559915c327340fe4e9318dcfe",
       "size": 31436624,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -4177,7 +4420,7 @@
       "release": "crystalworkshop-v0.2.0-alpha",
       "sha256": "8518ff355a10d02aea34db86a052401eab73ed0a44729ee889ca6db8e53586a1",
       "size": 29301952,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -4598,7 +4841,7 @@
       "release": "crystalworkshop-v0.2.0-alpha",
       "sha256": "37419dc9e9e8ea09ff00e65ce7e3a65214ab2ec657cd4471da54509b098a4b23",
       "size": 58013295,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -5068,7 +5311,7 @@
       "release": "crystalworkshop-v0.2.0-alpha",
       "sha256": "c126316f7478eaff1ad8087702eda5930f2400187b9c8b3592219c34f6632780",
       "size": 7286798,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -5523,7 +5766,7 @@
       "release": "crystalworkshop-v0.2.0-alpha",
       "sha256": "05c8ce826066a968bf535211668ae33b12fa9f9313087f3cfbb5e6728136eda5",
       "size": 50934272,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -5957,27 +6200,27 @@
       "release": "crystalworkshop-v0.2.0-alpha",
       "sha256": "31cf34787720643c3e1de41da8e88887f4b78e765f67aa6c6a8a27148b63fcc6",
       "size": 29557760,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
           "stats": {
             "malicious": 0,
             "suspicious": 0,
-            "undetected": 58,
+            "undetected": 68,
             "harmless": 0,
-            "type-unsupported": 3
+            "type-unsupported": 4
           },
           "flagged": [],
-          "scanned_at": "2026-11-20T02:06:32.000Z",
+          "scanned_at": "2026-12-01T02:15:04.000Z",
           "url": "https://www.virustotal.com/gui/file/31cf34787720643c3e1de41da8e88887f4b78e765f67aa6c6a8a27148b63fcc6",
           "details": {
             "tags": [
-              "idle",
               "64bits",
-              "detect-debug-environment",
               "peexe",
-              "obfuscated"
+              "obfuscated",
+              "detect-debug-environment",
+              "idle"
             ],
             "threat": null,
             "sandboxes": [
@@ -6343,7 +6586,7 @@
       "release": "crystalworkshop-v0.2.0-alpha",
       "sha256": "1f07e28288f313d6bd5d498f4a13e2bb57671bf2c1cf61983ac1bccbea2852de",
       "size": 24146432,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -6789,7 +7032,7 @@
       "release": "pulsedepot-v0.3.1-beta",
       "sha256": "8217173e7400e877b95f257467d6d4527d175fdcf3248b9b60a4979accf82698",
       "size": 18749944,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -7146,11 +7389,11 @@
         },
         "kaspersky": {
           "status": "ok",
-          "zone": "Grey",
-          "file_status": "NotCategorized",
+          "zone": "Green",
+          "file_status": "NoThreats",
           "detections": [],
           "flagged": [],
-          "type": "ELF 64 LE",
+          "type": "elf.64.le",
           "signer": null,
           "first_seen": null,
           "scanned_at": null,
@@ -7174,7 +7417,7 @@
       "release": "pulsedepot-v0.3.1-beta",
       "sha256": "1f6a035e23905c55e03a88277050c1d47fc6b730f76904c0ea968c1db242756a",
       "size": 18999927,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -7192,10 +7435,22 @@
             "tags": [
               "zip",
               "contains-elf",
-              "contains-pe"
+              "contains-pe",
+              "detect-debug-environment",
+              "long-sleeps"
             ],
             "threat": null,
-            "sandboxes": [],
+            "sandboxes": [
+              {
+                "sandbox": "Zenbox",
+                "category": "harmless",
+                "classification": [
+                  "CLEAN"
+                ],
+                "names": [],
+                "confidence": 97
+              }
+            ],
             "yara": [],
             "sigma": {
               "stats": null,
@@ -7204,8 +7459,13 @@
             "signature": null
           },
           "behaviour": {
-            "tags": [],
-            "verdicts": [],
+            "tags": [
+              "DETECT_DEBUG_ENVIRONMENT",
+              "LONG_SLEEPS"
+            ],
+            "verdicts": [
+              "CLEAN"
+            ],
             "techniques": [
               {
                 "id": "T1082",
@@ -7270,15 +7530,23 @@
               {
                 "name": "language_check_registry",
                 "severity": "IMPACT_SEVERITY_INFO"
+              },
+              {
+                "name": "Submission file is bigger than most known malware samples",
+                "severity": "IMPACT_SEVERITY_INFO"
+              },
+              {
+                "name": "Sample execution stops while process was sleeping (likely an evasion)",
+                "severity": "IMPACT_SEVERITY_INFO"
               }
             ],
             "counts": {
-              "processes_created": 4,
-              "files_written": 7,
-              "files_dropped": 29,
+              "processes_created": 7,
+              "files_written": 13,
+              "files_dropped": 31,
               "registry_keys_set": 0,
-              "dns_lookups": 0,
-              "ip_traffic": 0
+              "dns_lookups": 1,
+              "ip_traffic": 1
             },
             "tactics": [
               {
@@ -7470,8 +7738,8 @@
         },
         "kaspersky": {
           "status": "ok",
-          "zone": "Grey",
-          "file_status": "NotCategorized",
+          "zone": "Green",
+          "file_status": "NoThreats",
           "detections": [],
           "flagged": [],
           "type": "zip",
@@ -7498,7 +7766,7 @@
       "release": "pulsedepot-v0.3.1-beta",
       "sha256": "8638d3b65b27a61810cb3a832ad3fcd53450d467ebd23c6d034ba6b7c2b85d8b",
       "size": 31886360,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -7517,11 +7785,29 @@
               "elf",
               "shared-lib",
               "64bits",
-              "self-delete"
+              "self-delete",
+              "detect-debug-environment"
             ],
             "threat": null,
-            "sandboxes": [],
-            "yara": [],
+            "sandboxes": [
+              {
+                "sandbox": "Zenbox Linux",
+                "category": "harmless",
+                "classification": [
+                  "CLEAN"
+                ],
+                "names": [],
+                "confidence": 97
+              }
+            ],
+            "yara": [
+              {
+                "rule": "Windows_API_Function",
+                "ruleset": "Windows_API_Function",
+                "source": "https://github.com/InQuest/yara-rules-vt",
+                "description": "This signature detects the presence of a number of Windows API functionality often seen within embedded executables. When this signature alerts on an executable, it is not an indication of malicious behavior. However, if seen firing in other file types, deeper investigation may be warranted."
+              }
+            ],
             "sigma": {
               "stats": null,
               "rules": []
@@ -7847,11 +8133,11 @@
         },
         "kaspersky": {
           "status": "ok",
-          "zone": "Grey",
-          "file_status": "NotCategorized",
+          "zone": "Green",
+          "file_status": "NoThreats",
           "detections": [],
           "flagged": [],
-          "type": "ELF 64 LE",
+          "type": "elf.64.le",
           "signer": null,
           "first_seen": null,
           "scanned_at": null,
@@ -7875,7 +8161,7 @@
       "release": "pulsedepot-v0.3.1-beta",
       "sha256": "9346be3f7e35d35ad2bf9174892b0bbb5ac6fbd237817a00137988d47a9097ee",
       "size": 2500096,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -7901,7 +8187,8 @@
           "details": {
             "tags": [
               "pedll",
-              "obfuscated"
+              "obfuscated",
+              "detect-debug-environment"
             ],
             "threat": null,
             "sandboxes": [],
@@ -7922,7 +8209,8 @@
           },
           "behaviour": {
             "tags": [
-              "OBFUSCATED"
+              "OBFUSCATED",
+              "DETECT_DEBUG_ENVIRONMENT"
             ],
             "verdicts": [],
             "techniques": [
@@ -8011,20 +8299,20 @@
                 "severity": "IMPACT_SEVERITY_LOW"
               },
               {
-                "name": "enumerate process modules",
-                "severity": null
+                "name": "Tries to detect sandboxes and other dynamic analysis tools (process name or module or function)",
+                "severity": "IMPACT_SEVERITY_LOW"
               },
               {
-                "name": "create or open mutex on Windows",
+                "name": "enumerate process modules",
                 "severity": null
               }
             ],
             "counts": {
-              "processes_created": 2,
-              "files_written": 5,
-              "files_dropped": 0,
-              "registry_keys_set": 0,
-              "dns_lookups": 0,
+              "processes_created": 17,
+              "files_written": 28,
+              "files_dropped": 5,
+              "registry_keys_set": 22,
+              "dns_lookups": 1,
               "ip_traffic": 0
             },
             "tactics": [
@@ -8039,6 +8327,20 @@
                   {
                     "id": "T1574",
                     "name": "Hijack Execution Flow"
+                  }
+                ]
+              },
+              {
+                "id": "TA0003",
+                "name": "Persistence",
+                "techniques": [
+                  {
+                    "id": "T1542",
+                    "name": "Pre-OS Boot"
+                  },
+                  {
+                    "id": "T1542.003",
+                    "name": "Bootkit"
                   }
                 ]
               },
@@ -8075,6 +8377,22 @@
                   {
                     "id": "T1055",
                     "name": "Process Injection"
+                  },
+                  {
+                    "id": "T1542",
+                    "name": "Pre-OS Boot"
+                  },
+                  {
+                    "id": "T1542.003",
+                    "name": "Bootkit"
+                  },
+                  {
+                    "id": "T1218",
+                    "name": "System Binary Proxy Execution"
+                  },
+                  {
+                    "id": "T1218.011",
+                    "name": "Rundll32"
                   }
                 ]
               },
@@ -8101,6 +8419,14 @@
                   {
                     "id": "T1497",
                     "name": "Virtualization/Sandbox Evasion"
+                  },
+                  {
+                    "id": "T1518",
+                    "name": "Software Discovery"
+                  },
+                  {
+                    "id": "T1518.001",
+                    "name": "Security Software Discovery"
                   }
                 ]
               },
@@ -8241,8 +8567,8 @@
         },
         "kaspersky": {
           "status": "ok",
-          "zone": "Grey",
-          "file_status": "NotCategorized",
+          "zone": "Green",
+          "file_status": "NoThreats",
           "detections": [],
           "flagged": [],
           "type": "dll x32",
@@ -8255,12 +8581,12 @@
           "status": "ok",
           "verdict": "no specific threat",
           "threat_score": null,
-          "av_detect": 0,
+          "av_detect": null,
           "family": null,
           "environment": "Windows 10 64 bit",
           "tags": [],
           "flagged": [],
-          "scanned_at": "2026-12-05T17:50:00.000Z",
+          "scanned_at": null,
           "url": "https://hybrid-analysis.com/sample/9346be3f7e35d35ad2bf9174892b0bbb5ac6fbd237817a00137988d47a9097ee"
         },
         "triage": {
@@ -8277,7 +8603,7 @@
       "release": "pulsedepot-v0.3.1-beta",
       "sha256": "e691507dc5219c12c76798b899e33c1873b1fa79a234c42af59c536276927055",
       "size": 2505728,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -8303,14 +8629,36 @@
           "details": {
             "tags": [
               "pedll",
-              "obfuscated"
+              "obfuscated",
+              "detect-debug-environment"
             ],
             "threat": null,
-            "sandboxes": [],
+            "sandboxes": [
+              {
+                "sandbox": "C2AE",
+                "category": "undetected",
+                "classification": [
+                  "UNKNOWN_VERDICT"
+                ],
+                "names": [],
+                "confidence": null
+              }
+            ],
             "yara": [],
             "sigma": {
-              "stats": null,
-              "rules": []
+              "stats": {
+                "critical": 0,
+                "high": 1,
+                "medium": 0,
+                "low": 0
+              },
+              "rules": [
+                {
+                  "title": "Potential System DLL Sideloading From Non System Locations",
+                  "level": "high",
+                  "source": "Sigma Integrated Rule Set (GitHub)"
+                }
+              ]
             },
             "signature": {
               "verified": null,
@@ -8327,7 +8675,9 @@
               "OBFUSCATED",
               "DETECT_DEBUG_ENVIRONMENT"
             ],
-            "verdicts": [],
+            "verdicts": [
+              "UNKNOWN_VERDICT"
+            ],
             "techniques": [
               {
                 "id": "T1033",
@@ -8665,8 +9015,8 @@
         },
         "kaspersky": {
           "status": "ok",
-          "zone": "Grey",
-          "file_status": "NotCategorized",
+          "zone": "Green",
+          "file_status": "NoThreats",
           "detections": [],
           "flagged": [],
           "type": "dll x32",
@@ -8679,12 +9029,12 @@
           "status": "ok",
           "verdict": "no specific threat",
           "threat_score": null,
-          "av_detect": 0,
+          "av_detect": null,
           "family": null,
           "environment": "Windows 10 64 bit",
           "tags": [],
           "flagged": [],
-          "scanned_at": "2026-12-05T17:50:07.000Z",
+          "scanned_at": null,
           "url": "https://hybrid-analysis.com/sample/e691507dc5219c12c76798b899e33c1873b1fa79a234c42af59c536276927055"
         },
         "triage": {
@@ -8701,7 +9051,7 @@
       "release": "pulsedepot-v0.3.1-beta",
       "sha256": "e38c01015697c1925e1102cd7cfb78af974fe0f966d88b9323660a630f97289d",
       "size": 16792472,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -8874,7 +9224,7 @@
               "files_dropped": 41,
               "registry_keys_set": 0,
               "dns_lookups": 0,
-              "ip_traffic": 0
+              "ip_traffic": 1
             },
             "tactics": [
               {
@@ -9122,8 +9472,8 @@
         },
         "kaspersky": {
           "status": "ok",
-          "zone": "Grey",
-          "file_status": "NotCategorized",
+          "zone": "Green",
+          "file_status": "NoThreats",
           "detections": [],
           "flagged": [],
           "type": "zip",
@@ -9150,7 +9500,7 @@
       "release": "pulsedepot-v0.3.1-beta",
       "sha256": "a828c8b979e44ccddf901dbbff008286a2eaa832d6bd3bb85c74c55490d7acf0",
       "size": 25681408,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -9169,10 +9519,31 @@
               "peexe",
               "64bits",
               "detect-debug-environment",
-              "obfuscated"
+              "obfuscated",
+              "checks-user-input",
+              "idle"
             ],
             "threat": null,
-            "sandboxes": [],
+            "sandboxes": [
+              {
+                "sandbox": "C2AE",
+                "category": "undetected",
+                "classification": [
+                  "UNKNOWN_VERDICT"
+                ],
+                "names": [],
+                "confidence": null
+              },
+              {
+                "sandbox": "Zenbox",
+                "category": "harmless",
+                "classification": [
+                  "CLEAN"
+                ],
+                "names": [],
+                "confidence": 98
+              }
+            ],
             "yara": [],
             "sigma": {
               "stats": null,
@@ -9191,9 +9562,14 @@
           "behaviour": {
             "tags": [
               "DETECT_DEBUG_ENVIRONMENT",
-              "OBFUSCATED"
+              "OBFUSCATED",
+              "CHECKS_USER_INPUT",
+              "IDLE"
             ],
-            "verdicts": [],
+            "verdicts": [
+              "UNKNOWN_VERDICT",
+              "CLEAN"
+            ],
             "techniques": [
               {
                 "id": "T1071",
@@ -9282,15 +9658,19 @@
               {
                 "name": "antidebug_setunhandledexceptionfilter",
                 "severity": "IMPACT_SEVERITY_INFO"
+              },
+              {
+                "name": "Submission file is bigger than most known malware samples",
+                "severity": "IMPACT_SEVERITY_INFO"
               }
             ],
             "counts": {
-              "processes_created": 1,
-              "files_written": 0,
+              "processes_created": 4,
+              "files_written": 2,
               "files_dropped": 0,
               "registry_keys_set": 0,
               "dns_lookups": 0,
-              "ip_traffic": 0
+              "ip_traffic": 1
             },
             "tactics": [
               {
@@ -9340,6 +9720,16 @@
                 ]
               },
               {
+                "id": "TA0006",
+                "name": "Credential Access",
+                "techniques": [
+                  {
+                    "id": "T1056",
+                    "name": "Input Capture"
+                  }
+                ]
+              },
+              {
                 "id": "TA0007",
                 "name": "Discovery",
                 "techniques": [
@@ -9350,6 +9740,16 @@
                   {
                     "id": "T1082",
                     "name": "System Information Discovery"
+                  }
+                ]
+              },
+              {
+                "id": "TA0009",
+                "name": "Collection",
+                "techniques": [
+                  {
+                    "id": "T1056",
+                    "name": "Input Capture"
                   }
                 ]
               },
@@ -9500,8 +9900,8 @@
         },
         "kaspersky": {
           "status": "ok",
-          "zone": "Grey",
-          "file_status": "NotCategorized",
+          "zone": "Green",
+          "file_status": "NoThreats",
           "detections": [],
           "flagged": [],
           "type": "exe x64",
@@ -9514,12 +9914,12 @@
           "status": "ok",
           "verdict": "no specific threat",
           "threat_score": null,
-          "av_detect": 0,
+          "av_detect": null,
           "family": null,
           "environment": "Windows 10 64 bit",
           "tags": [],
           "flagged": [],
-          "scanned_at": "2026-12-05T17:50:27.000Z",
+          "scanned_at": null,
           "url": "https://hybrid-analysis.com/sample/a828c8b979e44ccddf901dbbff008286a2eaa832d6bd3bb85c74c55490d7acf0"
         },
         "triage": {
@@ -9536,7 +9936,7 @@
       "release": "pulsedepot-v0.3.1-beta",
       "sha256": "9346be3f7e35d35ad2bf9174892b0bbb5ac6fbd237817a00137988d47a9097ee",
       "size": 2500096,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -9562,7 +9962,8 @@
           "details": {
             "tags": [
               "pedll",
-              "obfuscated"
+              "obfuscated",
+              "detect-debug-environment"
             ],
             "threat": null,
             "sandboxes": [],
@@ -9583,7 +9984,8 @@
           },
           "behaviour": {
             "tags": [
-              "OBFUSCATED"
+              "OBFUSCATED",
+              "DETECT_DEBUG_ENVIRONMENT"
             ],
             "verdicts": [],
             "techniques": [
@@ -9672,20 +10074,20 @@
                 "severity": "IMPACT_SEVERITY_LOW"
               },
               {
-                "name": "enumerate process modules",
-                "severity": null
+                "name": "Tries to detect sandboxes and other dynamic analysis tools (process name or module or function)",
+                "severity": "IMPACT_SEVERITY_LOW"
               },
               {
-                "name": "create or open mutex on Windows",
+                "name": "enumerate process modules",
                 "severity": null
               }
             ],
             "counts": {
-              "processes_created": 2,
-              "files_written": 5,
-              "files_dropped": 0,
-              "registry_keys_set": 0,
-              "dns_lookups": 0,
+              "processes_created": 17,
+              "files_written": 28,
+              "files_dropped": 5,
+              "registry_keys_set": 22,
+              "dns_lookups": 1,
               "ip_traffic": 0
             },
             "tactics": [
@@ -9700,6 +10102,20 @@
                   {
                     "id": "T1574",
                     "name": "Hijack Execution Flow"
+                  }
+                ]
+              },
+              {
+                "id": "TA0003",
+                "name": "Persistence",
+                "techniques": [
+                  {
+                    "id": "T1542",
+                    "name": "Pre-OS Boot"
+                  },
+                  {
+                    "id": "T1542.003",
+                    "name": "Bootkit"
                   }
                 ]
               },
@@ -9736,6 +10152,22 @@
                   {
                     "id": "T1055",
                     "name": "Process Injection"
+                  },
+                  {
+                    "id": "T1542",
+                    "name": "Pre-OS Boot"
+                  },
+                  {
+                    "id": "T1542.003",
+                    "name": "Bootkit"
+                  },
+                  {
+                    "id": "T1218",
+                    "name": "System Binary Proxy Execution"
+                  },
+                  {
+                    "id": "T1218.011",
+                    "name": "Rundll32"
                   }
                 ]
               },
@@ -9762,6 +10194,14 @@
                   {
                     "id": "T1497",
                     "name": "Virtualization/Sandbox Evasion"
+                  },
+                  {
+                    "id": "T1518",
+                    "name": "Software Discovery"
+                  },
+                  {
+                    "id": "T1518.001",
+                    "name": "Security Software Discovery"
                   }
                 ]
               },
@@ -9902,8 +10342,8 @@
         },
         "kaspersky": {
           "status": "ok",
-          "zone": "Grey",
-          "file_status": "NotCategorized",
+          "zone": "Green",
+          "file_status": "NoThreats",
           "detections": [],
           "flagged": [],
           "type": "dll x32",
@@ -9916,12 +10356,12 @@
           "status": "ok",
           "verdict": "no specific threat",
           "threat_score": null,
-          "av_detect": 0,
+          "av_detect": null,
           "family": null,
           "environment": "Windows 10 64 bit",
           "tags": [],
           "flagged": [],
-          "scanned_at": "2026-12-05T17:50:00.000Z",
+          "scanned_at": null,
           "url": "https://hybrid-analysis.com/sample/9346be3f7e35d35ad2bf9174892b0bbb5ac6fbd237817a00137988d47a9097ee"
         },
         "triage": {
@@ -9938,7 +10378,7 @@
       "release": "pulsedepot-v0.3.1-beta",
       "sha256": "e691507dc5219c12c76798b899e33c1873b1fa79a234c42af59c536276927055",
       "size": 2505728,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -9964,14 +10404,36 @@
           "details": {
             "tags": [
               "pedll",
-              "obfuscated"
+              "obfuscated",
+              "detect-debug-environment"
             ],
             "threat": null,
-            "sandboxes": [],
+            "sandboxes": [
+              {
+                "sandbox": "C2AE",
+                "category": "undetected",
+                "classification": [
+                  "UNKNOWN_VERDICT"
+                ],
+                "names": [],
+                "confidence": null
+              }
+            ],
             "yara": [],
             "sigma": {
-              "stats": null,
-              "rules": []
+              "stats": {
+                "critical": 0,
+                "high": 1,
+                "medium": 0,
+                "low": 0
+              },
+              "rules": [
+                {
+                  "title": "Potential System DLL Sideloading From Non System Locations",
+                  "level": "high",
+                  "source": "Sigma Integrated Rule Set (GitHub)"
+                }
+              ]
             },
             "signature": {
               "verified": null,
@@ -9988,7 +10450,9 @@
               "OBFUSCATED",
               "DETECT_DEBUG_ENVIRONMENT"
             ],
-            "verdicts": [],
+            "verdicts": [
+              "UNKNOWN_VERDICT"
+            ],
             "techniques": [
               {
                 "id": "T1033",
@@ -10326,8 +10790,8 @@
         },
         "kaspersky": {
           "status": "ok",
-          "zone": "Grey",
-          "file_status": "NotCategorized",
+          "zone": "Green",
+          "file_status": "NoThreats",
           "detections": [],
           "flagged": [],
           "type": "dll x32",
@@ -10340,12 +10804,12 @@
           "status": "ok",
           "verdict": "no specific threat",
           "threat_score": null,
-          "av_detect": 0,
+          "av_detect": null,
           "family": null,
           "environment": "Windows 10 64 bit",
           "tags": [],
           "flagged": [],
-          "scanned_at": "2026-12-05T17:50:07.000Z",
+          "scanned_at": null,
           "url": "https://hybrid-analysis.com/sample/e691507dc5219c12c76798b899e33c1873b1fa79a234c42af59c536276927055"
         },
         "triage": {
@@ -10362,7 +10826,7 @@
       "release": "pulsedepot-v0.2.0-beta",
       "sha256": "a6c2a46f380dd86452250502dafb0de63ddd64834938dbd75bac7c430f9982cb",
       "size": 17698487,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -10804,24 +11268,33 @@
       "release": "pulsedepot-v0.2.0-beta",
       "sha256": "f95050d74ba2bb0601316bdead2ad66f3fdefa2a48c45d090ee67fcbbc002007",
       "size": 2100224,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
           "stats": {
-            "malicious": 0,
+            "malicious": 1,
             "suspicious": 0,
-            "undetected": 67,
+            "undetected": 54,
             "harmless": 0,
             "type-unsupported": 4
           },
-          "flagged": [],
-          "scanned_at": "2026-11-30T02:15:10.000Z",
+          "flagged": [
+            {
+              "engine": "Skyhigh",
+              "category": "malicious",
+              "result": "BehavesLike.Win32.Injector.vh",
+              "heuristic": false,
+              "engine_version": "v2021.2.0+4045",
+              "engine_update": "2026-12-02"
+            }
+          ],
+          "scanned_at": "2026-12-03T01:35:24.000Z",
           "url": "https://www.virustotal.com/gui/file/f95050d74ba2bb0601316bdead2ad66f3fdefa2a48c45d090ee67fcbbc002007",
           "details": {
             "tags": [
-              "pedll",
               "detect-debug-environment",
+              "pedll",
               "obfuscated"
             ],
             "threat": null,
@@ -11249,7 +11722,7 @@
       "release": "pulsedepot-v0.2.0-beta",
       "sha256": "d9d383fdaf28fb8b13747fe646376d751764bc3e6778b8f29d6094cc934625df",
       "size": 2103808,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -11719,7 +12192,7 @@
       "release": "pulsedepot-v0.2.0-beta",
       "sha256": "8518ff355a10d02aea34db86a052401eab73ed0a44729ee889ca6db8e53586a1",
       "size": 29301952,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -12140,7 +12613,7 @@
       "release": "pulsedepot-v0.2.0-beta",
       "sha256": "1fbcf30bc58d8b6b9cc6dba75b7878d9ab770b547e72accf6f25864220fa363f",
       "size": 15801561,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -12669,24 +13142,33 @@
       "release": "pulsedepot-v0.2.0-beta",
       "sha256": "f95050d74ba2bb0601316bdead2ad66f3fdefa2a48c45d090ee67fcbbc002007",
       "size": 2100224,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
           "stats": {
-            "malicious": 0,
+            "malicious": 1,
             "suspicious": 0,
-            "undetected": 67,
+            "undetected": 54,
             "harmless": 0,
             "type-unsupported": 4
           },
-          "flagged": [],
-          "scanned_at": "2026-11-30T02:15:10.000Z",
+          "flagged": [
+            {
+              "engine": "Skyhigh",
+              "category": "malicious",
+              "result": "BehavesLike.Win32.Injector.vh",
+              "heuristic": false,
+              "engine_version": "v2021.2.0+4045",
+              "engine_update": "2026-12-02"
+            }
+          ],
+          "scanned_at": "2026-12-03T01:35:24.000Z",
           "url": "https://www.virustotal.com/gui/file/f95050d74ba2bb0601316bdead2ad66f3fdefa2a48c45d090ee67fcbbc002007",
           "details": {
             "tags": [
-              "pedll",
               "detect-debug-environment",
+              "pedll",
               "obfuscated"
             ],
             "threat": null,
@@ -13114,7 +13596,7 @@
       "release": "pulsedepot-v0.2.0-beta",
       "sha256": "d9d383fdaf28fb8b13747fe646376d751764bc3e6778b8f29d6094cc934625df",
       "size": 2103808,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -13584,7 +14066,7 @@
       "release": "pulsedepot-v0.2.0-beta",
       "sha256": "1f07e28288f313d6bd5d498f4a13e2bb57671bf2c1cf61983ac1bccbea2852de",
       "size": 24146432,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -14030,7 +14512,7 @@
       "release": "crux-v0.1.1",
       "sha256": "8dbeae74227ef147463a3d3c843e3f0143b8cf4a8d35e07ca897d638ca8c5301",
       "size": 2035904,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -14371,36 +14853,19 @@
       "release": "crux-v0.1.1",
       "sha256": "e8c2a34c887ad00bc685246afeae1bdd30141dc99ea8b1cec9bdf84ed4d96ce5",
       "size": 2031616,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
           "stats": {
-            "malicious": 2,
+            "malicious": 0,
             "suspicious": 0,
-            "undetected": 69,
+            "undetected": 38,
             "harmless": 0,
-            "type-unsupported": 3
+            "type-unsupported": 4
           },
-          "flagged": [
-            {
-              "engine": "Bkav",
-              "category": "malicious",
-              "result": "W32.Malware.4EED4C80",
-              "heuristic": false,
-              "engine_version": "8.2.40(8338)",
-              "engine_update": "2026-11-21"
-            },
-            {
-              "engine": "Skyhigh",
-              "category": "malicious",
-              "result": "BehavesLike.Win32.Injector.th",
-              "heuristic": false,
-              "engine_version": "v2021.2.0+4045",
-              "engine_update": "2026-11-22"
-            }
-          ],
-          "scanned_at": "2026-11-23T01:23:44.000Z",
+          "flagged": [],
+          "scanned_at": "2026-12-01T01:31:06.000Z",
           "url": "https://www.virustotal.com/gui/file/e8c2a34c887ad00bc685246afeae1bdd30141dc99ea8b1cec9bdf84ed4d96ce5",
           "details": {
             "tags": [
@@ -14612,14 +15077,14 @@
       "release": "crux-v0.1.1",
       "sha256": "f658e63eed332307a160b6d8ba631b65fb4fc3a106472b4ecde0309f87ac3ff6",
       "size": 2035200,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
           "stats": {
             "malicious": 2,
             "suspicious": 0,
-            "undetected": 66,
+            "undetected": 64,
             "harmless": 0,
             "type-unsupported": 4
           },
@@ -14630,7 +15095,7 @@
               "result": "W32.Malware.755CB111",
               "heuristic": false,
               "engine_version": "8.2.40(8338)",
-              "engine_update": "2026-11-28"
+              "engine_update": "2026-12-05"
             },
             {
               "engine": "Skyhigh",
@@ -14638,10 +15103,10 @@
               "result": "BehavesLike.Win32.Injector.th",
               "heuristic": false,
               "engine_version": "v2021.2.0+4045",
-              "engine_update": "2026-11-28"
+              "engine_update": "2026-12-05"
             }
           ],
-          "scanned_at": "2026-11-28T08:40:15.000Z",
+          "scanned_at": "2026-12-05T02:37:55.000Z",
           "url": "https://www.virustotal.com/gui/file/f658e63eed332307a160b6d8ba631b65fb4fc3a106472b4ecde0309f87ac3ff6",
           "details": {
             "tags": [
@@ -14976,7 +15441,7 @@
       "release": "accessories-with-stats-v0.1.0",
       "sha256": "a940057d6e07b097789e728554590558ad749a39a3cb842d316d8d81bb20cbd1",
       "size": 1630361,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -15151,7 +15616,7 @@
       "release": "accessorize-v0.1.0",
       "sha256": "d051ca559f09cf41b9aed7fbc87783d3a90e2f03d070cea92c7b46740c9bc8e3",
       "size": 2879287,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -15326,7 +15791,7 @@
       "release": "accessorize-xiii2-v0.1.0",
       "sha256": "b2af45001e60465877b24388065fb0a3609962c57a23130717e422e808e53c58",
       "size": 4342216,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -15509,7 +15974,7 @@
       "release": "crystal-clear-v0.1.2",
       "sha256": "636e9a398b4fabe41c9f12d525ee352571ac3b26bd3f7049afa5e67026efae3d",
       "size": 828354,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -15656,8 +16121,8 @@
         },
         "kaspersky": {
           "status": "ok",
-          "zone": "Grey",
-          "file_status": "NotCategorized",
+          "zone": "Green",
+          "file_status": "NoThreats",
           "detections": [],
           "flagged": [],
           "type": "unknown",
@@ -15684,7 +16149,7 @@
       "release": "crystal-clear-v0.1.0",
       "sha256": "a6f4cd1c98b58b9c16ba7aa329c79eed3da7f28c87955edfaca593845017ae3a",
       "size": 2714047,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -15859,7 +16324,7 @@
       "release": "drop-changes-v0.1.0",
       "sha256": "42fa67d03bca6fa375594644b34c0b1e9f824f19d1bff2938d3c49ae1105b74e",
       "size": 2817497,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -16034,7 +16499,7 @@
       "release": "hard-mode-v0.1.0",
       "sha256": "cdc54f964e5115bd69c63e1956e54fa5535232c824bc1a8a0ee2da5026799441",
       "size": 2688430,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -16209,7 +16674,7 @@
       "release": "honey-i-shrunk-the-hud-v0.1.0",
       "sha256": "8884b9aaa400c45c232e3c851b8cb092f2435476b405ec52550c90dde21b1cad",
       "size": 2708647,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -16384,7 +16849,7 @@
       "release": "honey-i-shrunk-the-hud-xiii2-v0.2.0",
       "sha256": "e23d43176767c191e8d97d4d5df3cdeb557da0605f2f3da5c048f95bce4f0ad8",
       "size": 4330066,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -16559,7 +17024,7 @@
       "release": "loot-your-way-v0.2.0",
       "sha256": "b6ffbf4dc26b911872e3fa994d3dab398d89ddab048bd81b4c6a29118502e74b",
       "size": 2856059,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -16742,7 +17207,7 @@
       "release": "loot-your-way-lr-v0.2.0",
       "sha256": "e28cbdae7b413ffe43c3cd7b3c9ea0a5517193c940e1882a0443bf84aadb8da7",
       "size": 5884909,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -16917,7 +17382,7 @@
       "release": "loot-your-way-xiii2-v0.2.0",
       "sha256": "e6042952dc4b2e7d8b81d7093b202c6699e63ef473cd989c72a07ec01e45e709",
       "size": 4441579,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -17092,7 +17557,7 @@
       "release": "mod-settings-v0.1.0",
       "sha256": "d7649080a9cdc382d5686db9686f8e3e3a74b527c9062cc019afce0bd690e21e",
       "size": 2701837,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -17267,7 +17732,7 @@
       "release": "no-post-battle-heal-v0.2.0",
       "sha256": "85d284346757a3cf2c11744e40e9e6b09896d4897bc357d29346473217cf8b14",
       "size": 2812294,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -17442,7 +17907,7 @@
       "release": "pain-your-way-v0.2.0",
       "sha256": "5cf148049eaa0c638aa637f985713f4e9f9d7811f47595f0d8523fa11033953a",
       "size": 2735441,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -17617,7 +18082,7 @@
       "release": "pain-your-way-lr-v0.2.0",
       "sha256": "597f3d9dee06fa20208ba5545ed84d946c680b1195115a415f89397e48d3ae2d",
       "size": 5855700,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -17792,7 +18257,7 @@
       "release": "pain-your-way-xiii2-v0.2.0",
       "sha256": "060a87b536debbce26eb09e75d2fa086f92297ef12a9812556d9b3f63547ba42",
       "size": 4379458,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -17967,7 +18432,7 @@
       "release": "paradigm-tuning-v0.2.0",
       "sha256": "ebf1e82334ef9cbd56c99e416f4519ddc2932c3a4e3019f7adcf4c828efa733a",
       "size": 2773865,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -18142,7 +18607,7 @@
       "release": "seventh-ark-v0.1.0",
       "sha256": "530c5fe784986e1d8f657e4b84c2fc92285f3325d5e2212bd807b4316b9de9e4",
       "size": 2344388,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -18325,7 +18790,7 @@
       "release": "strike-a-pose-v0.2.1",
       "sha256": "63ba0dcac1cd27a63ebc8f69493bee46d1bf36b6632f02975d519942a36d193b",
       "size": 1012729,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -18472,8 +18937,8 @@
         },
         "kaspersky": {
           "status": "ok",
-          "zone": "Grey",
-          "file_status": "NotCategorized",
+          "zone": "Green",
+          "file_status": "NoThreats",
           "detections": [],
           "flagged": [],
           "type": "unknown",
@@ -18500,7 +18965,7 @@
       "release": "strike-a-pose-v0.2.1",
       "sha256": "365bd2025c0f85b2aa38188598b06d7e4c5e2176c176290f8877802a119e2a4b",
       "size": 1012729,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -18647,8 +19112,8 @@
         },
         "kaspersky": {
           "status": "ok",
-          "zone": "Grey",
-          "file_status": "NotCategorized",
+          "zone": "Green",
+          "file_status": "NoThreats",
           "detections": [],
           "flagged": [],
           "type": "unknown",
@@ -18675,7 +19140,7 @@
       "release": "strike-a-pose-v0.2.1",
       "sha256": "4e985de6125c1617fce3a2c1a9f3dc8274983cb19dc4b6884f414fd931576b68",
       "size": 1012729,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -18822,8 +19287,8 @@
         },
         "kaspersky": {
           "status": "ok",
-          "zone": "Grey",
-          "file_status": "NotCategorized",
+          "zone": "Green",
+          "file_status": "NoThreats",
           "detections": [],
           "flagged": [],
           "type": "unknown",
@@ -18836,12 +19301,12 @@
           "status": "ok",
           "verdict": "no specific threat",
           "threat_score": null,
-          "av_detect": 0,
+          "av_detect": null,
           "family": null,
           "environment": "Windows 10 64 bit",
           "tags": [],
           "flagged": [],
-          "scanned_at": "2026-12-05T23:24:13.000Z",
+          "scanned_at": null,
           "url": "https://hybrid-analysis.com/sample/4e985de6125c1617fce3a2c1a9f3dc8274983cb19dc4b6884f414fd931576b68"
         },
         "triage": {
@@ -18858,7 +19323,7 @@
       "release": "strike-a-pose-v0.1.0",
       "sha256": "bcc7bfdca85aa2fcc5722d06e75e39ef532c4dfbf9ca8223afb45b36ee033f34",
       "size": 1292431,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -19033,7 +19498,7 @@
       "release": "xiii2-ui-scale-v0.1.0",
       "sha256": "5bfb599e2d83a652e405a092ef88665491508bf88ed53de93a3352443eac44ae",
       "size": 1081192,
-      "scanned_at": "2026-12-05T23:27:24.959Z",
+      "scanned_at": "2026-12-07T16:41:06.426Z",
       "scans": {
         "virustotal": {
           "status": "ok",
