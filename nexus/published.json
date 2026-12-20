@@ -1,6 +1,18 @@
 {
+  "accessorize": [
+    "0.1.2"
+  ],
   "crystal-clear": [
     "0.1.2"
+  ],
+  "honey-i-shrunk-the-hud": [
+    "0.2.6"
+  ],
+  "loot-your-way": [
+    "0.2.5"
+  ],
+  "pain-your-way": [
+    "0.2.3"
   ],
   "paradigm-tuning": [
     "0.2.1"
