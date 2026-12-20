@@ -38,13 +38,15 @@ Loot Your Way is set for each save slot, and it is **off** until you turn it on 
 Choose what FINAL FANTASY XIII-2 gives you after battles and from treasure:
 
 - **Drop chances**: keep the game's chances, add a bonus to them, or set a fixed chance for common and rare drops;
-- **Drop quantities**: how many items a common or rare drop gives;
+- **Drop quantities**: how many items a common or rare drop gives, plus a **Quantities by item type** page (consumables, organic components, mechanical components, valuables, infusion materials, weapons and accessories, adornments and casino items);
 - **Monster crystals**: the chance that a defeated enemy leaves its crystal;
 - **Battle item**: the chance and quantity of a battle's own item;
 - **Battle rewards**: Crystarium Points (CP) and gil, each with its own rate (0–1000%);
 - **Drop-up abilities**: how strong their effect is;
-- **Treasure boxes**: item quantities from treasure;
-- **Item stack cap**: how many of one item you can carry (99 to 999).
+- **Treasure boxes**: item quantities from treasure, plus **Treasure multipliers by item type**;
+- **Reward display**: reward name colors (*Native*, *Rare gold*, *Item type*, or *Item type + rare gold*) and rare drop `[R]` markers on the battle results screen;
+- **Item stack cap**: how many of one item you can carry (99 to 999);
+- **PulseDepot settings & presets**: edit per-save or new-game settings with the game closed in PulseDepot 0.3.1-beta+, or load one of five built-in presets (*Generous*, *Plentiful*, *Guaranteed drops*, *Rebalance*, *Rebalance · Nightmare*).
 
 Loot Your Way is set for each save slot.
 
@@ -55,9 +57,11 @@ Loot Your Way is set for each save slot.
 Choose what LIGHTNING RETURNS: FINAL FANTASY XIII gives you after battles and from treasure:
 
 - **Drop chances**: keep the game's chances, add a **Drop chance bonus** (0–900%), or set a **Fixed drop chance** (0–100%) for every drop an enemy has.
-- **Drop quantities**: a fixed **Drop quantity** for every drop (0 keeps the game's count), or a **Drop quantity multiplier** (10–1000%). Key items always keep their count.
-- **Treasure boxes**: **Modify treasure quantities** with an optional **Base item quantity** (0 keeps the game's count) and an **All treasure items** multiplier (10–1000%). Gil and key items stay unchanged.
+- **Drop quantities**: a fixed **Drop quantity** for every drop (0 keeps the game's count), a **Drop quantity multiplier** (10–1000%), or **Quantities by item type** (consumables, components, materials and equipment). Key items and abilities always keep their count.
+- **Treasure boxes**: **Modify treasure quantities** with an optional **Base item quantity** (0 keeps the game's count), an **All treasure items** multiplier (10–1000%), and **Treasure multipliers by item type**. Gil and key items stay unchanged.
+- **Reward display**: reward name colors (*Native* or *Item type*) on the battle results screen.
 - **Item stack cap**: how many of one item you can carry, from 99 (the game's limit) up to 999 (under **Advanced**).
+- **PulseDepot settings & presets**: edit per-save or new-game settings with the game closed in PulseDepot 0.3.1-beta+, or load one of five built-in presets (*Generous*, *Plentiful*, *Guaranteed drops*, *Rebalance*, *Rebalance · Nightmare*).
 
 Loot Your Way is set for each save slot.
 
@@ -87,6 +91,7 @@ Loot Your Way is set for each save slot.
   - an [R] marker for rare drops;
   - name colours by rarity or item type.
 - **Item limit.** The normal game lets you carry 99 of each item. With the mod on, the limit is 999 by default, and you can set it from 99 to 9999 (Advanced group).
+- **PulseDepot settings & presets.** With PulseDepot 0.3.1-beta or newer, edit per-save or new-game settings with the game closed or load one of five built-in presets (*Generous*, *Plentiful*, *Guaranteed drops*, *Rebalance*, *Rebalance · Nightmare*).
 - **Languages.** Menu texts in all eleven game languages.
 
 </ForGame>
@@ -96,7 +101,7 @@ Loot Your Way is set for each save slot.
 <ForGame game="xiii">
 
 - FINAL FANTASY XIII, Steam version, on Windows or on Linux (Proton).
-- **PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.
+- **PulseDepot** (0.2.1-beta or newer; 0.3.1-beta or newer for offline settings and presets), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.
 
 </ForGame>
 
@@ -104,14 +109,14 @@ Loot Your Way is set for each save slot.
 
 - FINAL FANTASY XIII-2, Steam version, on Windows or on Linux (Proton).
 - The Microsoft Store version is experimental and not tested yet.
-- **PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.
+- **PulseDepot** (0.2.1-beta or newer; 0.3.1-beta or newer for offline settings and presets), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.
 
 </ForGame>
 
 <ForGame game="lr">
 
 - LIGHTNING RETURNS: FINAL FANTASY XIII, Steam version, on Windows or on Linux (Proton).
-- **PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.
+- **PulseDepot** (0.2.1-beta or newer; 0.3.1-beta or newer for offline settings and presets), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.
 
 </ForGame>
 
@@ -121,7 +126,7 @@ Loot Your Way is set for each save slot.
 
 <Steps>
 
-1. Download `xiii-loot-your-way-0.2.0.cws`.
+1. Download `xiii-loot-your-way-0.2.5.cws`.
 2. In PulseDepot, choose **Add mod…** and add the file.
 3. Choose **Apply changes**.
 4. Start the game from Steam as usual.
@@ -136,7 +141,7 @@ Previously named Drop Changes (version 0.1.0). If that version is installed, rem
 
 <Steps>
 
-1. Download `xiii2-loot-your-way-0.2.0.cws`.
+1. Download `xiii2-loot-your-way-0.2.5.cws`.
 2. In PulseDepot, select FINAL FANTASY XIII-2. Choose **Add mod…** and add the file.
 3. Choose **Apply changes**.
 4. Start the game as usual.
@@ -149,7 +154,7 @@ Previously named Drop Changes (version 0.1.0). If that version is installed, rem
 
 <Steps>
 
-1. Download `lr-loot-your-way-0.2.0.cws`.
+1. Download `lr-loot-your-way-0.2.5.cws`.
 2. In PulseDepot, select LIGHTNING RETURNS: FINAL FANTASY XIII. Choose **Add mod…** and add the file.
 3. Choose **Apply changes**.
 4. Start the game as usual.
@@ -160,7 +165,7 @@ Previously named Drop Changes (version 0.1.0). If that version is installed, rem
 
 ## Settings
 
-Open **Configuration → Mod Settings → Loot Your Way**.
+Open **Configuration → Mod Settings → Loot Your Way** in the game, or open Loot Your Way's settings page in **PulseDepot** (0.3.1-beta or newer) with the game closed to edit per-save or new-game settings and apply built-in presets (**Generous**, **Plentiful**, **Guaranteed drops**, **Rebalance**, **Rebalance · Nightmare**).
 
 <ForGame game="xiii">
 

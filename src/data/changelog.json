@@ -452,6 +452,40 @@
     "games": [
       "xiii"
     ],
+    "version": "0.1.2",
+    "stage": "release",
+    "date": "2026-12-05",
+    "title": "PulseDepot settings and presets",
+    "items": [
+      "Crystal Clear's settings can be changed in PulseDepot with the game closed; they apply to every save. Requires PulseDepot 0.3.1-beta or newer (older PulseDepot builds install and run the mod as before, and the in-game Mod Settings menu is unchanged).",
+      "Three presets on Crystal Clear's settings page in PulseDepot: Soft, Balanced and Crisp."
+    ],
+    "id": "crystal-clear-0.1.2"
+  },
+  {
+    "product": "crystal-clear",
+    "name": "Crystal Clear",
+    "kind": "mod",
+    "games": [
+      "xiii"
+    ],
+    "version": "0.1.1",
+    "stage": "release",
+    "date": "2026-11-02",
+    "title": "Record-level edits",
+    "items": [
+      "Crystal Clear's changes to game files now install as changes to individual records, so it works on game files that differ from the originals as long as those records exist.",
+      "Requires PulseDepot 0.2.1 or newer."
+    ],
+    "id": "crystal-clear-0.1.1"
+  },
+  {
+    "product": "crystal-clear",
+    "name": "Crystal Clear",
+    "kind": "mod",
+    "games": [
+      "xiii"
+    ],
     "version": "0.1.0",
     "stage": "release",
     "date": "2026-11-01",
@@ -473,6 +507,42 @@
     "games": [
       "xiii"
     ],
+    "version": "0.2.5",
+    "stage": "release",
+    "date": "2026-12-05",
+    "title": "PulseDepot settings, presets and quieter logs",
+    "items": [
+      "The HUD size can be changed in PulseDepot with the game closed; it applies to every save. Requires PulseDepot 0.3.1-beta or newer (older PulseDepot builds install and run the mod as before, and the in-game Mod Settings menu is unchanged).",
+      "Three presets on the mod's settings page in PulseDepot: Compact (80%), Original (100%) and Large (125%).",
+      "The Crux log no longer fills up with routine per-hook load lines or Verbose logging details unless Crux's log detail is set to Debug; start-up lines, warnings and errors stay as before.",
+      "Packaged under the unified 0.2.5 release alongside the FINAL FANTASY XIII-2 build."
+    ],
+    "id": "honey-i-shrunk-the-hud-0.2.5"
+  },
+  {
+    "product": "honey-i-shrunk-the-hud",
+    "name": "Honey, I Shrunk the HUD",
+    "kind": "mod",
+    "games": [
+      "xiii"
+    ],
+    "version": "0.1.1",
+    "stage": "release",
+    "date": "2026-11-02",
+    "title": "Record-level edits",
+    "items": [
+      "Changes to game files now install as changes to individual records, so it works on game files that differ from the originals as long as those records exist.",
+      "Requires PulseDepot 0.2.1 or newer."
+    ],
+    "id": "honey-i-shrunk-the-hud-0.1.1"
+  },
+  {
+    "product": "honey-i-shrunk-the-hud",
+    "name": "Honey, I Shrunk the HUD",
+    "kind": "mod",
+    "games": [
+      "xiii"
+    ],
     "version": "0.1.0",
     "stage": "release",
     "date": "2026-11-01",
@@ -484,6 +554,93 @@
       "Works with Strike a Pose."
     ],
     "id": "honey-i-shrunk-the-hud-0.1.0"
+  },
+  {
+    "product": "honey-i-shrunk-the-hud-xiii2",
+    "name": "XIII-2 — Honey, I Shrunk the HUD",
+    "kind": "mod",
+    "games": [
+      "xiii2"
+    ],
+    "version": "0.2.5",
+    "stage": "release",
+    "date": "2026-12-05",
+    "title": "Live Trigger anchoring, indicator orb and quieter logs",
+    "items": [
+      "Live Trigger choices now shrink toward the bottom of the screen so their bottom edge stays where the game shows it instead of floating toward the middle.",
+      "The glowing orb next to the event and puzzle indicator follows the indicator's size and position where the game allows it (not tested in game yet).",
+      "Routine settings reload lines are now written only when Crux's log detail is set to Debug; start-up lines, warnings and errors stay as before."
+    ],
+    "id": "honey-i-shrunk-the-hud-xiii2-0.2.5"
+  },
+  {
+    "product": "honey-i-shrunk-the-hud-xiii2",
+    "name": "XIII-2 — Honey, I Shrunk the HUD",
+    "kind": "mod",
+    "games": [
+      "xiii2"
+    ],
+    "version": "0.2.4",
+    "stage": "release",
+    "date": "2026-11-08",
+    "title": "Notices, Live Trigger and interact prompts",
+    "items": [
+      "The Item Acquired notice, Live Trigger menu and interact prompts now scale too: with Battle HUD Scale during battle, otherwise with Field HUD Scale, staying centred where the game shows them."
+    ],
+    "id": "honey-i-shrunk-the-hud-xiii2-0.2.4"
+  },
+  {
+    "product": "honey-i-shrunk-the-hud-xiii2",
+    "name": "XIII-2 — Honey, I Shrunk the HUD",
+    "kind": "mod",
+    "games": [
+      "xiii2"
+    ],
+    "version": "0.2.3",
+    "stage": "release",
+    "date": "2026-11-08",
+    "title": "Battle banners, indicators and corner anchoring",
+    "items": [
+      "Fixed: the help bar at the top of the screen now actually shrinks in battle.",
+      "Ability names above characters and enemies and the Paradigm Shift banner now shrink with Battle HUD Scale.",
+      "The event and puzzle indicator (top left) and the Now Loading indicator scale with Battle HUD Scale during battle and Field HUD Scale otherwise.",
+      "The enemy name and stagger plate keeps its distance to the screen edge and stays on screen above 100%; party HP stays anchored bottom-right and the ATB bar and round command emblem stay anchored bottom-left."
+    ],
+    "id": "honey-i-shrunk-the-hud-xiii2-0.2.3"
+  },
+  {
+    "product": "honey-i-shrunk-the-hud-xiii2",
+    "name": "XIII-2 — Honey, I Shrunk the HUD",
+    "kind": "mod",
+    "games": [
+      "xiii2"
+    ],
+    "version": "0.2.2",
+    "stage": "release",
+    "date": "2026-11-07",
+    "title": "Battle help bar and lower CPU use",
+    "items": [
+      "The help bar at the top of the screen scales with Battle HUD Scale during battles while keeping its normal size outside battle.",
+      "Uses less CPU per frame."
+    ],
+    "id": "honey-i-shrunk-the-hud-xiii2-0.2.2"
+  },
+  {
+    "product": "honey-i-shrunk-the-hud-xiii2",
+    "name": "XIII-2 — Honey, I Shrunk the HUD",
+    "kind": "mod",
+    "games": [
+      "xiii2"
+    ],
+    "version": "0.2.1",
+    "stage": "release",
+    "date": "2026-11-02",
+    "title": "Record-level edits",
+    "items": [
+      "Changes to game files now install as changes to individual records, so it works on game files that differ from the originals as long as those records exist.",
+      "Requires PulseDepot 0.2.1 or newer."
+    ],
+    "id": "honey-i-shrunk-the-hud-xiii2-0.2.1"
   },
   {
     "product": "honey-i-shrunk-the-hud-xiii2",
@@ -523,6 +680,40 @@
       "Mod Settings page."
     ],
     "id": "honey-i-shrunk-the-hud-xiii2-0.1.0"
+  },
+  {
+    "product": "loot-your-way",
+    "name": "XIII — Loot Your Way",
+    "kind": "mod",
+    "games": [
+      "xiii"
+    ],
+    "version": "0.2.5",
+    "stage": "release",
+    "date": "2026-12-05",
+    "title": "PulseDepot settings and presets",
+    "items": [
+      "Loot Your Way's settings can be changed in PulseDepot with the game closed, for one save or for new games. Requires PulseDepot 0.3.1-beta or newer (older PulseDepot builds install and play as before, and the in-game Mod Settings menu is unchanged).",
+      "Five presets on Loot Your Way's settings page in PulseDepot: Generous, Plentiful, Guaranteed drops, Rebalance and Rebalance · Nightmare. Rebalance also makes enemies tougher when Pain Your Way is installed; Rebalance · Nightmare requires Pain Your Way."
+    ],
+    "id": "loot-your-way-0.2.5"
+  },
+  {
+    "product": "loot-your-way",
+    "name": "XIII — Loot Your Way",
+    "kind": "mod",
+    "games": [
+      "xiii"
+    ],
+    "version": "0.2.1",
+    "stage": "release",
+    "date": "2026-11-02",
+    "title": "Record-level edits",
+    "items": [
+      "Loot Your Way's changes to game files now install as changes to individual records, so it works on game files that differ from the originals as long as those records exist.",
+      "Requires PulseDepot 0.2.1 or newer."
+    ],
+    "id": "loot-your-way-0.2.1"
   },
   {
     "product": "loot-your-way",
@@ -574,6 +765,88 @@
     "games": [
       "lr"
     ],
+    "version": "0.2.5",
+    "stage": "release",
+    "date": "2026-12-05",
+    "title": "PulseDepot settings and presets",
+    "items": [
+      "Loot Your Way's settings can be changed in PulseDepot with the game closed, for one save or for new games. Requires PulseDepot 0.3.1-beta or newer.",
+      "Five presets on Loot Your Way's settings page in PulseDepot: Generous, Plentiful, Guaranteed drops, Rebalance and Rebalance · Nightmare."
+    ],
+    "id": "loot-your-way-lr-0.2.5"
+  },
+  {
+    "product": "loot-your-way-lr",
+    "name": "LIGHTNING RETURNS — Loot Your Way",
+    "kind": "mod",
+    "games": [
+      "lr"
+    ],
+    "version": "0.2.4",
+    "stage": "release",
+    "date": "2026-11-08",
+    "title": "Per-type quantities, treasure multipliers and 255 cap fix",
+    "items": [
+      "Added Quantities by item type for consumable items, components, materials and equipment (weapons, shields, garbs, accessories and adornments), plus Treasure multipliers by item type. Key items and abilities always keep their count.",
+      "Fixed: when many copies of one item add up on the results screen, the count now caps at 255 instead of wrapping back to 0."
+    ],
+    "id": "loot-your-way-lr-0.2.4"
+  },
+  {
+    "product": "loot-your-way-lr",
+    "name": "LIGHTNING RETURNS — Loot Your Way",
+    "kind": "mod",
+    "games": [
+      "lr"
+    ],
+    "version": "0.2.3",
+    "stage": "release",
+    "date": "2026-11-08",
+    "title": "Reward display options",
+    "items": [
+      "Added a Reward display page for the battle results screen with Reward name colors (Native or Item type). Abilities keep the game's own colors."
+    ],
+    "id": "loot-your-way-lr-0.2.3"
+  },
+  {
+    "product": "loot-your-way-lr",
+    "name": "LIGHTNING RETURNS — Loot Your Way",
+    "kind": "mod",
+    "games": [
+      "lr"
+    ],
+    "version": "0.2.2",
+    "stage": "release",
+    "date": "2026-11-07",
+    "title": "Windows relocation fix",
+    "items": [
+      "Fixed: Loot Your Way now loads on Windows when LIGHTNING RETURNS is relocated to a different base address."
+    ],
+    "id": "loot-your-way-lr-0.2.2"
+  },
+  {
+    "product": "loot-your-way-lr",
+    "name": "LIGHTNING RETURNS — Loot Your Way",
+    "kind": "mod",
+    "games": [
+      "lr"
+    ],
+    "version": "0.2.1",
+    "stage": "release",
+    "date": "2026-11-02",
+    "title": "Record-level edits",
+    "items": [
+      "Changes to game files now install as changes to individual records. Requires PulseDepot 0.2.1 or newer."
+    ],
+    "id": "loot-your-way-lr-0.2.1"
+  },
+  {
+    "product": "loot-your-way-lr",
+    "name": "LIGHTNING RETURNS — Loot Your Way",
+    "kind": "mod",
+    "games": [
+      "lr"
+    ],
     "version": "0.2.0",
     "stage": "release",
     "date": "2026-11-01",
@@ -583,6 +856,89 @@
       "Works on LIGHTNING RETURNS: FINAL FANTASY XIII."
     ],
     "id": "loot-your-way-lr-0.2.0"
+  },
+  {
+    "product": "loot-your-way-xiii2",
+    "name": "XIII-2 — Loot Your Way",
+    "kind": "mod",
+    "games": [
+      "xiii2"
+    ],
+    "version": "0.2.5",
+    "stage": "release",
+    "date": "2026-12-05",
+    "title": "PulseDepot settings and presets",
+    "items": [
+      "Loot Your Way's settings can be changed in PulseDepot with the game closed, for one save or for new games. Requires PulseDepot 0.3.1-beta or newer.",
+      "Five presets on Loot Your Way's settings page in PulseDepot: Generous, Plentiful, Guaranteed drops, Rebalance and Rebalance · Nightmare."
+    ],
+    "id": "loot-your-way-xiii2-0.2.5"
+  },
+  {
+    "product": "loot-your-way-xiii2",
+    "name": "XIII-2 — Loot Your Way",
+    "kind": "mod",
+    "games": [
+      "xiii2"
+    ],
+    "version": "0.2.4",
+    "stage": "release",
+    "date": "2026-11-08",
+    "title": "Per-type quantities and treasure multipliers",
+    "items": [
+      "Added Quantities by item type for consumable items, organic components, mechanical components, valuables, infusion materials, weapons and accessories, adornments and casino items (applies to enemy drops, battle item and battle prizes; key items and monster crystals keep theirs).",
+      "Added Treasure multipliers by item type on top of the All treasure items multiplier."
+    ],
+    "id": "loot-your-way-xiii2-0.2.4"
+  },
+  {
+    "product": "loot-your-way-xiii2",
+    "name": "XIII-2 — Loot Your Way",
+    "kind": "mod",
+    "games": [
+      "xiii2"
+    ],
+    "version": "0.2.3",
+    "stage": "release",
+    "date": "2026-11-08",
+    "title": "Reward display options",
+    "items": [
+      "Added a Reward display page for the battle results screen: Reward name colors (Native, Rare gold, Item type, or Item type + rare gold) and Mark rare drops [R] in the game's language. Monster crystals and battle prizes keep the game's own colors."
+    ],
+    "id": "loot-your-way-xiii2-0.2.3"
+  },
+  {
+    "product": "loot-your-way-xiii2",
+    "name": "XIII-2 — Loot Your Way",
+    "kind": "mod",
+    "games": [
+      "xiii2"
+    ],
+    "version": "0.2.2",
+    "stage": "release",
+    "date": "2026-11-07",
+    "title": "Windows relocation fix",
+    "items": [
+      "Fixed: Loot Your Way now loads on Windows when FINAL FANTASY XIII-2 (Steam) is relocated to a different base address.",
+      "Expanded the supported-build check on the Microsoft Store edition."
+    ],
+    "id": "loot-your-way-xiii2-0.2.2"
+  },
+  {
+    "product": "loot-your-way-xiii2",
+    "name": "XIII-2 — Loot Your Way",
+    "kind": "mod",
+    "games": [
+      "xiii2"
+    ],
+    "version": "0.2.1",
+    "stage": "release",
+    "date": "2026-11-02",
+    "title": "Record-level edits",
+    "items": [
+      "Changes to game files now install as changes to individual records. Requires PulseDepot 0.2.1 or newer."
+    ],
+    "id": "loot-your-way-xiii2-0.2.1"
   },
   {
     "product": "loot-your-way-xiii2",
@@ -642,6 +998,40 @@
     "games": [
       "xiii"
     ],
+    "version": "0.2.3",
+    "stage": "release",
+    "date": "2026-12-05",
+    "title": "PulseDepot settings and presets",
+    "items": [
+      "Pain Your Way's settings can be changed in PulseDepot with the game closed, for one save or for new games. Requires PulseDepot 0.3.1-beta or newer (older PulseDepot builds install and play as before, and the in-game Mod Settings menu is unchanged).",
+      "Four presets on Pain Your Way's settings page in PulseDepot: Veteran, Hard, Brutal and Nightmare."
+    ],
+    "id": "pain-your-way-0.2.3"
+  },
+  {
+    "product": "pain-your-way",
+    "name": "XIII — Pain Your Way",
+    "kind": "mod",
+    "games": [
+      "xiii"
+    ],
+    "version": "0.2.1",
+    "stage": "release",
+    "date": "2026-11-02",
+    "title": "Record-level edits",
+    "items": [
+      "Pain Your Way's changes to game files now install as changes to individual records, so it works on game files that differ from the originals as long as those records exist.",
+      "Requires PulseDepot 0.2.1 or newer."
+    ],
+    "id": "pain-your-way-0.2.1"
+  },
+  {
+    "product": "pain-your-way",
+    "name": "XIII — Pain Your Way",
+    "kind": "mod",
+    "games": [
+      "xiii"
+    ],
     "version": "0.2.0",
     "stage": "release",
     "date": "2026-11-01",
@@ -680,6 +1070,39 @@
     "games": [
       "lr"
     ],
+    "version": "0.2.3",
+    "stage": "release",
+    "date": "2026-12-05",
+    "title": "PulseDepot settings and presets",
+    "items": [
+      "Pain Your Way's settings can be changed in PulseDepot with the game closed, for one save or for new games. Requires PulseDepot 0.3.1-beta or newer.",
+      "Four presets on Pain Your Way's settings page in PulseDepot: Veteran, Hard, Brutal and Nightmare."
+    ],
+    "id": "pain-your-way-lr-0.2.3"
+  },
+  {
+    "product": "pain-your-way-lr",
+    "name": "LIGHTNING RETURNS — Pain Your Way",
+    "kind": "mod",
+    "games": [
+      "lr"
+    ],
+    "version": "0.2.1",
+    "stage": "release",
+    "date": "2026-11-02",
+    "title": "Record-level edits",
+    "items": [
+      "Changes to game files now install as changes to individual records. Requires PulseDepot 0.2.1 or newer."
+    ],
+    "id": "pain-your-way-lr-0.2.1"
+  },
+  {
+    "product": "pain-your-way-lr",
+    "name": "LIGHTNING RETURNS — Pain Your Way",
+    "kind": "mod",
+    "games": [
+      "lr"
+    ],
     "version": "0.2.0",
     "stage": "release",
     "date": "2026-11-01",
@@ -688,6 +1111,55 @@
       "Works on LIGHTNING RETURNS: FINAL FANTASY XIII. The HP, Strength and Magic multipliers apply on top of the difficulty you picked; the Easy-mode override is not available there."
     ],
     "id": "pain-your-way-lr-0.2.0"
+  },
+  {
+    "product": "pain-your-way-xiii2",
+    "name": "XIII-2 — Pain Your Way",
+    "kind": "mod",
+    "games": [
+      "xiii2"
+    ],
+    "version": "0.2.3",
+    "stage": "release",
+    "date": "2026-12-05",
+    "title": "PulseDepot settings and presets",
+    "items": [
+      "Pain Your Way's settings can be changed in PulseDepot with the game closed, for one save or for new games. Requires PulseDepot 0.3.1-beta or newer.",
+      "Four presets on Pain Your Way's settings page in PulseDepot: Veteran, Hard, Brutal and Nightmare."
+    ],
+    "id": "pain-your-way-xiii2-0.2.3"
+  },
+  {
+    "product": "pain-your-way-xiii2",
+    "name": "XIII-2 — Pain Your Way",
+    "kind": "mod",
+    "games": [
+      "xiii2"
+    ],
+    "version": "0.2.2",
+    "stage": "release",
+    "date": "2026-11-07",
+    "title": "Microsoft Store experimental build fix",
+    "items": [
+      "Fixed: FINAL FANTASY XIII-2 (Microsoft Store, experimental) now installs instead of reporting an unsupported build."
+    ],
+    "id": "pain-your-way-xiii2-0.2.2"
+  },
+  {
+    "product": "pain-your-way-xiii2",
+    "name": "XIII-2 — Pain Your Way",
+    "kind": "mod",
+    "games": [
+      "xiii2"
+    ],
+    "version": "0.2.1",
+    "stage": "release",
+    "date": "2026-11-02",
+    "title": "Record-level edits",
+    "items": [
+      "Changes to game files now install as changes to individual records. Requires PulseDepot 0.2.1 or newer."
+    ],
+    "id": "pain-your-way-xiii2-0.2.1"
   },
   {
     "product": "pain-your-way-xiii2",
@@ -762,7 +1234,43 @@
   },
   {
     "product": "strike-a-pose",
-    "name": "Strike a Pose",
+    "name": "XIII — Strike a Pose",
+    "kind": "mod",
+    "games": [
+      "xiii"
+    ],
+    "version": "0.2.1",
+    "stage": "release",
+    "date": "2026-11-12",
+    "title": "Weapon swapping, animated added characters and unified weapon poses",
+    "items": [
+      "Added <strong>Weapon</strong> in Characters: swap the selected party member's weapon to another of their own weapons (both of Sazh's guns change together, and Snow's coat follows his weapon). Closing photo mode or choosing Original weapon restores every original weapon without touching your party or saves.",
+      "Added characters spawned with <strong>Spawn if absent</strong> now stand in their idle pose and can be animated like everyone else.",
+      "Weapons now move and animate together with their character across Animation, Animation position, Restore pose and Exit photo mode; the separate Weapon animation choice was removed.",
+      "Closing photo mode no longer waits forever on a pose or weapon that cannot restore immediately; it closes after a few seconds and finishes cleanup cleanly."
+    ],
+    "id": "strike-a-pose-0.2.1"
+  },
+  {
+    "product": "strike-a-pose",
+    "name": "XIII — Strike a Pose",
+    "kind": "mod",
+    "games": [
+      "xiii"
+    ],
+    "version": "0.2.0",
+    "stage": "release",
+    "date": "2026-11-10",
+    "title": "Spawn absent party members",
+    "items": [
+      "Added <strong>Spawn if absent</strong> in Characters to add Lightning, Snow, Sazh, Hope, Vanille or Fang (in their default outfits) to the scene so they can be moved and posed, then removed automatically when closing photo mode or leaving the area.",
+      "Added separate weapon animation picking (unified with character animation in 0.2.1)."
+    ],
+    "id": "strike-a-pose-0.2.0"
+  },
+  {
+    "product": "strike-a-pose",
+    "name": "XIII — Strike a Pose",
     "kind": "mod",
     "games": [
       "xiii"
@@ -778,5 +1286,39 @@
       "Works with Honey, I Shrunk the HUD."
     ],
     "id": "strike-a-pose-0.1.0"
+  },
+  {
+    "product": "strike-a-pose-xiii2",
+    "name": "XIII-2 — Strike a Pose",
+    "kind": "mod",
+    "games": [
+      "xiii2"
+    ],
+    "version": "0.2.1",
+    "stage": "release",
+    "date": "2026-12-05",
+    "title": "Experimental XIII-2 build",
+    "items": [
+      "First public experimental build for FINAL FANTASY XIII-2: opens the photo mode menu and step-by-step section navigation (camera flight and character tools are not implemented in XIII-2 yet).",
+      "Includes the 0.1.1 fix so photo mode starts reliably on Windows when the game loads at a relocated address."
+    ],
+    "id": "strike-a-pose-xiii2-0.2.1"
+  },
+  {
+    "product": "strike-a-pose-lr",
+    "name": "LIGHTNING RETURNS — Strike a Pose",
+    "kind": "mod",
+    "games": [
+      "lr"
+    ],
+    "version": "0.2.1",
+    "stage": "release",
+    "date": "2026-12-05",
+    "title": "Experimental LIGHTNING RETURNS build",
+    "items": [
+      "First public experimental build for LIGHTNING RETURNS: FINAL FANTASY XIII: opens the photo mode menu with camera lens controls (free-fly camera and character tools are not implemented in LIGHTNING RETURNS yet).",
+      "Includes the 0.1.1 fix so photo mode starts reliably on Windows when the game loads at a relocated address."
+    ],
+    "id": "strike-a-pose-lr-0.2.1"
   }
 ]
