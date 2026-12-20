@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-20",
   "downloadBase": "https://github.com/hectormiguel1/crystalworkshop-site/releases",
   "games": {
     "xiii": {
@@ -459,9 +459,9 @@
       "name": "Accessories with Stats",
       "title": "Accessories with Stats",
       "kind": "mod",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "stage": "release",
-      "date": "2026-11-01",
+      "date": "2026-12-20",
       "games": [
         "xiii"
       ],
@@ -471,7 +471,7 @@
         }
       ],
       "summary": "Accessories in FINAL FANTASY XIII gain STR, MAG and HP stats that grow with their level, and there are new accessory auto-abilities.",
-      "tag": "accessories-with-stats-v0.1.0",
+      "tag": "accessories-with-stats-v0.1.1",
       "docs": "mods/accessories-with-stats",
       "icon": "shard",
       "requires": [
@@ -480,22 +480,22 @@
       ],
       "platforms": {
         "windows": {
-          "file": "xiii-accessories-with-stats-0.1.0.cws",
-          "bytes": 1630361,
-          "sha256": "a940057d6e07b097789e728554590558ad749a39a3cb842d316d8d81bb20cbd1",
+          "file": "xiii-accessories-with-stats-0.1.1.cws",
+          "bytes": 852653,
+          "sha256": "f50104d882e34d6051504a0dabee6bf4928754f1690c2b9b7e6440ce41c39e70",
           "requirements": [
             "FINAL FANTASY XIII, Steam version, on Windows or on Linux (Proton).",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu."
+            "**PulseDepot** (0.2.1-beta or newer), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu."
           ],
           "label": "Windows"
         },
         "linux": {
-          "file": "xiii-accessories-with-stats-0.1.0.cws",
-          "bytes": 1630361,
-          "sha256": "a940057d6e07b097789e728554590558ad749a39a3cb842d316d8d81bb20cbd1",
+          "file": "xiii-accessories-with-stats-0.1.1.cws",
+          "bytes": 852653,
+          "sha256": "f50104d882e34d6051504a0dabee6bf4928754f1690c2b9b7e6440ce41c39e70",
           "requirements": [
             "FINAL FANTASY XIII, Steam version, on Windows or on Linux (Proton).",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.",
+            "**PulseDepot** (0.2.1-beta or newer), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.",
             "**Proton:** without NovaFix, the game’s Steam launch options need `WINEDLLOVERRIDES=\"version=n,b\" %command%` so Crux loads."
           ],
           "label": "Linux (Proton)"
@@ -508,9 +508,9 @@
       "name": "Accessorize",
       "title": "Accessorize",
       "kind": "mod",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "stage": "release",
-      "date": "2026-11-01",
+      "date": "2026-12-20",
       "games": [
         "xiii"
       ],
@@ -520,7 +520,7 @@
         }
       ],
       "summary": "Adds more accessory slots to FINAL FANTASY XIII: up to seven per character instead of four, with three new Crystarium accessory nodes per character that each add a slot.",
-      "tag": "accessorize-v0.1.0",
+      "tag": "accessorize-v0.1.2",
       "docs": "mods/accessorize",
       "icon": "shard",
       "requires": [
@@ -529,22 +529,22 @@
       ],
       "platforms": {
         "windows": {
-          "file": "xiii-accessorize-0.1.0.cws",
-          "bytes": 2879287,
-          "sha256": "d051ca559f09cf41b9aed7fbc87783d3a90e2f03d070cea92c7b46740c9bc8e3",
+          "file": "xiii-accessorize-0.1.2.cws",
+          "bytes": 766208,
+          "sha256": "7b4ffcc28094b50ff4ec6ecc917edb38f2bf7ef8187d3917579660cd4367b812",
           "requirements": [
             "FINAL FANTASY XIII, Steam version, on Windows or on Linux (Proton).",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu."
+            "**PulseDepot** (0.2.1-beta or newer), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu."
           ],
           "label": "Windows"
         },
         "linux": {
-          "file": "xiii-accessorize-0.1.0.cws",
-          "bytes": 2879287,
-          "sha256": "d051ca559f09cf41b9aed7fbc87783d3a90e2f03d070cea92c7b46740c9bc8e3",
+          "file": "xiii-accessorize-0.1.2.cws",
+          "bytes": 766208,
+          "sha256": "7b4ffcc28094b50ff4ec6ecc917edb38f2bf7ef8187d3917579660cd4367b812",
           "requirements": [
             "FINAL FANTASY XIII, Steam version, on Windows or on Linux (Proton).",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.",
+            "**PulseDepot** (0.2.1-beta or newer), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.",
             "**Proton:** without NovaFix, the game’s Steam launch options need `WINEDLLOVERRIDES=\"version=n,b\" %command%` so Crux loads."
           ],
           "label": "Linux (Proton)"
@@ -557,9 +557,9 @@
       "name": "XIII-2 — Accessorize",
       "title": "XIII-2 — Accessorize",
       "kind": "mod",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "stage": "release",
-      "date": "2026-11-01",
+      "date": "2026-12-20",
       "games": [
         "xiii2"
       ],
@@ -573,7 +573,7 @@
         }
       ],
       "summary": "Gives every character in FINAL FANTASY XIII-2 seven accessory slots instead of four, with an optional accessory capacity bonus.",
-      "tag": "accessorize-xiii2-v0.1.0",
+      "tag": "accessorize-xiii2-v0.1.2",
       "docs": "mods/accessorize",
       "icon": "shard",
       "requires": [
@@ -582,24 +582,24 @@
       ],
       "platforms": {
         "windows": {
-          "file": "xiii2-accessorize-0.1.0.cws",
-          "bytes": 4342216,
-          "sha256": "b2af45001e60465877b24388065fb0a3609962c57a23130717e422e808e53c58",
+          "file": "xiii2-accessorize-0.1.2.cws",
+          "bytes": 815103,
+          "sha256": "3687e2a55fc34829be9039bbd76f3c0315c8ae10c43c236cd7a553a12d6a8678",
           "requirements": [
             "FINAL FANTASY XIII-2, Steam version, on Windows or on Linux (Proton).",
             "The Microsoft Store version is experimental and not tested yet.",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu."
+            "**PulseDepot** (0.2.1-beta or newer), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu."
           ],
           "label": "Windows"
         },
         "linux": {
-          "file": "xiii2-accessorize-0.1.0.cws",
-          "bytes": 4342216,
-          "sha256": "b2af45001e60465877b24388065fb0a3609962c57a23130717e422e808e53c58",
+          "file": "xiii2-accessorize-0.1.2.cws",
+          "bytes": 815103,
+          "sha256": "3687e2a55fc34829be9039bbd76f3c0315c8ae10c43c236cd7a553a12d6a8678",
           "requirements": [
             "FINAL FANTASY XIII-2, Steam version, on Windows or on Linux (Proton).",
             "The Microsoft Store version is experimental and not tested yet.",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.",
+            "**PulseDepot** (0.2.1-beta or newer), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.",
             "**Proton:** without NovaFix, the game’s Steam launch options need `WINEDLLOVERRIDES=\"version=n,b\" %command%` so Crux loads."
           ],
           "label": "Linux (Proton)"
@@ -665,9 +665,9 @@
       "name": "Honey, I Shrunk the HUD",
       "title": "Honey, I Shrunk the HUD",
       "kind": "mod",
-      "version": "0.1.0",
+      "version": "0.2.6",
       "stage": "release",
-      "date": "2026-11-01",
+      "date": "2026-12-20",
       "games": [
         "xiii"
       ],
@@ -677,7 +677,7 @@
         }
       ],
       "summary": "Shrinks or enlarges the battle and field HUD of FINAL FANTASY XIII, around the centre of the screen. Menus always stay at their original size.",
-      "tag": "honey-i-shrunk-the-hud-v0.1.0",
+      "tag": "honey-i-shrunk-the-hud-v0.2.6",
       "docs": "mods/honey-i-shrunk-the-hud",
       "icon": "shard",
       "requires": [
@@ -686,22 +686,24 @@
       ],
       "platforms": {
         "windows": {
-          "file": "xiii-honey-i-shrunk-the-hud-0.1.0.cws",
-          "bytes": 2708647,
-          "sha256": "8884b9aaa400c45c232e3c851b8cb092f2435476b405ec52550c90dde21b1cad",
+          "file": "xiii-honey-i-shrunk-the-hud-0.2.6.cws",
+          "bytes": 834099,
+          "sha256": "dc32b773a823842eeeb55b83aef998fe85917bc12063a99563b324e9be2bfddc",
+          "url": "https://releases.crystalworkshop.dev/releases/honey-i-shrunk-the-hud/0.2.6/xiii-honey-i-shrunk-the-hud-0.2.6.cws",
           "requirements": [
             "FINAL FANTASY XIII, Steam version, on Windows or on Linux (Proton).",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu."
+            "**PulseDepot** (0.2.1-beta or newer), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu."
           ],
           "label": "Windows"
         },
         "linux": {
-          "file": "xiii-honey-i-shrunk-the-hud-0.1.0.cws",
-          "bytes": 2708647,
-          "sha256": "8884b9aaa400c45c232e3c851b8cb092f2435476b405ec52550c90dde21b1cad",
+          "file": "xiii-honey-i-shrunk-the-hud-0.2.6.cws",
+          "bytes": 834099,
+          "sha256": "dc32b773a823842eeeb55b83aef998fe85917bc12063a99563b324e9be2bfddc",
+          "url": "https://releases.crystalworkshop.dev/releases/honey-i-shrunk-the-hud/0.2.6/xiii-honey-i-shrunk-the-hud-0.2.6.cws",
           "requirements": [
             "FINAL FANTASY XIII, Steam version, on Windows or on Linux (Proton).",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.",
+            "**PulseDepot** (0.2.1-beta or newer), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.",
             "**Proton:** without NovaFix, the game’s Steam launch options need `WINEDLLOVERRIDES=\"version=n,b\" %command%` so Crux loads."
           ],
           "label": "Linux (Proton)"
@@ -714,9 +716,9 @@
       "name": "XIII-2 — Honey, I Shrunk the HUD",
       "title": "XIII-2 — Honey, I Shrunk the HUD",
       "kind": "mod",
-      "version": "0.2.0",
+      "version": "0.2.6",
       "stage": "release",
-      "date": "2026-11-01",
+      "date": "2026-12-20",
       "games": [
         "xiii2"
       ],
@@ -730,7 +732,7 @@
         }
       ],
       "summary": "Resize the field and battle HUD of FINAL FANTASY XIII-2. You set the size separately for the field and for battle, from 25% to 200%. The default for both is 50%; 100% is the normal size.",
-      "tag": "honey-i-shrunk-the-hud-xiii2-v0.2.0",
+      "tag": "honey-i-shrunk-the-hud-v0.2.6",
       "docs": "mods/honey-i-shrunk-the-hud",
       "icon": "shard",
       "requires": [
@@ -739,24 +741,26 @@
       ],
       "platforms": {
         "windows": {
-          "file": "xiii2-honey-i-shrunk-the-hud-0.2.0.cws",
-          "bytes": 4330066,
-          "sha256": "e23d43176767c191e8d97d4d5df3cdeb557da0605f2f3da5c048f95bce4f0ad8",
+          "file": "xiii2-honey-i-shrunk-the-hud-0.2.6.cws",
+          "bytes": 830338,
+          "sha256": "afd4634677d5a2b96bc99212c672ed22b598966a6e887b25636d452442325776",
+          "url": "https://releases.crystalworkshop.dev/releases/honey-i-shrunk-the-hud/0.2.6/xiii2-honey-i-shrunk-the-hud-0.2.6.cws",
           "requirements": [
             "FINAL FANTASY XIII-2, Steam version, on Windows or on Linux (Proton).",
             "The Microsoft Store version is experimental and not tested yet.",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu."
+            "**PulseDepot** (0.2.1-beta or newer), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu."
           ],
           "label": "Windows"
         },
         "linux": {
-          "file": "xiii2-honey-i-shrunk-the-hud-0.2.0.cws",
-          "bytes": 4330066,
-          "sha256": "e23d43176767c191e8d97d4d5df3cdeb557da0605f2f3da5c048f95bce4f0ad8",
+          "file": "xiii2-honey-i-shrunk-the-hud-0.2.6.cws",
+          "bytes": 830338,
+          "sha256": "afd4634677d5a2b96bc99212c672ed22b598966a6e887b25636d452442325776",
+          "url": "https://releases.crystalworkshop.dev/releases/honey-i-shrunk-the-hud/0.2.6/xiii2-honey-i-shrunk-the-hud-0.2.6.cws",
           "requirements": [
             "FINAL FANTASY XIII-2, Steam version, on Windows or on Linux (Proton).",
             "The Microsoft Store version is experimental and not tested yet.",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.",
+            "**PulseDepot** (0.2.1-beta or newer), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.",
             "**Proton:** without NovaFix, the game’s Steam launch options need `WINEDLLOVERRIDES=\"version=n,b\" %command%` so Crux loads."
           ],
           "label": "Linux (Proton)"
@@ -999,9 +1003,9 @@
       "name": "No Post-Battle Healing",
       "title": "No Post-Battle Healing",
       "kind": "mod",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "stage": "release",
-      "date": "2026-11-01",
+      "date": "2026-12-20",
       "games": [
         "xiii"
       ],
@@ -1011,7 +1015,7 @@
         }
       ],
       "summary": "No Post-Battle Healing makes the damage your party takes in FINAL FANTASY XIII (Steam) last.",
-      "tag": "no-post-battle-heal-v0.2.0",
+      "tag": "no-post-battle-heal-v0.2.1",
       "docs": "mods/no-post-battle-heal",
       "icon": "shard",
       "requires": [
@@ -1020,22 +1024,22 @@
       ],
       "platforms": {
         "windows": {
-          "file": "no-post-battle-heal-0.2.0.cws",
-          "bytes": 2812294,
-          "sha256": "85d284346757a3cf2c11744e40e9e6b09896d4897bc357d29346473217cf8b14",
+          "file": "no-post-battle-heal-0.2.1.cws",
+          "bytes": 1940759,
+          "sha256": "15a5a3bcab9a16940377fd545de84e138ac1d9f30f121b2c7029b0c40eef1377",
           "requirements": [
             "FINAL FANTASY XIII, Steam version, on Windows or on Linux (Proton).",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu."
+            "**PulseDepot** (0.2.1-beta or newer), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu."
           ],
           "label": "Windows"
         },
         "linux": {
-          "file": "no-post-battle-heal-0.2.0.cws",
-          "bytes": 2812294,
-          "sha256": "85d284346757a3cf2c11744e40e9e6b09896d4897bc357d29346473217cf8b14",
+          "file": "no-post-battle-heal-0.2.1.cws",
+          "bytes": 1940759,
+          "sha256": "15a5a3bcab9a16940377fd545de84e138ac1d9f30f121b2c7029b0c40eef1377",
           "requirements": [
             "FINAL FANTASY XIII, Steam version, on Windows or on Linux (Proton).",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.",
+            "**PulseDepot** (0.2.1-beta or newer), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.",
             "**Proton:** without NovaFix, the game’s Steam launch options need `WINEDLLOVERRIDES=\"version=n,b\" %command%` so Crux loads."
           ],
           "label": "Linux (Proton)"
@@ -1244,9 +1248,9 @@
       "name": "Paradigm Tuning",
       "title": "Paradigm Tuning",
       "kind": "mod",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "stage": "release",
-      "date": "2026-11-01",
+      "date": "2026-12-20",
       "games": [
         "xiii"
       ],
@@ -1256,7 +1260,7 @@
         }
       ],
       "summary": "Paradigm Tuning lets you choose how your companions in FINAL FANTASY XIII (Steam) pick their targets in each paradigm.",
-      "tag": "paradigm-tuning-v0.2.0",
+      "tag": "paradigm-tuning-v0.2.1",
       "docs": "mods/paradigm-tuning",
       "icon": "shard",
       "requires": [
@@ -1265,23 +1269,23 @@
       ],
       "platforms": {
         "windows": {
-          "file": "paradigm-tuning-0.2.0.cws",
-          "bytes": 2773865,
-          "sha256": "ebf1e82334ef9cbd56c99e416f4519ddc2932c3a4e3019f7adcf4c828efa733a",
+          "file": "paradigm-tuning-0.2.1.cws",
+          "bytes": 1985813,
+          "sha256": "313771d160dba6873c9e842a7d98a66d127e61f5111ab521db1aa062433603be",
           "requirements": [
             "FINAL FANTASY XIII, Steam version, on Windows or on Linux (Proton).",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game.",
+            "**PulseDepot** (0.2.1-beta or newer), the mod manager. It also installs **Crux**, which loads this mod in the game.",
             "No settings menu is needed: you make your choices in the Paradigm Deck."
           ],
           "label": "Windows"
         },
         "linux": {
-          "file": "paradigm-tuning-0.2.0.cws",
-          "bytes": 2773865,
-          "sha256": "ebf1e82334ef9cbd56c99e416f4519ddc2932c3a4e3019f7adcf4c828efa733a",
+          "file": "paradigm-tuning-0.2.1.cws",
+          "bytes": 1985813,
+          "sha256": "313771d160dba6873c9e842a7d98a66d127e61f5111ab521db1aa062433603be",
           "requirements": [
             "FINAL FANTASY XIII, Steam version, on Windows or on Linux (Proton).",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game.",
+            "**PulseDepot** (0.2.1-beta or newer), the mod manager. It also installs **Crux**, which loads this mod in the game.",
             "No settings menu is needed: you make your choices in the Paradigm Deck.",
             "**Proton:** without NovaFix, the game’s Steam launch options need `WINEDLLOVERRIDES=\"version=n,b\" %command%` so Crux loads."
           ],
@@ -1303,9 +1307,9 @@
       "name": "Seventh Ark",
       "title": "Seventh Ark",
       "kind": "mod",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "stage": "release",
-      "date": "2026-11-01",
+      "date": "2026-12-20",
       "games": [
         "xiii"
       ],
@@ -1315,7 +1319,7 @@
         }
       ],
       "summary": "Restores the Seventh Ark in FINAL FANTASY XIII: its four trials, Ark Network warps to other places in the game, a fallen stone guardian who briefs you on the trials, and a reward for each trial.",
-      "tag": "seventh-ark-v0.1.0",
+      "tag": "seventh-ark-v0.1.1",
       "docs": "mods/seventh-ark",
       "icon": "shard",
       "requires": [
@@ -1324,22 +1328,22 @@
       ],
       "platforms": {
         "windows": {
-          "file": "seventh-ark-0.1.0.cws",
-          "bytes": 2344388,
-          "sha256": "530c5fe784986e1d8f657e4b84c2fc92285f3325d5e2212bd807b4316b9de9e4",
+          "file": "seventh-ark-0.1.1.cws",
+          "bytes": 2093663,
+          "sha256": "0e2f509e49f961a8bf18d04a56d5c5925fbdbbcb93b13f825f34a4e47a1c893e",
           "requirements": [
             "FINAL FANTASY XIII, Steam version, on Windows or on Linux (Proton).",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game."
+            "**PulseDepot** (0.2.1-beta or newer), the mod manager. It also installs **Crux**, which loads this mod in the game."
           ],
           "label": "Windows"
         },
         "linux": {
-          "file": "seventh-ark-0.1.0.cws",
-          "bytes": 2344388,
-          "sha256": "530c5fe784986e1d8f657e4b84c2fc92285f3325d5e2212bd807b4316b9de9e4",
+          "file": "seventh-ark-0.1.1.cws",
+          "bytes": 2093663,
+          "sha256": "0e2f509e49f961a8bf18d04a56d5c5925fbdbbcb93b13f825f34a4e47a1c893e",
           "requirements": [
             "FINAL FANTASY XIII, Steam version, on Windows or on Linux (Proton).",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game.",
+            "**PulseDepot** (0.2.1-beta or newer), the mod manager. It also installs **Crux**, which loads this mod in the game.",
             "**Proton:** without NovaFix, the game’s Steam launch options need `WINEDLLOVERRIDES=\"version=n,b\" %command%` so Crux loads."
           ],
           "label": "Linux (Proton)"
@@ -1352,9 +1356,9 @@
       "name": "Strike a Pose",
       "title": "Strike a Pose",
       "kind": "mod",
-      "version": "0.1.0",
+      "version": "0.2.2",
       "stage": "release",
-      "date": "2026-11-01",
+      "date": "2026-12-20",
       "games": [
         "xiii"
       ],
@@ -1364,7 +1368,7 @@
         }
       ],
       "summary": "Strike a Pose is an experimental photo mode for FINAL FANTASY XIII. Pause the scene, fly the camera freely, pose the characters already in the scene, and hide the panel for a clean screenshot.",
-      "tag": "strike-a-pose-v0.1.0",
+      "tag": "strike-a-pose-v0.2.2",
       "docs": "mods/strike-a-pose",
       "icon": "shard",
       "requires": [
@@ -1373,22 +1377,24 @@
       ],
       "platforms": {
         "windows": {
-          "file": "strike-a-pose-0.1.0.cws",
-          "bytes": 1292431,
-          "sha256": "bcc7bfdca85aa2fcc5722d06e75e39ef532c4dfbf9ca8223afb45b36ee033f34",
+          "file": "xiii-strike-a-pose-0.2.2.cws",
+          "bytes": 1022195,
+          "sha256": "7a33feceac7374e8e8156d13c678540e42b93423c346bd0f8d5610a4bb37619b",
+          "url": "https://releases.crystalworkshop.dev/releases/strike-a-pose/0.2.2/xiii-strike-a-pose-0.2.2.cws",
           "requirements": [
             "FINAL FANTASY XIII, Steam version, on Windows or on Linux (Proton).",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game."
+            "**PulseDepot** (0.2.1-beta or newer), the mod manager. It also installs **Crux**, which loads this mod in the game."
           ],
           "label": "Windows"
         },
         "linux": {
-          "file": "strike-a-pose-0.1.0.cws",
-          "bytes": 1292431,
-          "sha256": "bcc7bfdca85aa2fcc5722d06e75e39ef532c4dfbf9ca8223afb45b36ee033f34",
+          "file": "xiii-strike-a-pose-0.2.2.cws",
+          "bytes": 1022195,
+          "sha256": "7a33feceac7374e8e8156d13c678540e42b93423c346bd0f8d5610a4bb37619b",
+          "url": "https://releases.crystalworkshop.dev/releases/strike-a-pose/0.2.2/xiii-strike-a-pose-0.2.2.cws",
           "requirements": [
             "FINAL FANTASY XIII, Steam version, on Windows or on Linux (Proton).",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game.",
+            "**PulseDepot** (0.2.1-beta or newer), the mod manager. It also installs **Crux**, which loads this mod in the game.",
             "**Proton:** without NovaFix, the game’s Steam launch options need `WINEDLLOVERRIDES=\"version=n,b\" %command%` so Crux loads."
           ],
           "label": "Linux (Proton)"
@@ -1401,9 +1407,9 @@
       "name": "XIII-2 — Strike a Pose",
       "title": "XIII-2 — Strike a Pose",
       "kind": "mod",
-      "version": "TODO",
+      "version": "0.2.2",
       "stage": "release",
-      "date": "TODO",
+      "date": "2026-12-20",
       "games": [
         "xiii2"
       ],
@@ -1413,7 +1419,7 @@
         }
       ],
       "summary": "Limited experimental build of Strike a Pose for FINAL FANTASY XIII-2: the photo mode menu and step-by-step navigation only, without camera or character tools.",
-      "tag": "TODO",
+      "tag": "strike-a-pose-v0.2.2",
       "docs": "mods/strike-a-pose",
       "icon": "shard",
       "requires": [
@@ -1422,22 +1428,24 @@
       ],
       "platforms": {
         "windows": {
-          "file": "TODO",
-          "bytes": 0,
-          "sha256": "TODO",
+          "file": "xiii2-strike-a-pose-0.2.2.cws",
+          "bytes": 1022195,
+          "sha256": "8ca4c556000daf6e86a592d7527df528094855b3a79ffdb7b76bc79bfdfdd4f3",
+          "url": "https://releases.crystalworkshop.dev/releases/strike-a-pose/0.2.2/xiii2-strike-a-pose-0.2.2.cws",
           "requirements": [
             "FINAL FANTASY XIII-2, Steam version, on Windows or on Linux (Proton).",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game."
+            "**PulseDepot** (0.2.1-beta or newer), the mod manager. It also installs **Crux**, which loads this mod in the game."
           ],
           "label": "Windows"
         },
         "linux": {
-          "file": "TODO",
-          "bytes": 0,
-          "sha256": "TODO",
+          "file": "xiii2-strike-a-pose-0.2.2.cws",
+          "bytes": 1022195,
+          "sha256": "8ca4c556000daf6e86a592d7527df528094855b3a79ffdb7b76bc79bfdfdd4f3",
+          "url": "https://releases.crystalworkshop.dev/releases/strike-a-pose/0.2.2/xiii2-strike-a-pose-0.2.2.cws",
           "requirements": [
             "FINAL FANTASY XIII-2, Steam version, on Windows or on Linux (Proton).",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game.",
+            "**PulseDepot** (0.2.1-beta or newer), the mod manager. It also installs **Crux**, which loads this mod in the game.",
             "**Proton:** without NovaFix, the game’s Steam launch options need `WINEDLLOVERRIDES=\"version=n,b\" %command%` so Crux loads."
           ],
           "label": "Linux (Proton)"
@@ -1449,9 +1457,9 @@
       "name": "LIGHTNING RETURNS — Strike a Pose",
       "title": "LIGHTNING RETURNS — Strike a Pose",
       "kind": "mod",
-      "version": "TODO",
+      "version": "0.2.2",
       "stage": "release",
-      "date": "TODO",
+      "date": "2026-12-20",
       "games": [
         "lr"
       ],
@@ -1461,7 +1469,7 @@
         }
       ],
       "summary": "Limited experimental build of Strike a Pose for LIGHTNING RETURNS: FINAL FANTASY XIII: the photo mode menu and camera lens controls only, without the free camera or character tools.",
-      "tag": "TODO",
+      "tag": "strike-a-pose-v0.2.2",
       "docs": "mods/strike-a-pose",
       "icon": "shard",
       "requires": [
@@ -1470,22 +1478,24 @@
       ],
       "platforms": {
         "windows": {
-          "file": "TODO",
-          "bytes": 0,
-          "sha256": "TODO",
+          "file": "lr-strike-a-pose-0.2.2.cws",
+          "bytes": 1022196,
+          "sha256": "8c513591bf1ee49f72b883a9a591b9f19d0e43469596acf912a5d9b3b166e44a",
+          "url": "https://releases.crystalworkshop.dev/releases/strike-a-pose/0.2.2/lr-strike-a-pose-0.2.2.cws",
           "requirements": [
             "LIGHTNING RETURNS: FINAL FANTASY XIII, Steam version, on Windows or on Linux (Proton).",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game."
+            "**PulseDepot** (0.2.1-beta or newer), the mod manager. It also installs **Crux**, which loads this mod in the game."
           ],
           "label": "Windows"
         },
         "linux": {
-          "file": "TODO",
-          "bytes": 0,
-          "sha256": "TODO",
+          "file": "lr-strike-a-pose-0.2.2.cws",
+          "bytes": 1022196,
+          "sha256": "8c513591bf1ee49f72b883a9a591b9f19d0e43469596acf912a5d9b3b166e44a",
+          "url": "https://releases.crystalworkshop.dev/releases/strike-a-pose/0.2.2/lr-strike-a-pose-0.2.2.cws",
           "requirements": [
             "LIGHTNING RETURNS: FINAL FANTASY XIII, Steam version, on Windows or on Linux (Proton).",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game.",
+            "**PulseDepot** (0.2.1-beta or newer), the mod manager. It also installs **Crux**, which loads this mod in the game.",
             "**Proton:** without NovaFix, the game’s Steam launch options need `WINEDLLOVERRIDES=\"version=n,b\" %command%` so Crux loads."
           ],
           "label": "Linux (Proton)"
