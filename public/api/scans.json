@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-14T22:59:43.278Z",
+  "generated": "2026-12-20T18:06:56.804Z",
   "scanners": {
     "virustotal": "configured",
     "metadefender": "configured",
@@ -18,7 +18,7 @@
       "release": "crystalworkshop-v0.2.2-alpha",
       "sha256": "428423d9641dbfcdd0e3d3bd912a5ee7d54abf1f8acfbfc6b2fd2a27844916f4",
       "size": 69483000,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -358,7 +358,7 @@
       "release": "crystalworkshop-v0.2.2-alpha",
       "sha256": "de13d3b7b7bf54fdc278ec8da7c9da6bc09767156a00a8a4a2c8e880459b0282",
       "size": 73436743,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -696,7 +696,7 @@
       "release": "crystalworkshop-v0.2.2-alpha",
       "sha256": "95f6297289fc89f0ec5d437d1d59970ef5e3823975d3e8f4d8170ff1b18d6e25",
       "size": 43779360,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -880,7 +880,8 @@
           "signer": null,
           "first_seen": null,
           "scanned_at": null,
-          "url": "https://opentip.kaspersky.com/95f6297289fc89f0ec5d437d1d59970ef5e3823975d3e8f4d8170ff1b18d6e25/"
+          "url": "https://opentip.kaspersky.com/95f6297289fc89f0ec5d437d1d59970ef5e3823975d3e8f4d8170ff1b18d6e25/",
+          "stale": true
         },
         "hybridanalysis": {
           "status": "error",
@@ -900,7 +901,7 @@
       "release": "crystalworkshop-v0.2.2-alpha",
       "sha256": "f052f5d2288e12c3216bea5c342e8b9e8e8860159a94fe1afa246d374081051c",
       "size": 31161336,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -1313,7 +1314,7 @@
       "release": "crystalworkshop-v0.2.2-alpha",
       "sha256": "e4790b0edeed84ae328fd74f4b2505f0ed7fb7390441ce7f52ec85933a6c33ae",
       "size": 72153288,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -1492,7 +1493,7 @@
       "release": "crystalworkshop-v0.2.2-alpha",
       "sha256": "68be5c4561a59932a024be2b8e0c82f02828a6a1fd76ac5488156b1597689b2d",
       "size": 70973510,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -1875,7 +1876,7 @@
       "release": "crystalworkshop-v0.2.2-alpha",
       "sha256": "472cca212707de6b84ef296bc41f63bc216109335ce5c0e578a134b5384eee1e",
       "size": 64688128,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -2321,7 +2322,7 @@
       "release": "crystalworkshop-v0.2.2-alpha",
       "sha256": "a8f843632172298dc95da48f34332148cfb89325583949ce1e0f413c6cc96726",
       "size": 25007616,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -2767,7 +2768,7 @@
       "release": "crystalworkshop-v0.2.2-alpha",
       "sha256": "3604b5755b86af588dda8f3c94d8e3df176434543a4a93676d4b98a5ee135b18",
       "size": 41240576,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -3203,26 +3204,26 @@
       "release": "crystalworkshop-v0.2.2-alpha",
       "sha256": "c126316f7478eaff1ad8087702eda5930f2400187b9c8b3592219c34f6632780",
       "size": 7286798,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
           "stats": {
             "malicious": 0,
             "suspicious": 0,
-            "undetected": 71,
+            "undetected": 69,
             "harmless": 0,
             "type-unsupported": 4
           },
           "flagged": [],
-          "scanned_at": "2026-11-14T17:34:51.000Z",
+          "scanned_at": "2026-12-17T12:52:37.000Z",
           "url": "https://www.virustotal.com/gui/file/c126316f7478eaff1ad8087702eda5930f2400187b9c8b3592219c34f6632780",
           "details": {
             "tags": [
-              "64bits",
               "overlay",
-              "long-sleeps",
               "pedll",
+              "long-sleeps",
+              "64bits",
               "detect-debug-environment"
             ],
             "threat": null,
@@ -3658,7 +3659,7 @@
       "release": "crystalworkshop-v0.2.0-alpha",
       "sha256": "cce63b4b79462d9a261dc293f1878999aeb3e2be92dd76fd3f6db0af07b99a9f",
       "size": 59466630,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -4048,7 +4049,7 @@
       "release": "crystalworkshop-v0.2.0-alpha",
       "sha256": "52869a795ac07006999df8b4f4e7091f7adf39e31807d5fc9404d8bba68134e0",
       "size": 57182832,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -4234,7 +4235,7 @@
       "release": "crystalworkshop-v0.2.0-alpha",
       "sha256": "2544bfb219643c996198ede43a4b68ee03d4ef7559915c327340fe4e9318dcfe",
       "size": 31436624,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -4420,7 +4421,7 @@
       "release": "crystalworkshop-v0.2.0-alpha",
       "sha256": "8518ff355a10d02aea34db86a052401eab73ed0a44729ee889ca6db8e53586a1",
       "size": 29301952,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -4841,7 +4842,7 @@
       "release": "crystalworkshop-v0.2.0-alpha",
       "sha256": "37419dc9e9e8ea09ff00e65ce7e3a65214ab2ec657cd4471da54509b098a4b23",
       "size": 58013295,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -5311,26 +5312,26 @@
       "release": "crystalworkshop-v0.2.0-alpha",
       "sha256": "c126316f7478eaff1ad8087702eda5930f2400187b9c8b3592219c34f6632780",
       "size": 7286798,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
           "stats": {
             "malicious": 0,
             "suspicious": 0,
-            "undetected": 71,
+            "undetected": 69,
             "harmless": 0,
             "type-unsupported": 4
           },
           "flagged": [],
-          "scanned_at": "2026-11-14T17:34:51.000Z",
+          "scanned_at": "2026-12-17T12:52:37.000Z",
           "url": "https://www.virustotal.com/gui/file/c126316f7478eaff1ad8087702eda5930f2400187b9c8b3592219c34f6632780",
           "details": {
             "tags": [
-              "64bits",
               "overlay",
-              "long-sleeps",
               "pedll",
+              "long-sleeps",
+              "64bits",
               "detect-debug-environment"
             ],
             "threat": null,
@@ -5766,7 +5767,7 @@
       "release": "crystalworkshop-v0.2.0-alpha",
       "sha256": "05c8ce826066a968bf535211668ae33b12fa9f9313087f3cfbb5e6728136eda5",
       "size": 50934272,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -6200,7 +6201,7 @@
       "release": "crystalworkshop-v0.2.0-alpha",
       "sha256": "31cf34787720643c3e1de41da8e88887f4b78e765f67aa6c6a8a27148b63fcc6",
       "size": 29557760,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -6586,7 +6587,7 @@
       "release": "crystalworkshop-v0.2.0-alpha",
       "sha256": "1f07e28288f313d6bd5d498f4a13e2bb57671bf2c1cf61983ac1bccbea2852de",
       "size": 24146432,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -7002,8 +7003,8 @@
           "flagged": [],
           "type": "exe x64",
           "signer": null,
-          "first_seen": null,
-          "scanned_at": null,
+          "first_seen": "2026-11-15T09:02:00.000Z",
+          "scanned_at": "2026-11-21T08:11:00.000Z",
           "url": "https://opentip.kaspersky.com/1f07e28288f313d6bd5d498f4a13e2bb57671bf2c1cf61983ac1bccbea2852de/"
         },
         "hybridanalysis": {
@@ -7032,7 +7033,7 @@
       "release": "pulsedepot-v0.3.1-beta",
       "sha256": "8217173e7400e877b95f257467d6d4527d175fdcf3248b9b60a4979accf82698",
       "size": 18749944,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -7417,7 +7418,7 @@
       "release": "pulsedepot-v0.3.1-beta",
       "sha256": "1f6a035e23905c55e03a88277050c1d47fc6b730f76904c0ea968c1db242756a",
       "size": 18999927,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -7766,7 +7767,7 @@
       "release": "pulsedepot-v0.3.1-beta",
       "sha256": "8638d3b65b27a61810cb3a832ad3fcd53450d467ebd23c6d034ba6b7c2b85d8b",
       "size": 31886360,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -8161,7 +8162,7 @@
       "release": "pulsedepot-v0.3.1-beta",
       "sha256": "9346be3f7e35d35ad2bf9174892b0bbb5ac6fbd237817a00137988d47a9097ee",
       "size": 2500096,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -8615,14 +8616,14 @@
       "release": "pulsedepot-v0.3.1-beta",
       "sha256": "e691507dc5219c12c76798b899e33c1873b1fa79a234c42af59c536276927055",
       "size": 2505728,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
           "stats": {
             "malicious": 1,
             "suspicious": 0,
-            "undetected": 68,
+            "undetected": 62,
             "harmless": 0,
             "type-unsupported": 4
           },
@@ -8633,16 +8634,16 @@
               "result": "BehavesLike.Win32.Injector.vh",
               "heuristic": false,
               "engine_version": "v2021.2.0+4045",
-              "engine_update": "2026-12-05"
+              "engine_update": "2026-12-20"
             }
           ],
-          "scanned_at": "2026-12-05T17:53:20.000Z",
+          "scanned_at": "2026-12-20T02:11:34.000Z",
           "url": "https://www.virustotal.com/gui/file/e691507dc5219c12c76798b899e33c1873b1fa79a234c42af59c536276927055",
           "details": {
             "tags": [
               "pedll",
-              "obfuscated",
-              "detect-debug-environment"
+              "detect-debug-environment",
+              "obfuscated"
             ],
             "threat": null,
             "sandboxes": [
@@ -9063,7 +9064,7 @@
       "release": "pulsedepot-v0.3.1-beta",
       "sha256": "e38c01015697c1925e1102cd7cfb78af974fe0f966d88b9323660a630f97289d",
       "size": 16792472,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -9512,7 +9513,7 @@
       "release": "pulsedepot-v0.3.1-beta",
       "sha256": "a828c8b979e44ccddf901dbbff008286a2eaa832d6bd3bb85c74c55490d7acf0",
       "size": 25681408,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -9948,7 +9949,7 @@
       "release": "pulsedepot-v0.3.1-beta",
       "sha256": "9346be3f7e35d35ad2bf9174892b0bbb5ac6fbd237817a00137988d47a9097ee",
       "size": 2500096,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -10402,14 +10403,14 @@
       "release": "pulsedepot-v0.3.1-beta",
       "sha256": "e691507dc5219c12c76798b899e33c1873b1fa79a234c42af59c536276927055",
       "size": 2505728,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
           "stats": {
             "malicious": 1,
             "suspicious": 0,
-            "undetected": 68,
+            "undetected": 62,
             "harmless": 0,
             "type-unsupported": 4
           },
@@ -10420,16 +10421,16 @@
               "result": "BehavesLike.Win32.Injector.vh",
               "heuristic": false,
               "engine_version": "v2021.2.0+4045",
-              "engine_update": "2026-12-05"
+              "engine_update": "2026-12-20"
             }
           ],
-          "scanned_at": "2026-12-05T17:53:20.000Z",
+          "scanned_at": "2026-12-20T02:11:34.000Z",
           "url": "https://www.virustotal.com/gui/file/e691507dc5219c12c76798b899e33c1873b1fa79a234c42af59c536276927055",
           "details": {
             "tags": [
               "pedll",
-              "obfuscated",
-              "detect-debug-environment"
+              "detect-debug-environment",
+              "obfuscated"
             ],
             "threat": null,
             "sandboxes": [
@@ -10850,7 +10851,7 @@
       "release": "pulsedepot-v0.2.0-beta",
       "sha256": "a6c2a46f380dd86452250502dafb0de63ddd64834938dbd75bac7c430f9982cb",
       "size": 17698487,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -11292,7 +11293,7 @@
       "release": "pulsedepot-v0.2.0-beta",
       "sha256": "f95050d74ba2bb0601316bdead2ad66f3fdefa2a48c45d090ee67fcbbc002007",
       "size": 2100224,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -11746,7 +11747,7 @@
       "release": "pulsedepot-v0.2.0-beta",
       "sha256": "d9d383fdaf28fb8b13747fe646376d751764bc3e6778b8f29d6094cc934625df",
       "size": 2103808,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -12216,7 +12217,7 @@
       "release": "pulsedepot-v0.2.0-beta",
       "sha256": "8518ff355a10d02aea34db86a052401eab73ed0a44729ee889ca6db8e53586a1",
       "size": 29301952,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -12637,7 +12638,7 @@
       "release": "pulsedepot-v0.2.0-beta",
       "sha256": "1fbcf30bc58d8b6b9cc6dba75b7878d9ab770b547e72accf6f25864220fa363f",
       "size": 15801561,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -13166,7 +13167,7 @@
       "release": "pulsedepot-v0.2.0-beta",
       "sha256": "f95050d74ba2bb0601316bdead2ad66f3fdefa2a48c45d090ee67fcbbc002007",
       "size": 2100224,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -13620,7 +13621,7 @@
       "release": "pulsedepot-v0.2.0-beta",
       "sha256": "d9d383fdaf28fb8b13747fe646376d751764bc3e6778b8f29d6094cc934625df",
       "size": 2103808,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -14090,7 +14091,7 @@
       "release": "pulsedepot-v0.2.0-beta",
       "sha256": "1f07e28288f313d6bd5d498f4a13e2bb57671bf2c1cf61983ac1bccbea2852de",
       "size": 24146432,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -14506,8 +14507,8 @@
           "flagged": [],
           "type": "exe x64",
           "signer": null,
-          "first_seen": null,
-          "scanned_at": null,
+          "first_seen": "2026-11-15T09:02:00.000Z",
+          "scanned_at": "2026-11-21T08:11:00.000Z",
           "url": "https://opentip.kaspersky.com/1f07e28288f313d6bd5d498f4a13e2bb57671bf2c1cf61983ac1bccbea2852de/"
         },
         "hybridanalysis": {
@@ -14536,7 +14537,7 @@
       "release": "crux-v0.1.1",
       "sha256": "8dbeae74227ef147463a3d3c843e3f0143b8cf4a8d35e07ca897d638ca8c5301",
       "size": 2035904,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -14877,7 +14878,7 @@
       "release": "crux-v0.1.1",
       "sha256": "e8c2a34c887ad00bc685246afeae1bdd30141dc99ea8b1cec9bdf84ed4d96ce5",
       "size": 2031616,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -15090,8 +15091,7 @@
           "signer": null,
           "first_seen": null,
           "scanned_at": null,
-          "url": "https://opentip.kaspersky.com/e8c2a34c887ad00bc685246afeae1bdd30141dc99ea8b1cec9bdf84ed4d96ce5/",
-          "stale": true
+          "url": "https://opentip.kaspersky.com/e8c2a34c887ad00bc685246afeae1bdd30141dc99ea8b1cec9bdf84ed4d96ce5/"
         },
         "hybridanalysis": {
           "status": "ok",
@@ -15119,7 +15119,7 @@
       "release": "crux-v0.1.1",
       "sha256": "f658e63eed332307a160b6d8ba631b65fb4fc3a106472b4ecde0309f87ac3ff6",
       "size": 2035200,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -15467,28 +15467,28 @@
       }
     },
     {
-      "id": "xiii-accessories-with-stats-0-1-0-cws",
-      "name": "xiii-accessories-with-stats-0.1.0.cws",
+      "id": "xiii-accessories-with-stats-0-1-1-cws",
+      "name": "xiii-accessories-with-stats-0.1.1.cws",
       "container": null,
       "product": "accessories-with-stats",
-      "version": "0.1.0",
-      "release": "accessories-with-stats-v0.1.0",
-      "sha256": "a940057d6e07b097789e728554590558ad749a39a3cb842d316d8d81bb20cbd1",
-      "size": 1630361,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "version": "0.1.1",
+      "release": "accessories-with-stats-v0.1.1",
+      "sha256": "f50104d882e34d6051504a0dabee6bf4928754f1690c2b9b7e6440ce41c39e70",
+      "size": 852653,
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
           "stats": {
             "malicious": 0,
             "suspicious": 0,
-            "undetected": 61,
+            "undetected": 60,
             "harmless": 0,
-            "type-unsupported": 14
+            "type-unsupported": 13
           },
           "flagged": [],
-          "scanned_at": "2026-11-02T01:07:28.000Z",
-          "url": "https://www.virustotal.com/gui/file/a940057d6e07b097789e728554590558ad749a39a3cb842d316d8d81bb20cbd1",
+          "scanned_at": "2026-12-20T17:34:39.000Z",
+          "url": "https://www.virustotal.com/gui/file/f50104d882e34d6051504a0dabee6bf4928754f1690c2b9b7e6440ce41c39e70",
           "details": {
             "tags": [],
             "threat": null,
@@ -15617,8 +15617,8 @@
             }
           ],
           "flagged": [],
-          "scanned_at": "2026-11-02T01:02:21.757Z",
-          "url": "https://metadefender.com/results/hash/a940057d6e07b097789e728554590558ad749a39a3cb842d316d8d81bb20cbd1"
+          "scanned_at": "2026-12-20T17:29:58.559Z",
+          "url": "https://metadefender.com/results/hash/f50104d882e34d6051504a0dabee6bf4928754f1690c2b9b7e6440ce41c39e70"
         },
         "kaspersky": {
           "status": "ok",
@@ -15630,11 +15630,11 @@
           "signer": null,
           "first_seen": null,
           "scanned_at": null,
-          "url": "https://opentip.kaspersky.com/a940057d6e07b097789e728554590558ad749a39a3cb842d316d8d81bb20cbd1/"
+          "url": "https://opentip.kaspersky.com/f50104d882e34d6051504a0dabee6bf4928754f1690c2b9b7e6440ce41c39e70/"
         },
         "hybridanalysis": {
           "status": "error",
-          "error": "sandbox analysis failed: File \"xiii-accessories-with-stats-0.1.0.cws\" was detected as \"raw data\", this fo"
+          "error": "sandbox analysis failed: File \"xiii-accessories-with-stats-0.1.1.cws\" was detected as \"raw data\", this fo"
         },
         "triage": {
           "status": "not configured"
@@ -15650,7 +15650,7 @@
       "release": "accessorize-v0.1.0",
       "sha256": "d051ca559f09cf41b9aed7fbc87783d3a90e2f03d070cea92c7b46740c9bc8e3",
       "size": 2879287,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -15825,7 +15825,7 @@
       "release": "accessorize-xiii2-v0.1.0",
       "sha256": "b2af45001e60465877b24388065fb0a3609962c57a23130717e422e808e53c58",
       "size": 4342216,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -16008,7 +16008,7 @@
       "release": "crystal-clear-v0.1.2",
       "sha256": "636e9a398b4fabe41c9f12d525ee352571ac3b26bd3f7049afa5e67026efae3d",
       "size": 828354,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -16183,7 +16183,7 @@
       "release": "crystal-clear-v0.1.0",
       "sha256": "a6f4cd1c98b58b9c16ba7aa329c79eed3da7f28c87955edfaca593845017ae3a",
       "size": 2714047,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -16358,7 +16358,7 @@
       "release": "drop-changes-v0.1.0",
       "sha256": "42fa67d03bca6fa375594644b34c0b1e9f824f19d1bff2938d3c49ae1105b74e",
       "size": 2817497,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -16533,7 +16533,7 @@
       "release": "hard-mode-v0.1.0",
       "sha256": "cdc54f964e5115bd69c63e1956e54fa5535232c824bc1a8a0ee2da5026799441",
       "size": 2688430,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -16708,7 +16708,7 @@
       "release": "honey-i-shrunk-the-hud-v0.1.0",
       "sha256": "8884b9aaa400c45c232e3c851b8cb092f2435476b405ec52550c90dde21b1cad",
       "size": 2708647,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -16883,7 +16883,7 @@
       "release": "honey-i-shrunk-the-hud-xiii2-v0.2.0",
       "sha256": "e23d43176767c191e8d97d4d5df3cdeb557da0605f2f3da5c048f95bce4f0ad8",
       "size": 4330066,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -17058,7 +17058,7 @@
       "release": "loot-your-way-v0.2.0",
       "sha256": "b6ffbf4dc26b911872e3fa994d3dab398d89ddab048bd81b4c6a29118502e74b",
       "size": 2856059,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -17241,7 +17241,7 @@
       "release": "loot-your-way-lr-v0.2.0",
       "sha256": "e28cbdae7b413ffe43c3cd7b3c9ea0a5517193c940e1882a0443bf84aadb8da7",
       "size": 5884909,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -17416,7 +17416,7 @@
       "release": "loot-your-way-xiii2-v0.2.0",
       "sha256": "e6042952dc4b2e7d8b81d7093b202c6699e63ef473cd989c72a07ec01e45e709",
       "size": 4441579,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -17591,7 +17591,7 @@
       "release": "mod-settings-v0.1.0",
       "sha256": "d7649080a9cdc382d5686db9686f8e3e3a74b527c9062cc019afce0bd690e21e",
       "size": 2701837,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -17758,30 +17758,32 @@
       }
     },
     {
-      "id": "no-post-battle-heal-0-2-0-cws",
-      "name": "no-post-battle-heal-0.2.0.cws",
+      "id": "no-post-battle-heal-0-2-1-cws",
+      "name": "no-post-battle-heal-0.2.1.cws",
       "container": null,
       "product": "no-post-battle-heal",
-      "version": "0.2.0",
-      "release": "no-post-battle-heal-v0.2.0",
-      "sha256": "85d284346757a3cf2c11744e40e9e6b09896d4897bc357d29346473217cf8b14",
-      "size": 2812294,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "version": "0.2.1",
+      "release": "no-post-battle-heal-v0.2.1",
+      "sha256": "15a5a3bcab9a16940377fd545de84e138ac1d9f30f121b2c7029b0c40eef1377",
+      "size": 1940759,
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
           "stats": {
             "malicious": 0,
             "suspicious": 0,
-            "undetected": 61,
+            "undetected": 60,
             "harmless": 0,
-            "type-unsupported": 14
+            "type-unsupported": 13
           },
           "flagged": [],
-          "scanned_at": "2026-11-02T01:11:43.000Z",
-          "url": "https://www.virustotal.com/gui/file/85d284346757a3cf2c11744e40e9e6b09896d4897bc357d29346473217cf8b14",
+          "scanned_at": "2026-12-20T17:38:09.000Z",
+          "url": "https://www.virustotal.com/gui/file/15a5a3bcab9a16940377fd545de84e138ac1d9f30f121b2c7029b0c40eef1377",
           "details": {
-            "tags": [],
+            "tags": [
+              "cab"
+            ],
             "threat": null,
             "sandboxes": [],
             "yara": [],
@@ -17908,8 +17910,8 @@
             }
           ],
           "flagged": [],
-          "scanned_at": "2026-11-02T01:04:12.297Z",
-          "url": "https://metadefender.com/results/hash/85d284346757a3cf2c11744e40e9e6b09896d4897bc357d29346473217cf8b14"
+          "scanned_at": "2026-12-20T17:31:29.684Z",
+          "url": "https://metadefender.com/results/hash/15a5a3bcab9a16940377fd545de84e138ac1d9f30f121b2c7029b0c40eef1377"
         },
         "kaspersky": {
           "status": "ok",
@@ -17921,11 +17923,11 @@
           "signer": null,
           "first_seen": null,
           "scanned_at": null,
-          "url": "https://opentip.kaspersky.com/85d284346757a3cf2c11744e40e9e6b09896d4897bc357d29346473217cf8b14/"
+          "url": "https://opentip.kaspersky.com/15a5a3bcab9a16940377fd545de84e138ac1d9f30f121b2c7029b0c40eef1377/"
         },
         "hybridanalysis": {
           "status": "error",
-          "error": "sandbox analysis failed: File \"no-post-battle-heal-0.2.0.cws\" was detected as \"raw data\", this format is "
+          "error": "sandbox analysis failed: File \"no-post-battle-heal-0.2.1.cws\" was detected as \"raw data\", this format is "
         },
         "triage": {
           "status": "not configured"
@@ -17941,7 +17943,7 @@
       "release": "pain-your-way-v0.2.0",
       "sha256": "5cf148049eaa0c638aa637f985713f4e9f9d7811f47595f0d8523fa11033953a",
       "size": 2735441,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -18116,7 +18118,7 @@
       "release": "pain-your-way-lr-v0.2.0",
       "sha256": "597f3d9dee06fa20208ba5545ed84d946c680b1195115a415f89397e48d3ae2d",
       "size": 5855700,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -18291,7 +18293,7 @@
       "release": "pain-your-way-xiii2-v0.2.0",
       "sha256": "060a87b536debbce26eb09e75d2fa086f92297ef12a9812556d9b3f63547ba42",
       "size": 4379458,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -18458,15 +18460,15 @@
       }
     },
     {
-      "id": "paradigm-tuning-0-2-0-cws",
-      "name": "paradigm-tuning-0.2.0.cws",
+      "id": "paradigm-tuning-0-2-1-cws",
+      "name": "paradigm-tuning-0.2.1.cws",
       "container": null,
       "product": "paradigm-tuning",
-      "version": "0.2.0",
-      "release": "paradigm-tuning-v0.2.0",
-      "sha256": "ebf1e82334ef9cbd56c99e416f4519ddc2932c3a4e3019f7adcf4c828efa733a",
-      "size": 2773865,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "version": "0.2.1",
+      "release": "paradigm-tuning-v0.2.1",
+      "sha256": "313771d160dba6873c9e842a7d98a66d127e61f5111ab521db1aa062433603be",
+      "size": 1985813,
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -18475,11 +18477,11 @@
             "suspicious": 0,
             "undetected": 61,
             "harmless": 0,
-            "type-unsupported": 14
+            "type-unsupported": 12
           },
           "flagged": [],
-          "scanned_at": "2026-11-02T01:13:43.000Z",
-          "url": "https://www.virustotal.com/gui/file/ebf1e82334ef9cbd56c99e416f4519ddc2932c3a4e3019f7adcf4c828efa733a",
+          "scanned_at": "2026-12-20T17:39:25.000Z",
+          "url": "https://www.virustotal.com/gui/file/313771d160dba6873c9e842a7d98a66d127e61f5111ab521db1aa062433603be",
           "details": {
             "tags": [],
             "threat": null,
@@ -18608,8 +18610,8 @@
             }
           ],
           "flagged": [],
-          "scanned_at": "2026-11-02T01:05:04.308Z",
-          "url": "https://metadefender.com/results/hash/ebf1e82334ef9cbd56c99e416f4519ddc2932c3a4e3019f7adcf4c828efa733a"
+          "scanned_at": "2026-12-20T17:32:02.065Z",
+          "url": "https://metadefender.com/results/hash/313771d160dba6873c9e842a7d98a66d127e61f5111ab521db1aa062433603be"
         },
         "kaspersky": {
           "status": "ok",
@@ -18621,11 +18623,11 @@
           "signer": null,
           "first_seen": null,
           "scanned_at": null,
-          "url": "https://opentip.kaspersky.com/ebf1e82334ef9cbd56c99e416f4519ddc2932c3a4e3019f7adcf4c828efa733a/"
+          "url": "https://opentip.kaspersky.com/313771d160dba6873c9e842a7d98a66d127e61f5111ab521db1aa062433603be/"
         },
         "hybridanalysis": {
           "status": "error",
-          "error": "sandbox analysis failed: File \"paradigm-tuning-0.2.0.cws\" was detected as \"raw data\", this format is not "
+          "error": "sandbox analysis failed: File \"paradigm-tuning-0.2.1.cws\" was detected as \"raw data\", this format is not "
         },
         "triage": {
           "status": "not configured"
@@ -18633,28 +18635,28 @@
       }
     },
     {
-      "id": "seventh-ark-0-1-0-cws",
-      "name": "seventh-ark-0.1.0.cws",
+      "id": "seventh-ark-0-1-1-cws",
+      "name": "seventh-ark-0.1.1.cws",
       "container": null,
       "product": "seventh-ark",
-      "version": "0.1.0",
-      "release": "seventh-ark-v0.1.0",
-      "sha256": "530c5fe784986e1d8f657e4b84c2fc92285f3325d5e2212bd807b4316b9de9e4",
-      "size": 2344388,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "version": "0.1.1",
+      "release": "seventh-ark-v0.1.1",
+      "sha256": "0e2f509e49f961a8bf18d04a56d5c5925fbdbbcb93b13f825f34a4e47a1c893e",
+      "size": 2093663,
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
           "stats": {
             "malicious": 0,
             "suspicious": 0,
-            "undetected": 61,
+            "undetected": 56,
             "harmless": 0,
-            "type-unsupported": 14
+            "type-unsupported": 13
           },
           "flagged": [],
-          "scanned_at": "2026-11-02T01:14:13.000Z",
-          "url": "https://www.virustotal.com/gui/file/530c5fe784986e1d8f657e4b84c2fc92285f3325d5e2212bd807b4316b9de9e4",
+          "scanned_at": "2026-12-20T17:39:54.000Z",
+          "url": "https://www.virustotal.com/gui/file/0e2f509e49f961a8bf18d04a56d5c5925fbdbbcb93b13f825f34a4e47a1c893e",
           "details": {
             "tags": [],
             "threat": null,
@@ -18783,8 +18785,8 @@
             }
           ],
           "flagged": [],
-          "scanned_at": "2026-11-02T01:05:17.354Z",
-          "url": "https://metadefender.com/results/hash/530c5fe784986e1d8f657e4b84c2fc92285f3325d5e2212bd807b4316b9de9e4"
+          "scanned_at": "2026-12-20T17:32:15.069Z",
+          "url": "https://metadefender.com/results/hash/0e2f509e49f961a8bf18d04a56d5c5925fbdbbcb93b13f825f34a4e47a1c893e"
         },
         "kaspersky": {
           "status": "ok",
@@ -18796,19 +18798,11 @@
           "signer": null,
           "first_seen": null,
           "scanned_at": null,
-          "url": "https://opentip.kaspersky.com/530c5fe784986e1d8f657e4b84c2fc92285f3325d5e2212bd807b4316b9de9e4/"
+          "url": "https://opentip.kaspersky.com/0e2f509e49f961a8bf18d04a56d5c5925fbdbbcb93b13f825f34a4e47a1c893e/"
         },
         "hybridanalysis": {
-          "status": "ok",
-          "verdict": "no specific threat",
-          "threat_score": null,
-          "av_detect": null,
-          "family": null,
-          "environment": "Windows 10 64 bit",
-          "tags": [],
-          "flagged": [],
-          "scanned_at": null,
-          "url": "https://hybrid-analysis.com/sample/530c5fe784986e1d8f657e4b84c2fc92285f3325d5e2212bd807b4316b9de9e4"
+          "status": "error",
+          "error": "sandbox analysis failed: File \"seventh-ark-0.1.1.cws\" was detected as \"raw data\", this format is not supp"
         },
         "triage": {
           "status": "not configured"
@@ -18824,7 +18818,7 @@
       "release": "strike-a-pose-v0.2.1",
       "sha256": "63ba0dcac1cd27a63ebc8f69493bee46d1bf36b6632f02975d519942a36d193b",
       "size": 1012729,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -18999,7 +18993,7 @@
       "release": "strike-a-pose-v0.2.1",
       "sha256": "365bd2025c0f85b2aa38188598b06d7e4c5e2176c176290f8877802a119e2a4b",
       "size": 1012729,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -19174,7 +19168,7 @@
       "release": "strike-a-pose-v0.2.1",
       "sha256": "4e985de6125c1617fce3a2c1a9f3dc8274983cb19dc4b6884f414fd931576b68",
       "size": 1012729,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -19357,7 +19351,7 @@
       "release": "strike-a-pose-v0.1.0",
       "sha256": "bcc7bfdca85aa2fcc5722d06e75e39ef532c4dfbf9ca8223afb45b36ee033f34",
       "size": 1292431,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
@@ -19532,7 +19526,7 @@
       "release": "xiii2-ui-scale-v0.1.0",
       "sha256": "5bfb599e2d83a652e405a092ef88665491508bf88ed53de93a3352443eac44ae",
       "size": 1081192,
-      "scanned_at": "2026-12-14T22:59:43.278Z",
+      "scanned_at": "2026-12-20T18:06:56.804Z",
       "scans": {
         "virustotal": {
           "status": "ok",
