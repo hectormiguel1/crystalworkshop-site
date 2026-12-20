@@ -345,7 +345,7 @@ test('stageItem builds the package, changelog and description', async () => {
   assert.equal(r.skip, false);
   assert.equal(r.zip, 'stage/a.cws.zip');
   assert.equal(r.changelog, '- Renamed.\n- Works on XIII-2.');
-  assert.match(r.description, /^XIII - Loot Your Way 0\.2\.0 for FINAL FANTASY XIII \(Steam\)\. Needs PulseDepot 0\.2\.0-beta or newer\. SHA-256: /);
+  assert.match(r.description, /^XIII - Loot Your Way 0\.2\.0 for FINAL FANTASY XIII \(Steam\)\. Needs PulseDepot 0\.2\.1-beta or newer\. SHA-256: /);
   const entries = zipEntries(c.written['stage/a.cws.zip']);
   assert.deepEqual(entries.map((e) => e.name), ['a.cws']);
   assert.equal(entries[0].read().toString(), 'shard bytes');
