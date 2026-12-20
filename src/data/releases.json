@@ -612,9 +612,9 @@
       "name": "Crystal Clear",
       "title": "Crystal Clear",
       "kind": "mod",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "stage": "release",
-      "date": "2026-11-01",
+      "date": "2026-12-05",
       "games": [
         "xiii"
       ],
@@ -624,7 +624,7 @@
         }
       ],
       "summary": "Makes menus, icons and text crisper when FINAL FANTASY XIII runs above 1280x720. The game enlarges its menu art and text at higher resolutions; Crystal Clear keeps them crisp instead of blurry.",
-      "tag": "crystal-clear-v0.1.0",
+      "tag": "crystal-clear-v0.1.2",
       "docs": "mods/crystal-clear",
       "icon": "shard",
       "requires": [
@@ -633,23 +633,25 @@
       ],
       "platforms": {
         "windows": {
-          "file": "crystal-clear-0.1.0.cws",
-          "bytes": 2714047,
-          "sha256": "a6f4cd1c98b58b9c16ba7aa329c79eed3da7f28c87955edfaca593845017ae3a",
+          "file": "xiii-crystal-clear-0.1.2.cws",
+          "bytes": 828354,
+          "sha256": "636e9a398b4fabe41c9f12d525ee352571ac3b26bd3f7049afa5e67026efae3d",
+          "url": "https://releases.crystalworkshop.dev/releases/crystal-clear/0.1.2/xiii-crystal-clear-0.1.2.cws",
           "requirements": [
             "FINAL FANTASY XIII, Steam version, on Windows or on Linux (Proton).",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.",
+            "**PulseDepot** (0.2.1-beta or newer; 0.3.1-beta or newer for offline settings and presets), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.",
             "The art sharpening needs DXVK or a modern GPU. Otherwise the art stays as in the retail game and only text is sharpened."
           ],
           "label": "Windows"
         },
         "linux": {
-          "file": "crystal-clear-0.1.0.cws",
-          "bytes": 2714047,
-          "sha256": "a6f4cd1c98b58b9c16ba7aa329c79eed3da7f28c87955edfaca593845017ae3a",
+          "file": "xiii-crystal-clear-0.1.2.cws",
+          "bytes": 828354,
+          "sha256": "636e9a398b4fabe41c9f12d525ee352571ac3b26bd3f7049afa5e67026efae3d",
+          "url": "https://releases.crystalworkshop.dev/releases/crystal-clear/0.1.2/xiii-crystal-clear-0.1.2.cws",
           "requirements": [
             "FINAL FANTASY XIII, Steam version, on Windows or on Linux (Proton).",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.",
+            "**PulseDepot** (0.2.1-beta or newer; 0.3.1-beta or newer for offline settings and presets), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.",
             "The art sharpening needs DXVK or a modern GPU. Otherwise the art stays as in the retail game and only text is sharpened.",
             "**Proton:** without NovaFix, the game’s Steam launch options need `WINEDLLOVERRIDES=\"version=n,b\" %command%` so Crux loads."
           ],
@@ -767,9 +769,9 @@
       "name": "XIII — Loot Your Way",
       "title": "XIII — Loot Your Way",
       "kind": "mod",
-      "version": "0.2.0",
+      "version": "0.2.5",
       "stage": "release",
-      "date": "2026-11-01",
+      "date": "2026-12-20",
       "games": [
         "xiii"
       ],
@@ -779,7 +781,7 @@
         }
       ],
       "summary": "Choose what FINAL FANTASY XIII (Steam) gives you after battles and from treasure.",
-      "tag": "loot-your-way-v0.2.0",
+      "tag": "loot-your-way-v0.2.5",
       "docs": "mods/loot-your-way",
       "icon": "shard",
       "requires": [
@@ -788,22 +790,24 @@
       ],
       "platforms": {
         "windows": {
-          "file": "xiii-loot-your-way-0.2.0.cws",
-          "bytes": 2856059,
-          "sha256": "b6ffbf4dc26b911872e3fa994d3dab398d89ddab048bd81b4c6a29118502e74b",
+          "file": "xiii-loot-your-way-0.2.5.cws",
+          "bytes": 959455,
+          "sha256": "b27823a73c6bbf3c36e5d388ca13613a8344d370866d04ebdd1f480ddfcd9c4e",
+          "url": "https://releases.crystalworkshop.dev/releases/loot-your-way/0.2.5/xiii-loot-your-way-0.2.5.cws",
           "requirements": [
             "FINAL FANTASY XIII, Steam version, on Windows or on Linux (Proton).",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu."
+            "**PulseDepot** (0.2.1-beta or newer; 0.3.1-beta or newer for offline settings and presets), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu."
           ],
           "label": "Windows"
         },
         "linux": {
-          "file": "xiii-loot-your-way-0.2.0.cws",
-          "bytes": 2856059,
-          "sha256": "b6ffbf4dc26b911872e3fa994d3dab398d89ddab048bd81b4c6a29118502e74b",
+          "file": "xiii-loot-your-way-0.2.5.cws",
+          "bytes": 959455,
+          "sha256": "b27823a73c6bbf3c36e5d388ca13613a8344d370866d04ebdd1f480ddfcd9c4e",
+          "url": "https://releases.crystalworkshop.dev/releases/loot-your-way/0.2.5/xiii-loot-your-way-0.2.5.cws",
           "requirements": [
             "FINAL FANTASY XIII, Steam version, on Windows or on Linux (Proton).",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.",
+            "**PulseDepot** (0.2.1-beta or newer; 0.3.1-beta or newer for offline settings and presets), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.",
             "**Proton:** without NovaFix, the game’s Steam launch options need `WINEDLLOVERRIDES=\"version=n,b\" %command%` so Crux loads."
           ],
           "label": "Linux (Proton)"
@@ -887,9 +891,9 @@
       "name": "LIGHTNING RETURNS — Loot Your Way",
       "title": "LIGHTNING RETURNS — Loot Your Way",
       "kind": "mod",
-      "version": "0.2.0",
+      "version": "0.2.5",
       "stage": "release",
-      "date": "2026-11-01",
+      "date": "2026-12-20",
       "games": [
         "lr"
       ],
@@ -899,7 +903,7 @@
         }
       ],
       "summary": "Choose what LIGHTNING RETURNS: FINAL FANTASY XIII gives you after battles and from treasure.",
-      "tag": "loot-your-way-lr-v0.2.0",
+      "tag": "loot-your-way-v0.2.5",
       "docs": "mods/loot-your-way",
       "icon": "shard",
       "requires": [
@@ -908,22 +912,24 @@
       ],
       "platforms": {
         "windows": {
-          "file": "lr-loot-your-way-0.2.0.cws",
-          "bytes": 5884909,
-          "sha256": "e28cbdae7b413ffe43c3cd7b3c9ea0a5517193c940e1882a0443bf84aadb8da7",
+          "file": "lr-loot-your-way-0.2.5.cws",
+          "bytes": 865550,
+          "sha256": "b3c3a3e0da0a72f1746bbbed50b0e56fedae7cb093bbd93a87ffb9aeaace8562",
+          "url": "https://releases.crystalworkshop.dev/releases/loot-your-way/0.2.5/lr-loot-your-way-0.2.5.cws",
           "requirements": [
             "LIGHTNING RETURNS: FINAL FANTASY XIII, Steam version, on Windows or on Linux (Proton).",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu."
+            "**PulseDepot** (0.2.1-beta or newer; 0.3.1-beta or newer for offline settings and presets), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu."
           ],
           "label": "Windows"
         },
         "linux": {
-          "file": "lr-loot-your-way-0.2.0.cws",
-          "bytes": 5884909,
-          "sha256": "e28cbdae7b413ffe43c3cd7b3c9ea0a5517193c940e1882a0443bf84aadb8da7",
+          "file": "lr-loot-your-way-0.2.5.cws",
+          "bytes": 865550,
+          "sha256": "b3c3a3e0da0a72f1746bbbed50b0e56fedae7cb093bbd93a87ffb9aeaace8562",
+          "url": "https://releases.crystalworkshop.dev/releases/loot-your-way/0.2.5/lr-loot-your-way-0.2.5.cws",
           "requirements": [
             "LIGHTNING RETURNS: FINAL FANTASY XIII, Steam version, on Windows or on Linux (Proton).",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.",
+            "**PulseDepot** (0.2.1-beta or newer; 0.3.1-beta or newer for offline settings and presets), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.",
             "**Proton:** without NovaFix, the game’s Steam launch options need `WINEDLLOVERRIDES=\"version=n,b\" %command%` so Crux loads."
           ],
           "label": "Linux (Proton)"
@@ -936,9 +942,9 @@
       "name": "XIII-2 — Loot Your Way",
       "title": "XIII-2 — Loot Your Way",
       "kind": "mod",
-      "version": "0.2.0",
+      "version": "0.2.5",
       "stage": "release",
-      "date": "2026-11-01",
+      "date": "2026-12-20",
       "games": [
         "xiii2"
       ],
@@ -952,7 +958,7 @@
         }
       ],
       "summary": "Choose what FINAL FANTASY XIII-2 gives you after battles and from treasure.",
-      "tag": "loot-your-way-xiii2-v0.2.0",
+      "tag": "loot-your-way-v0.2.5",
       "docs": "mods/loot-your-way",
       "icon": "shard",
       "requires": [
@@ -961,24 +967,26 @@
       ],
       "platforms": {
         "windows": {
-          "file": "xiii2-loot-your-way-0.2.0.cws",
-          "bytes": 4441579,
-          "sha256": "e6042952dc4b2e7d8b81d7093b202c6699e63ef473cd989c72a07ec01e45e709",
+          "file": "xiii2-loot-your-way-0.2.5.cws",
+          "bytes": 938013,
+          "sha256": "9fc8dc449028e67f632cd83e5aaf45f90c8da336af5e9f0c5341ed2e0a11d595",
+          "url": "https://releases.crystalworkshop.dev/releases/loot-your-way/0.2.5/xiii2-loot-your-way-0.2.5.cws",
           "requirements": [
             "FINAL FANTASY XIII-2, Steam version, on Windows or on Linux (Proton).",
             "The Microsoft Store version is experimental and not tested yet.",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu."
+            "**PulseDepot** (0.2.1-beta or newer; 0.3.1-beta or newer for offline settings and presets), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu."
           ],
           "label": "Windows"
         },
         "linux": {
-          "file": "xiii2-loot-your-way-0.2.0.cws",
-          "bytes": 4441579,
-          "sha256": "e6042952dc4b2e7d8b81d7093b202c6699e63ef473cd989c72a07ec01e45e709",
+          "file": "xiii2-loot-your-way-0.2.5.cws",
+          "bytes": 938013,
+          "sha256": "9fc8dc449028e67f632cd83e5aaf45f90c8da336af5e9f0c5341ed2e0a11d595",
+          "url": "https://releases.crystalworkshop.dev/releases/loot-your-way/0.2.5/xiii2-loot-your-way-0.2.5.cws",
           "requirements": [
             "FINAL FANTASY XIII-2, Steam version, on Windows or on Linux (Proton).",
             "The Microsoft Store version is experimental and not tested yet.",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.",
+            "**PulseDepot** (0.2.1-beta or newer; 0.3.1-beta or newer for offline settings and presets), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.",
             "**Proton:** without NovaFix, the game’s Steam launch options need `WINEDLLOVERRIDES=\"version=n,b\" %command%` so Crux loads."
           ],
           "label": "Linux (Proton)"
@@ -1048,9 +1056,9 @@
       "name": "XIII — Pain Your Way",
       "title": "XIII — Pain Your Way",
       "kind": "mod",
-      "version": "0.2.0",
+      "version": "0.2.3",
       "stage": "release",
-      "date": "2026-11-01",
+      "date": "2026-12-20",
       "games": [
         "xiii"
       ],
@@ -1060,7 +1068,7 @@
         }
       ],
       "summary": "Pain Your Way makes the enemies in FINAL FANTASY XIII (Steam) tougher.",
-      "tag": "pain-your-way-v0.2.0",
+      "tag": "pain-your-way-v0.2.3",
       "docs": "mods/pain-your-way",
       "icon": "shard",
       "requires": [
@@ -1069,22 +1077,24 @@
       ],
       "platforms": {
         "windows": {
-          "file": "xiii-pain-your-way-0.2.0.cws",
-          "bytes": 2735441,
-          "sha256": "5cf148049eaa0c638aa637f985713f4e9f9d7811f47595f0d8523fa11033953a",
+          "file": "xiii-pain-your-way-0.2.3.cws",
+          "bytes": 854057,
+          "sha256": "08fec7b3be83c5e65c5545738650e336ec0580def272e88aa490b5692d851b08",
+          "url": "https://releases.crystalworkshop.dev/releases/pain-your-way/0.2.3/xiii-pain-your-way-0.2.3.cws",
           "requirements": [
             "FINAL FANTASY XIII, Steam version, on Windows or on Linux (Proton).",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu."
+            "**PulseDepot** (0.2.1-beta or newer; 0.3.1-beta or newer for offline settings and presets), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu."
           ],
           "label": "Windows"
         },
         "linux": {
-          "file": "xiii-pain-your-way-0.2.0.cws",
-          "bytes": 2735441,
-          "sha256": "5cf148049eaa0c638aa637f985713f4e9f9d7811f47595f0d8523fa11033953a",
+          "file": "xiii-pain-your-way-0.2.3.cws",
+          "bytes": 854057,
+          "sha256": "08fec7b3be83c5e65c5545738650e336ec0580def272e88aa490b5692d851b08",
+          "url": "https://releases.crystalworkshop.dev/releases/pain-your-way/0.2.3/xiii-pain-your-way-0.2.3.cws",
           "requirements": [
             "FINAL FANTASY XIII, Steam version, on Windows or on Linux (Proton).",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.",
+            "**PulseDepot** (0.2.1-beta or newer; 0.3.1-beta or newer for offline settings and presets), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.",
             "**Proton:** without NovaFix, the game’s Steam launch options need `WINEDLLOVERRIDES=\"version=n,b\" %command%` so Crux loads."
           ],
           "label": "Linux (Proton)"
@@ -1126,9 +1136,9 @@
       "name": "LIGHTNING RETURNS — Pain Your Way",
       "title": "LIGHTNING RETURNS — Pain Your Way",
       "kind": "mod",
-      "version": "0.2.0",
+      "version": "0.2.3",
       "stage": "release",
-      "date": "2026-11-01",
+      "date": "2026-12-20",
       "games": [
         "lr"
       ],
@@ -1138,7 +1148,7 @@
         }
       ],
       "summary": "Pain Your Way makes the enemies in LIGHTNING RETURNS: FINAL FANTASY XIII tougher. The HP, Strength and Magic multipliers apply on top of the difficulty you picked.",
-      "tag": "pain-your-way-lr-v0.2.0",
+      "tag": "pain-your-way-v0.2.3",
       "docs": "mods/pain-your-way",
       "icon": "shard",
       "requires": [
@@ -1147,22 +1157,24 @@
       ],
       "platforms": {
         "windows": {
-          "file": "lr-pain-your-way-0.2.0.cws",
-          "bytes": 5855700,
-          "sha256": "597f3d9dee06fa20208ba5545ed84d946c680b1195115a415f89397e48d3ae2d",
+          "file": "lr-pain-your-way-0.2.3.cws",
+          "bytes": 828513,
+          "sha256": "d995ac35c5973b6b2887e263b3c017cb3dcc9aedbf7a2ca37a52bf3f69438ac4",
+          "url": "https://releases.crystalworkshop.dev/releases/pain-your-way/0.2.3/lr-pain-your-way-0.2.3.cws",
           "requirements": [
             "LIGHTNING RETURNS: FINAL FANTASY XIII, Steam version, on Windows or on Linux (Proton).",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu."
+            "**PulseDepot** (0.2.1-beta or newer; 0.3.1-beta or newer for offline settings and presets), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu."
           ],
           "label": "Windows"
         },
         "linux": {
-          "file": "lr-pain-your-way-0.2.0.cws",
-          "bytes": 5855700,
-          "sha256": "597f3d9dee06fa20208ba5545ed84d946c680b1195115a415f89397e48d3ae2d",
+          "file": "lr-pain-your-way-0.2.3.cws",
+          "bytes": 828513,
+          "sha256": "d995ac35c5973b6b2887e263b3c017cb3dcc9aedbf7a2ca37a52bf3f69438ac4",
+          "url": "https://releases.crystalworkshop.dev/releases/pain-your-way/0.2.3/lr-pain-your-way-0.2.3.cws",
           "requirements": [
             "LIGHTNING RETURNS: FINAL FANTASY XIII, Steam version, on Windows or on Linux (Proton).",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.",
+            "**PulseDepot** (0.2.1-beta or newer; 0.3.1-beta or newer for offline settings and presets), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.",
             "**Proton:** without NovaFix, the game’s Steam launch options need `WINEDLLOVERRIDES=\"version=n,b\" %command%` so Crux loads."
           ],
           "label": "Linux (Proton)"
@@ -1175,9 +1187,9 @@
       "name": "XIII-2 — Pain Your Way",
       "title": "XIII-2 — Pain Your Way",
       "kind": "mod",
-      "version": "0.2.0",
+      "version": "0.2.3",
       "stage": "release",
-      "date": "2026-11-01",
+      "date": "2026-12-20",
       "games": [
         "xiii2"
       ],
@@ -1191,7 +1203,7 @@
         }
       ],
       "summary": "Pain Your Way makes the enemies in FINAL FANTASY XIII-2 tougher.",
-      "tag": "pain-your-way-xiii2-v0.2.0",
+      "tag": "pain-your-way-v0.2.3",
       "docs": "mods/pain-your-way",
       "icon": "shard",
       "requires": [
@@ -1200,24 +1212,26 @@
       ],
       "platforms": {
         "windows": {
-          "file": "xiii2-pain-your-way-0.2.0.cws",
-          "bytes": 4379458,
-          "sha256": "060a87b536debbce26eb09e75d2fa086f92297ef12a9812556d9b3f63547ba42",
+          "file": "xiii2-pain-your-way-0.2.3.cws",
+          "bytes": 847005,
+          "sha256": "cafb18f0c2bf10d590ac656e28de49391291928eaf7180fb5341c9962dab0c74",
+          "url": "https://releases.crystalworkshop.dev/releases/pain-your-way/0.2.3/xiii2-pain-your-way-0.2.3.cws",
           "requirements": [
             "FINAL FANTASY XIII-2, Steam version, on Windows or on Linux (Proton).",
             "The Microsoft Store version is experimental and not tested yet.",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu."
+            "**PulseDepot** (0.2.1-beta or newer; 0.3.1-beta or newer for offline settings and presets), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu."
           ],
           "label": "Windows"
         },
         "linux": {
-          "file": "xiii2-pain-your-way-0.2.0.cws",
-          "bytes": 4379458,
-          "sha256": "060a87b536debbce26eb09e75d2fa086f92297ef12a9812556d9b3f63547ba42",
+          "file": "xiii2-pain-your-way-0.2.3.cws",
+          "bytes": 847005,
+          "sha256": "cafb18f0c2bf10d590ac656e28de49391291928eaf7180fb5341c9962dab0c74",
+          "url": "https://releases.crystalworkshop.dev/releases/pain-your-way/0.2.3/xiii2-pain-your-way-0.2.3.cws",
           "requirements": [
             "FINAL FANTASY XIII-2, Steam version, on Windows or on Linux (Proton).",
             "The Microsoft Store version is experimental and not tested yet.",
-            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.",
+            "**PulseDepot** (0.2.1-beta or newer; 0.3.1-beta or newer for offline settings and presets), the mod manager. It also installs **Crux**, which loads this mod in the game and adds the in-game **Mod Settings** menu.",
             "**Proton:** without NovaFix, the game’s Steam launch options need `WINEDLLOVERRIDES=\"version=n,b\" %command%` so Crux loads."
           ],
           "label": "Linux (Proton)"
@@ -1381,6 +1395,102 @@
         }
       },
       "screenshots": []
+    },
+    {
+      "id": "strike-a-pose-xiii2",
+      "name": "XIII-2 — Strike a Pose",
+      "title": "XIII-2 — Strike a Pose",
+      "kind": "mod",
+      "version": "TODO",
+      "stage": "release",
+      "date": "TODO",
+      "games": [
+        "xiii2"
+      ],
+      "stores": [
+        {
+          "name": "Steam"
+        }
+      ],
+      "summary": "Limited experimental build of Strike a Pose for FINAL FANTASY XIII-2: the photo mode menu and step-by-step navigation only, without camera or character tools.",
+      "tag": "TODO",
+      "docs": "mods/strike-a-pose",
+      "icon": "shard",
+      "requires": [
+        "pulsedepot",
+        "crux"
+      ],
+      "platforms": {
+        "windows": {
+          "file": "TODO",
+          "bytes": 0,
+          "sha256": "TODO",
+          "requirements": [
+            "FINAL FANTASY XIII-2, Steam version, on Windows or on Linux (Proton).",
+            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game."
+          ],
+          "label": "Windows"
+        },
+        "linux": {
+          "file": "TODO",
+          "bytes": 0,
+          "sha256": "TODO",
+          "requirements": [
+            "FINAL FANTASY XIII-2, Steam version, on Windows or on Linux (Proton).",
+            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game.",
+            "**Proton:** without NovaFix, the game’s Steam launch options need `WINEDLLOVERRIDES=\"version=n,b\" %command%` so Crux loads."
+          ],
+          "label": "Linux (Proton)"
+        }
+      }
+    },
+    {
+      "id": "strike-a-pose-lr",
+      "name": "LIGHTNING RETURNS — Strike a Pose",
+      "title": "LIGHTNING RETURNS — Strike a Pose",
+      "kind": "mod",
+      "version": "TODO",
+      "stage": "release",
+      "date": "TODO",
+      "games": [
+        "lr"
+      ],
+      "stores": [
+        {
+          "name": "Steam"
+        }
+      ],
+      "summary": "Limited experimental build of Strike a Pose for LIGHTNING RETURNS: FINAL FANTASY XIII: the photo mode menu and camera lens controls only, without the free camera or character tools.",
+      "tag": "TODO",
+      "docs": "mods/strike-a-pose",
+      "icon": "shard",
+      "requires": [
+        "pulsedepot",
+        "crux"
+      ],
+      "platforms": {
+        "windows": {
+          "file": "TODO",
+          "bytes": 0,
+          "sha256": "TODO",
+          "requirements": [
+            "LIGHTNING RETURNS: FINAL FANTASY XIII, Steam version, on Windows or on Linux (Proton).",
+            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game."
+          ],
+          "label": "Windows"
+        },
+        "linux": {
+          "file": "TODO",
+          "bytes": 0,
+          "sha256": "TODO",
+          "requirements": [
+            "LIGHTNING RETURNS: FINAL FANTASY XIII, Steam version, on Windows or on Linux (Proton).",
+            "**PulseDepot** (beta), the mod manager. It also installs **Crux**, which loads this mod in the game.",
+            "**Proton:** without NovaFix, the game’s Steam launch options need `WINEDLLOVERRIDES=\"version=n,b\" %command%` so Crux loads."
+          ],
+          "label": "Linux (Proton)"
+        }
+      }
     }
   ],
   "knownIssues": [

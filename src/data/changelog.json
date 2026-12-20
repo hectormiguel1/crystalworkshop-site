@@ -690,7 +690,7 @@
     ],
     "version": "0.2.5",
     "stage": "release",
-    "date": "2026-12-05",
+    "date": "2026-12-20",
     "title": "PulseDepot settings and presets",
     "items": [
       "Loot Your Way's settings can be changed in PulseDepot with the game closed, for one save or for new games. Requires PulseDepot 0.3.1-beta or newer (older PulseDepot builds install and play as before, and the in-game Mod Settings menu is unchanged).",
@@ -767,7 +767,7 @@
     ],
     "version": "0.2.5",
     "stage": "release",
-    "date": "2026-12-05",
+    "date": "2026-12-20",
     "title": "PulseDepot settings and presets",
     "items": [
       "Loot Your Way's settings can be changed in PulseDepot with the game closed, for one save or for new games. Requires PulseDepot 0.3.1-beta or newer.",
@@ -818,9 +818,9 @@
     "version": "0.2.2",
     "stage": "release",
     "date": "2026-11-07",
-    "title": "Windows relocation fix",
+    "title": "Windows fix: the mod no longer stays inactive",
     "items": [
-      "Fixed: Loot Your Way now loads on Windows when LIGHTNING RETURNS is relocated to a different base address."
+      "Fixed: on Windows, Loot Your Way could report that the game was not a supported build and install nothing, so the mod stayed inactive. From 0.2.2 on it works, also when the game loads at a different place in memory."
     ],
     "id": "loot-your-way-lr-0.2.2"
   },
@@ -866,7 +866,7 @@
     ],
     "version": "0.2.5",
     "stage": "release",
-    "date": "2026-12-05",
+    "date": "2026-12-20",
     "title": "PulseDepot settings and presets",
     "items": [
       "Loot Your Way's settings can be changed in PulseDepot with the game closed, for one save or for new games. Requires PulseDepot 0.3.1-beta or newer.",
@@ -917,10 +917,10 @@
     "version": "0.2.2",
     "stage": "release",
     "date": "2026-11-07",
-    "title": "Windows relocation fix",
+    "title": "Windows fix: the mod no longer stays inactive",
     "items": [
-      "Fixed: Loot Your Way now loads on Windows when FINAL FANTASY XIII-2 (Steam) is relocated to a different base address.",
-      "Expanded the supported-build check on the Microsoft Store edition."
+      "Fixed: on Windows, Loot Your Way could report that the game was not a supported build and install nothing, so the mod stayed inactive. From 0.2.2 on it works with the Steam version, also when the game loads at a different place in memory.",
+      "On the Microsoft Store edition, the check that the game is a supported build now covers a little more of the game’s code."
     ],
     "id": "loot-your-way-xiii2-0.2.2"
   },
@@ -1000,7 +1000,7 @@
     ],
     "version": "0.2.3",
     "stage": "release",
-    "date": "2026-12-05",
+    "date": "2026-12-20",
     "title": "PulseDepot settings and presets",
     "items": [
       "Pain Your Way's settings can be changed in PulseDepot with the game closed, for one save or for new games. Requires PulseDepot 0.3.1-beta or newer (older PulseDepot builds install and play as before, and the in-game Mod Settings menu is unchanged).",
@@ -1072,7 +1072,7 @@
     ],
     "version": "0.2.3",
     "stage": "release",
-    "date": "2026-12-05",
+    "date": "2026-12-20",
     "title": "PulseDepot settings and presets",
     "items": [
       "Pain Your Way's settings can be changed in PulseDepot with the game closed, for one save or for new games. Requires PulseDepot 0.3.1-beta or newer.",
@@ -1121,7 +1121,7 @@
     ],
     "version": "0.2.3",
     "stage": "release",
-    "date": "2026-12-05",
+    "date": "2026-12-20",
     "title": "PulseDepot settings and presets",
     "items": [
       "Pain Your Way's settings can be changed in PulseDepot with the game closed, for one save or for new games. Requires PulseDepot 0.3.1-beta or newer.",
@@ -1141,7 +1141,8 @@
     "date": "2026-11-07",
     "title": "Microsoft Store experimental build fix",
     "items": [
-      "Fixed: FINAL FANTASY XIII-2 (Microsoft Store, experimental) now installs instead of reporting an unsupported build."
+      "Fixed: Pain Your Way for FINAL FANTASY XIII-2 (Microsoft Store edition) now installs. Before, it reported that the game was not a supported build and changed nothing.",
+      "The Microsoft Store version has not been tested in game yet; please report anything that looks wrong."
     ],
     "id": "pain-your-way-xiii2-0.2.2"
   },

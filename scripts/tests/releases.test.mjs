@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { modGroup } from '../lib/modpage.mjs';
 
 const read = (f) => JSON.parse(readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8'));
 const releases = read('src/data/releases.json');
@@ -57,9 +58,14 @@ test('CrystalWorkshop 0.2.2-alpha ships the verified R2 files, with the Linux Ap
   assert.ok(!cw.knownIssues.some((s) => /AppImage/i.test(s)));
 });
 
-test('legacy GitHub downloads stay: items without a platform url keep working through the release tag', () => {
-  for (const i of releases.mods) {
-    for (const os of ['windows', 'linux']) assert.equal(i.platforms[os].url, undefined, `${i.id} ${os}`);
+test('mod downloads with an R2 url: it sits in the mod’s version folder (shared by all its games) and names its file; a mod has it for both systems or neither', () => {
+  for (const i of releases.mods.filter((m) => m.platforms.windows.url || m.platforms.linux.url)) {
+    for (const os of ['windows', 'linux']) {
+      const pf = i.platforms[os];
+      assert.equal(pf.url, `${config.r2PublicUrl}/releases/${modGroup(i.id, i.games)}/${i.version}/${encodeURIComponent(pf.file)}`, pf.file);
+      assert.match(pf.sha256, SHA, pf.file);
+      assert.ok(Number.isInteger(pf.bytes) && pf.bytes > 0, pf.file);
+    }
   }
 });
 
