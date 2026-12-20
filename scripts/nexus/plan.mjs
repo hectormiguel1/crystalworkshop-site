@@ -16,6 +16,8 @@ import { outputLine } from './io.mjs';
 /** Scanners every file must pass before it is published. */
 export const GATE = ['virustotal', 'metadefender', 'kaspersky'];
 export const CATEGORIES = ['main', 'optional', 'miscellaneous'];
+/** What Nexus accepts as a file name; anything else is refused after the upload (HTTP 422). */
+const NEXUS_NAME = /^[a-zA-Z0-9 _'().-]+$/;
 const CWS = /\.cws$/i;
 const SHA = /^[0-9a-f]{64}$/;
 
@@ -37,7 +39,7 @@ export function validateMapping(map) {
     }
     if (!id(e.mod_id)) errors.push(`${slug}.mod_id must be an id (string or positive integer) or null`);
     if (!id(e.file_id)) errors.push(`${slug}.file_id must be an id (string or positive integer) or null`);
-    if (typeof e.display_name !== 'string' || !e.display_name) errors.push(`${slug}.display_name must be a non-empty string`);
+    if (typeof e.display_name !== 'string' || !NEXUS_NAME.test(e.display_name)) errors.push(`${slug}.display_name may only hold letters, digits, spaces and _ ' ( ) . -`);
     if (!CATEGORIES.includes(e.category)) errors.push(`${slug}.category must be one of ${CATEGORIES.join(', ')}`);
     if (typeof e.archive_old !== 'boolean') errors.push(`${slug}.archive_old must be true or false`);
     if (e.kind !== undefined && !['mod', 'app'].includes(e.kind)) errors.push(`${slug}.kind must be mod or app`);

@@ -9,7 +9,7 @@ import { HASHED_TERMS, hashedHits } from '../lib/terms.mjs';
 import { nexusModFileIds, nexusVersions, outputLine } from './io.mjs';
 import { makeZip } from './zipwrite.mjs';
 
-export const DEFAULT_REQUIRES = 'PulseDepot 0.2.0-beta or newer';
+export const DEFAULT_REQUIRES = 'PulseDepot 0.2.1-beta or newer';
 
 /** Terms that must not reach a Nexus page (the site's list, plus internal product names). */
 export const TERMS = [

@@ -38,7 +38,7 @@ const entry = (over = {}, tag = 'loot-your-way-v0.2.0') => ({
 const doc = (...files) => ({ schema: 1, generated: '2026-11-01T00:00:00Z', scanners: {}, files });
 const asset = (over = {}) => ({ name: 'a.cws', url: 'https://api.github.com/assets/1', state: 'uploaded', digest: `sha256:${SHA}`, ...over });
 const rel = (tag, over = {}) => ({ tag_name: tag, draft: false, prerelease: false, published_at: '2026-11-01T00:00:00Z', assets: [asset()], ...over });
-const map = (over = {}) => ({ 'loot-your-way': { mod_id: 5, file_id: 9, display_name: 'XIII — Loot Your Way', category: 'main', archive_old: false, game: 'FINAL FANTASY XIII (Steam)', ...over } });
+const map = (over = {}) => ({ 'loot-your-way': { mod_id: 5, file_id: 9, display_name: 'XIII - Loot Your Way', category: 'main', archive_old: false, game: 'FINAL FANTASY XIII (Steam)', ...over } });
 
 test('idOf accepts v3 string ids and positive integers', () => {
   assert.equal(idOf(5), '5');
@@ -56,6 +56,7 @@ test('validateMapping accepts the shipped file and reports every kind of problem
   assert.deepEqual(validateMapping(null), ['mapping must be an object keyed by release slug']);
   const bad = validateMapping({ a: 3, b: { mod_id: 0, file_id: 'x y', display_name: '', category: 'new', archive_old: 'no', kind: 'tool' } });
   assert.equal(bad.length, 7);
+  for (const display_name of ['XIII — Accessorize', 'Honey, I Shrunk the HUD']) assert.match(validateMapping(map({ display_name }))[0], /display_name may only hold/);
   assert.deepEqual(validateMapping({ a: { mod_id: 'AbC123', file_id: 2, display_name: 'A', category: 'optional', archive_old: true, kind: 'app' } }), []);
 });
 
@@ -159,7 +160,7 @@ test('buildPlan sorts candidates into items, waiting, blocked, skipped and done'
   const plan = buildPlan({ mapping: m, releases, scans, ledger });
   assert.deepEqual(plan.items.map((i) => i.slug).sort(), ['loot-your-way', 'paradigm-tuning']);
   const li = plan.items.find((i) => i.slug === 'loot-your-way');
-  assert.deepEqual({ ...li }, { slug: 'loot-your-way', version: '0.2.0', tag: 'loot-your-way-v0.2.0', asset: 'a.cws', asset_url: 'https://api.github.com/assets/1', source: 'github', sha256: SHA, mod_id: '5', file_id: '9', display_name: 'XIII — Loot Your Way', category: 'main', archive_old: false, game: 'FINAL FANTASY XIII (Steam)', requires: '' });
+  assert.deepEqual({ ...li }, { slug: 'loot-your-way', version: '0.2.0', tag: 'loot-your-way-v0.2.0', asset: 'a.cws', asset_url: 'https://api.github.com/assets/1', source: 'github', sha256: SHA, mod_id: '5', file_id: '9', display_name: 'XIII - Loot Your Way', category: 'main', archive_old: false, game: 'FINAL FANTASY XIII (Steam)', requires: '' });
   assert.deepEqual(plan.waiting.map((w) => w.slug).sort(), ['accessorize', 'pain-your-way-lr', 'seventh-ark']);
   assert.match(plan.waiting.find((w) => w.slug === 'accessorize').reason, /older file/);
   assert.deepEqual(plan.blocked.map((w) => w.slug), ['crystal-clear']);
@@ -301,7 +302,7 @@ test('changelogOf, descriptionOf', () => {
   assert.equal(changelogOf(BODY, '9.9.9'), '');
   assert.equal(changelogOf(null, '1'), '');
   assert.equal(descriptionOf({ display_name: 'A', version: '1', game: 'G', requires: 'PulseDepot 9', sha256: SHA }), `A 1 for G. Needs PulseDepot 9. SHA-256: ${SHA}`);
-  assert.equal(descriptionOf({ display_name: 'A', version: '1', sha256: SHA }), `A 1. Needs PulseDepot 0.2.0-beta or newer. SHA-256: ${SHA}`);
+  assert.equal(descriptionOf({ display_name: 'A', version: '1', sha256: SHA }), `A 1. Needs PulseDepot 0.2.1-beta or newer. SHA-256: ${SHA}`);
 });
 
 test('termHits finds internal terms, ignores public names', () => {
@@ -331,7 +332,7 @@ function nexusFetch({ have = ['0.1.0'], body = BODY, bytes = CWS, releaseStatus 
   f.calls = calls;
   return f;
 }
-const item = { slug: 'loot-your-way', version: '0.2.0', tag: 'loot-your-way-v0.2.0', asset: 'a.cws', asset_url: 'https://api.github.com/assets/1', sha256: SHA, mod_id: '5', file_id: '9', display_name: 'XIII — Loot Your Way', category: 'main', archive_old: false, game: 'FINAL FANTASY XIII (Steam)', requires: '' };
+const item = { slug: 'loot-your-way', version: '0.2.0', tag: 'loot-your-way-v0.2.0', asset: 'a.cws', asset_url: 'https://api.github.com/assets/1', sha256: SHA, mod_id: '5', file_id: '9', display_name: 'XIII - Loot Your Way', category: 'main', archive_old: false, game: 'FINAL FANTASY XIII (Steam)', requires: '' };
 const ctx = (f, over = {}) => {
   const written = {};
   return { written, fetchImpl: f, token: 'T', apiKey: 'K', repo: 'o/r', outDir: 'stage', writeFile: (p, d) => (written[p] = d), ...over };
@@ -344,7 +345,7 @@ test('stageItem builds the package, changelog and description', async () => {
   assert.equal(r.skip, false);
   assert.equal(r.zip, 'stage/a.cws.zip');
   assert.equal(r.changelog, '- Renamed.\n- Works on XIII-2.');
-  assert.match(r.description, /^XIII — Loot Your Way 0\.2\.0 for FINAL FANTASY XIII \(Steam\)\. Needs PulseDepot 0\.2\.0-beta or newer\. SHA-256: /);
+  assert.match(r.description, /^XIII - Loot Your Way 0\.2\.0 for FINAL FANTASY XIII \(Steam\)\. Needs PulseDepot 0\.2\.0-beta or newer\. SHA-256: /);
   const entries = zipEntries(c.written['stage/a.cws.zip']);
   assert.deepEqual(entries.map((e) => e.name), ['a.cws']);
   assert.equal(entries[0].read().toString(), 'shard bytes');
