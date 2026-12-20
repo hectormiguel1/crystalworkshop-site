@@ -397,6 +397,24 @@
     "games": [
       "xiii"
     ],
+    "version": "0.1.1",
+    "stage": "release",
+    "date": "2026-11-02",
+    "title": "Record-level edits",
+    "items": [
+      "The mod's changes to game files now install as changes to individual records, so it works on game files that differ from the originals as long as those records exist.",
+      "Requires PulseDepot 0.2.1 or newer.",
+      "No gameplay change."
+    ],
+    "id": "accessories-with-stats-0.1.1"
+  },
+  {
+    "product": "accessories-with-stats",
+    "name": "Accessories with Stats",
+    "kind": "mod",
+    "games": [
+      "xiii"
+    ],
     "version": "0.1.0",
     "stage": "release",
     "date": "2026-11-01",
@@ -405,6 +423,42 @@
       "First release: accessory stats (STR, MAG and HP) that grow with level, and new accessory auto-abilities in all eleven game languages."
     ],
     "id": "accessories-with-stats-0.1.0"
+  },
+  {
+    "product": "accessorize",
+    "name": "Accessorize",
+    "kind": "mod",
+    "games": [
+      "xiii"
+    ],
+    "version": "0.1.2",
+    "stage": "release",
+    "date": "2026-12-20",
+    "title": "Save loading fix, Crystarium nodes and a clearer Status screen",
+    "items": [
+      "Fixed: loading a save could leave out the extra accessory slots, and saving again then lost the accessories worn in them and the extra Crystarium nodes. Loading a save now brings them back every time.",
+      "Fixed: buying one of the extra accessory nodes in the Crystarium now turns Accessorize on for that save, so the new slot appears right away.",
+      "The Status screen lists repeated accessory effects once: matching stat bonuses show their combined value, and the same auto-ability worn more than once shows a count such as \"x2\". Rows are a little tighter, so more of them fit.",
+      "The Crux log no longer fills up with Accessorize's routine messages (each battle and equip action, the Crystarium purchases, item refreshes and the Verbose logging details). They are written only when Crux's log detail is set to Debug; the start-up and shutdown lines, the summary of each loaded save and every failure stay as they were. Verbose logging now also needs that Debug setting to show anything in the log."
+    ],
+    "id": "accessorize-0.1.2"
+  },
+  {
+    "product": "accessorize",
+    "name": "Accessorize",
+    "kind": "mod",
+    "games": [
+      "xiii"
+    ],
+    "version": "0.1.1",
+    "stage": "release",
+    "date": "2026-11-02",
+    "title": "Record-level edits",
+    "items": [
+      "Accessorize's changes to game files now install as changes to individual records, so it works on game files that differ from the originals as long as those records exist.",
+      "Requires PulseDepot 0.2.1 or newer."
+    ],
+    "id": "accessorize-0.1.1"
   },
   {
     "product": "accessorize",
@@ -423,6 +477,39 @@
       "Saves only ever hold values the unmodded game accepts."
     ],
     "id": "accessorize-0.1.0"
+  },
+  {
+    "product": "accessorize-xiii2",
+    "name": "XIII-2 — Accessorize",
+    "kind": "mod",
+    "games": [
+      "xiii2"
+    ],
+    "version": "0.1.2",
+    "stage": "release",
+    "date": "2026-12-20",
+    "title": "Quieter logs",
+    "items": [
+      "The Crux log no longer fills up with Accessorize's routine messages (each battle and equip action, item refreshes and the Verbose logging details). They are written only when Crux's log detail is set to Debug; the start-up and shutdown lines, the summary of each loaded save and every failure stay as they were. Verbose logging now also needs that Debug setting to show anything in the log."
+    ],
+    "id": "accessorize-xiii2-0.1.2"
+  },
+  {
+    "product": "accessorize-xiii2",
+    "name": "XIII-2 — Accessorize",
+    "kind": "mod",
+    "games": [
+      "xiii2"
+    ],
+    "version": "0.1.1",
+    "stage": "release",
+    "date": "2026-11-02",
+    "title": "Record-level edits",
+    "items": [
+      "Accessorize's changes to game files now install as changes to individual records, so it works on game files that differ from the originals as long as those records exist.",
+      "Requires PulseDepot 0.2.1 or newer."
+    ],
+    "id": "accessorize-xiii2-0.1.1"
   },
   {
     "product": "accessorize-xiii2",
@@ -507,17 +594,33 @@
     "games": [
       "xiii"
     ],
-    "version": "0.2.5",
+    "version": "0.2.6",
+    "stage": "release",
+    "date": "2026-12-20",
+    "title": "Strike a Pose panel follows the HUD size in battle",
+    "items": [
+      "With Strike a Pose installed, its Photo Mode panel and cursor now follow the HUD size during battle. The battle pause menu keeps its original size.",
+      "The FINAL FANTASY XIII and FINAL FANTASY XIII-2 builds now share one version number."
+    ],
+    "id": "honey-i-shrunk-the-hud-0.2.6"
+  },
+  {
+    "product": "honey-i-shrunk-the-hud",
+    "name": "Honey, I Shrunk the HUD",
+    "kind": "mod",
+    "games": [
+      "xiii"
+    ],
+    "version": "0.1.2",
     "stage": "release",
     "date": "2026-12-05",
     "title": "PulseDepot settings, presets and quieter logs",
     "items": [
       "The HUD size can be changed in PulseDepot with the game closed; it applies to every save. Requires PulseDepot 0.3.1-beta or newer (older PulseDepot builds install and run the mod as before, and the in-game Mod Settings menu is unchanged).",
       "Three presets on the mod's settings page in PulseDepot: Compact (80%), Original (100%) and Large (125%).",
-      "The Crux log no longer fills up with routine per-hook load lines or Verbose logging details unless Crux's log detail is set to Debug; start-up lines, warnings and errors stay as before.",
-      "Packaged under the unified 0.2.5 release alongside the FINAL FANTASY XIII-2 build."
+      "The Crux log no longer fills up with routine log messages or Verbose logging details. They are written only when Crux's log detail is set to Debug; start-up lines, warnings and errors stay as they were."
     ],
-    "id": "honey-i-shrunk-the-hud-0.2.5"
+    "id": "honey-i-shrunk-the-hud-0.1.2"
   },
   {
     "product": "honey-i-shrunk-the-hud",
@@ -562,14 +665,29 @@
     "games": [
       "xiii2"
     ],
+    "version": "0.2.6",
+    "stage": "release",
+    "date": "2026-12-20",
+    "title": "Quieter logs",
+    "items": [
+      "The Crux log no longer gets a line every time the settings file is edited and reloaded. That line is now written only when Crux's log detail is set to Debug; start-up lines, warnings and errors stay as they were."
+    ],
+    "id": "honey-i-shrunk-the-hud-xiii2-0.2.6"
+  },
+  {
+    "product": "honey-i-shrunk-the-hud-xiii2",
+    "name": "XIII-2 — Honey, I Shrunk the HUD",
+    "kind": "mod",
+    "games": [
+      "xiii2"
+    ],
     "version": "0.2.5",
     "stage": "release",
-    "date": "2026-12-05",
-    "title": "Live Trigger anchoring, indicator orb and quieter logs",
+    "date": "2026-11-08",
+    "title": "Live Trigger anchoring and indicator orb",
     "items": [
       "Live Trigger choices now shrink toward the bottom of the screen so their bottom edge stays where the game shows it instead of floating toward the middle.",
-      "The glowing orb next to the event and puzzle indicator follows the indicator's size and position where the game allows it (not tested in game yet).",
-      "Routine settings reload lines are now written only when Crux's log detail is set to Debug; start-up lines, warnings and errors stay as before."
+      "The glowing orb next to the event and puzzle indicator follows the indicator's size and position where the game allows it (not tested in game yet)."
     ],
     "id": "honey-i-shrunk-the-hud-xiii2-0.2.5"
   },
@@ -602,7 +720,7 @@
     "title": "Battle banners, indicators and corner anchoring",
     "items": [
       "Fixed: the help bar at the top of the screen now actually shrinks in battle.",
-      "Ability names above characters and enemies and the Paradigm Shift banner now shrink with Battle HUD Scale.",
+      "Ability names above characters and enemies and the Paradigm Shift banner now shrink with the HUD scale.",
       "The event and puzzle indicator (top left) and the Now Loading indicator scale with Battle HUD Scale during battle and Field HUD Scale otherwise.",
       "The enemy name and stagger plate keeps its distance to the screen edge and stays on screen above 100%; party HP stays anchored bottom-right and the ATB bar and round command emblem stay anchored bottom-left."
     ],
@@ -964,6 +1082,24 @@
     "games": [
       "xiii"
     ],
+    "version": "0.2.1",
+    "stage": "release",
+    "date": "2026-11-02",
+    "title": "Record-level edits",
+    "items": [
+      "The mod's changes to game files now install as changes to individual records, so it works on game files that differ from the originals as long as those records exist.",
+      "Requires PulseDepot 0.2.1 or newer.",
+      "No gameplay change."
+    ],
+    "id": "no-post-battle-heal-0.2.1"
+  },
+  {
+    "product": "no-post-battle-heal",
+    "name": "No Post-Battle Healing",
+    "kind": "mod",
+    "games": [
+      "xiii"
+    ],
     "version": "0.2.0",
     "stage": "release",
     "date": "2026-11-01",
@@ -1185,6 +1321,24 @@
     "games": [
       "xiii"
     ],
+    "version": "0.2.1",
+    "stage": "release",
+    "date": "2026-11-02",
+    "title": "Record-level edits",
+    "items": [
+      "The mod's changes to game files now install as changes to individual records, so it works on game files that differ from the originals as long as those records exist.",
+      "Requires PulseDepot 0.2.1 or newer.",
+      "No gameplay change."
+    ],
+    "id": "paradigm-tuning-0.2.1"
+  },
+  {
+    "product": "paradigm-tuning",
+    "name": "Paradigm Tuning",
+    "kind": "mod",
+    "games": [
+      "xiii"
+    ],
     "version": "0.2.0",
     "stage": "release",
     "date": "2026-11-01",
@@ -1212,6 +1366,23 @@
       "Choices kept for each save slot outside your save files."
     ],
     "id": "paradigm-tuning-0.1.0"
+  },
+  {
+    "product": "seventh-ark",
+    "name": "Seventh Ark",
+    "kind": "mod",
+    "games": [
+      "xiii"
+    ],
+    "version": "0.1.1",
+    "stage": "release",
+    "date": "2026-11-02",
+    "title": "Record-level edits",
+    "items": [
+      "The mod's changes to game files now install as changes to individual records, so it works on game files that differ from the originals as long as those records exist.",
+      "Requires PulseDepot 0.2.1 or newer."
+    ],
+    "id": "seventh-ark-0.1.1"
   },
   {
     "product": "seventh-ark",
@@ -1295,15 +1466,14 @@
     "games": [
       "xiii2"
     ],
-    "version": "0.2.1",
+    "version": "0.2.2",
     "stage": "release",
-    "date": "2026-12-05",
-    "title": "Experimental XIII-2 build",
+    "date": "2026-12-20",
+    "title": "First published build for FINAL FANTASY XIII-2",
     "items": [
-      "First public experimental build for FINAL FANTASY XIII-2: opens the photo mode menu and step-by-step section navigation (camera flight and character tools are not implemented in XIII-2 yet).",
-      "Includes the 0.1.1 fix so photo mode starts reliably on Windows when the game loads at a relocated address."
+      "First published build for FINAL FANTASY XIII-2 on Steam. It has the photo mode menu and step-by-step navigation only; camera flight and character tools are not available in XIII-2 yet."
     ],
-    "id": "strike-a-pose-xiii2-0.2.1"
+    "id": "strike-a-pose-xiii2-0.2.2"
   },
   {
     "product": "strike-a-pose-lr",
@@ -1312,14 +1482,13 @@
     "games": [
       "lr"
     ],
-    "version": "0.2.1",
+    "version": "0.2.2",
     "stage": "release",
-    "date": "2026-12-05",
-    "title": "Experimental LIGHTNING RETURNS build",
+    "date": "2026-12-20",
+    "title": "First published build for LIGHTNING RETURNS",
     "items": [
-      "First public experimental build for LIGHTNING RETURNS: FINAL FANTASY XIII: opens the photo mode menu with camera lens controls (free-fly camera and character tools are not implemented in LIGHTNING RETURNS yet).",
-      "Includes the 0.1.1 fix so photo mode starts reliably on Windows when the game loads at a relocated address."
+      "First published build for LIGHTNING RETURNS: FINAL FANTASY XIII on Steam. It has the photo mode menu and camera lens controls only; the free camera and character tools are not available in LIGHTNING RETURNS yet."
     ],
-    "id": "strike-a-pose-lr-0.2.1"
+    "id": "strike-a-pose-lr-0.2.2"
   }
 ]
