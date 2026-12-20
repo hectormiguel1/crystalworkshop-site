@@ -5,8 +5,8 @@
 # The plan runs after "Virus scans" and on demand. It reads stable R2 channel
 # releases and final GitHub releases, checks their exact files against
 # public/api/scans.json, and uses nexus/products.json and nexus/published.json
-# to find unpublished versions. VirusTotal, MetaDefender and Kaspersky must
-# all report clean results. With NEXUS_DRY_RUN enabled, the plan is summarized
+# to find unpublished versions. VirusTotal and MetaDefender must
+# report clean results, and Kaspersky no detection (it does not rate .cws files). With NEXUS_DRY_RUN enabled, the plan is summarized
 # without uploading files.
 #
 # After approval in the protected nexus environment, each upload is a zip

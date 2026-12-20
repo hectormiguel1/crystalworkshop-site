@@ -3,16 +3,17 @@
 // A mod is a candidate when the mapping (nexus/products.json) knows its slug,
 // its newest release is final (not a draft, a prerelease or a test build) and
 // carries a .cws. It is ready when the virus scans of that exact file (the
-// SHA-256 published for the asset) are clean on VirusTotal, MetaDefender
-// and Kaspersky; pending or missing results mean "try again later", a flagged
-// result blocks it. Versions listed in the ledger (nexus/published.json) are
+// SHA-256 published for the asset) are clean on VirusTotal and MetaDefender
+// and Kaspersky has nothing against it (it has no verdict for .cws files, which
+// it does not categorize); pending or missing results mean "try again later", a
+// flagged result blocks it. Versions listed in the ledger (nexus/published.json) are
 // already on Nexus. The plan uses no Nexus credential.
 import { listReleases, parseTag } from '../scans/collect.mjs';
 import { SCANNER_NAMES, ratio, usableScans, validateScans, verdict } from '../scans/model.mjs';
 import { DEFAULT_R2_BASE, fetchR2Releases, mergeReleases, normalizeBaseUrl } from '../scans/r2.mjs';
 import { outputLine } from './io.mjs';
 
-/** Scanners every file must be clean on before it is published. */
+/** Scanners every file must pass before it is published. */
 export const GATE = ['virustotal', 'metadefender', 'kaspersky'];
 export const CATEGORIES = ['main', 'optional', 'miscellaneous'];
 const CWS = /\.cws$/i;
@@ -78,6 +79,9 @@ export function candidates(releases, mapping) {
   return [...out.values()];
 }
 
+/** True for a finished Kaspersky lookup without a verdict (zone Grey) and without any detection. */
+const kasperskyUnrated = (scan) => scan?.status === 'ok' && scan.zone === 'Grey' && !scan.detections?.length && !scan.flagged?.length;
+
 /** { state: 'ready' | 'waiting' | 'blocked', reasons } of one scanned file. */
 export function gate(entry) {
   if (!entry) return { state: 'waiting', reasons: ['not scanned yet'] };
@@ -85,6 +89,7 @@ export function gate(entry) {
   const blocked = [];
   for (const s of GATE) {
     const scan = entry.scans?.[s];
+    if (s === 'kaspersky' && kasperskyUnrated(scan)) continue;
     const v = verdict(s, scan);
     const counted = s === 'kaspersky' ? null : ratio(s, scan);
     if (!v) waiting.push(`${SCANNER_NAMES[s]}: ${scan?.status && scan.status !== 'ok' ? scan.status : 'no result'}`);

@@ -94,7 +94,14 @@ test('gate: ready, waiting, blocked', () => {
   assert.equal(pending.state, 'waiting');
   assert.match(pending.reasons[0], /VirusTotal: pending/);
   assert.match(gate(entry({ metadefender: undefined })).reasons[0], /MetaDefender: no result/);
-  assert.equal(gate(entry({ kaspersky: { status: 'ok', zone: 'Grey' } })).state, 'waiting');
+  // Kaspersky does not rate .cws files: no verdict passes, but only without detections.
+  assert.deepEqual(gate(entry({ kaspersky: { status: 'ok', zone: 'Grey', detections: [], flagged: [] } })), { state: 'ready', reasons: [] });
+  assert.equal(gate(entry({ kaspersky: { status: 'ok', zone: 'Grey', detections: [{ name: 'x', zone: 'Red' }] } })).state, 'waiting');
+  assert.equal(gate(entry({ kaspersky: { status: 'ok', zone: 'Grey' }, virustotal: { status: 'pending' } })).state, 'waiting');
+  assert.equal(gate(entry({ kaspersky: { status: 'ok', zone: 'Yellow' } })).state, 'blocked');
+  assert.equal(gate(entry({ kaspersky: { status: 'ok', zone: '?' } })).state, 'waiting');
+  assert.equal(gate(entry({ kaspersky: { status: 'pending' } })).state, 'waiting');
+  assert.equal(gate(entry({ kaspersky: undefined })).state, 'waiting');
   const flagged = gate(entry({ kaspersky: { status: 'ok', zone: 'Red' }, metadefender: { status: 'pending' } }));
   assert.equal(flagged.state, 'blocked');
   assert.match(flagged.reasons[0], /Kaspersky: flagged/);

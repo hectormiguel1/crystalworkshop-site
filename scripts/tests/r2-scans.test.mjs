@@ -135,6 +135,7 @@ test('fetchR2Releases parses app and mod manifests, rejects foreign URLs, and de
   const rels = await fetchR2Releases(async (u) => routes.get(u) || json({}, 404), { baseUrl: DEFAULT_R2_BASE, warn: (m) => warns.push(m) });
   assert.deepEqual(rels.map((r) => r.tag), ['loot-your-way-v0.3.0', 'pulsedepot-v0.3.0-beta']);
   const pd = rels.find((r) => r.id === 'pulsedepot');
+  assert.equal(pd.channel, 'stable');
   assert.deepEqual(scannableAssets(pd).map((a) => a.name), ['pulsedepot-0.3.0-beta-linux-x86_64.AppImage', 'pulsedepot-0.3.0-beta-windows-x86_64.zip']);
   assert.ok(warns.some((w) => w.includes('evil.zip')));
   assert.equal(parseR2Manifest({ schemaVersion: 2 }, DEFAULT_R2_BASE), null);

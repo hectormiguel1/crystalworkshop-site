@@ -199,7 +199,10 @@ export function parseR2Manifest(doc, baseUrl, { warn = () => {}, path = '' } = {
   };
 }
 
-/** Fetches all discoverable R2 channel manifests, deduplicated by release tag. */
+/**
+ * Fetches all discoverable R2 channel manifests, deduplicated by release tag.
+ * A release that is on both channels counts as stable.
+ */
 export async function fetchR2Releases(fetchImpl, { baseUrl, extraManifests = [], warn = () => {} }) {
   const base = normalizeBaseUrl(baseUrl);
   if (!base) return [];
@@ -214,7 +217,7 @@ export async function fetchR2Releases(fetchImpl, { baseUrl, extraManifests = [],
         continue;
       }
       const rel = parseR2Manifest(await res.json(), base, { warn, path: relPath });
-      if (rel && !byTag.has(rel.tag)) byTag.set(rel.tag, rel);
+      if (rel && (!byTag.has(rel.tag) || (rel.channel === 'stable' && byTag.get(rel.tag).channel !== 'stable'))) byTag.set(rel.tag, rel);
     } catch (e) {
       warn(`R2 ${relPath}: ${e.message}`);
     }
