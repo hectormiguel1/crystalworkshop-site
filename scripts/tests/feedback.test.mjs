@@ -66,6 +66,7 @@ test('config.yml disables blank issues and links the docs', () => {
   const c = issueConfig(config);
   assert.equal(c.blank_issues_enabled, false);
   assert.equal(c.contact_links[0].url, 'https://example.github.io/site/');
+  assert.deepEqual(c.contact_links.slice(1).map((l) => l.name), ['CrystalWorkshop feedback', 'PulseDepot feedback']);
   assert.deepEqual(validateConfig(c, { strict: true }).errors, []);
   const unset = issueConfig({ siteUrl: '{{SITE_URL}}' });
   assert.equal(validateConfig(unset).errors.length, 0);

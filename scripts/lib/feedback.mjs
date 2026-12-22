@@ -240,6 +240,16 @@ export function issueConfig(config = {}) {
         url: docs,
         about: 'Installation guides, troubleshooting and answers to common questions.',
       },
+      {
+        name: 'CrystalWorkshop feedback',
+        url: 'https://github.com/hectormiguel1/crystalworkshop-site/discussions/22',
+        about: 'General feedback, wishes and how CrystalWorkshop runs on your setup. Bugs: use the form above.',
+      },
+      {
+        name: 'PulseDepot feedback',
+        url: 'https://github.com/hectormiguel1/crystalworkshop-site/discussions/23',
+        about: 'General feedback, wishes and how PulseDepot runs on your setup. Bugs: use the form above.',
+      },
     ],
   };
 }
